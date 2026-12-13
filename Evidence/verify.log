@@ -1,0 +1,13 @@
+ordered products (p, set size, largest fibre) [(2, 7, 42), (3, 25, 18), (5, 123, 14)] signed labelled paths 20736
+conjugation control 5472 0 out of 6480
+nested commutators with independent exponent coordinates 1700
+mixed brackets (p, one uncorrected channel, two, recovered) 0 27 512 512
+mixed brackets (p, one uncorrected channel, two, recovered) 2 8 512 512
+mixed brackets (p, one uncorrected channel, two, recovered) 3 27 512 512
+unipotent twists and Frobenius controls 231
+noncommutative collection cases 180 inverted neighbour swaps 158163
+truncated binomial and mixed characteristic controls 324 4
+nonsplit section words 16384
+period-two truncations 128 rate balances 27
+extremal rank and field parameter tests 1920
+PASS. These are exact finite checks only.

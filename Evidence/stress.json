@@ -1,0 +1,7 @@
+{
+  "check": "stress",
+  "exit_code": 0,
+  "seconds": 4.259,
+  "matches_archived_log": true,
+  "max_child_rss_kb": 46088
+}

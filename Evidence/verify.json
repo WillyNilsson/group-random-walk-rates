@@ -1,0 +1,7 @@
+{
+  "check": "verify",
+  "exit_code": 0,
+  "seconds": 5.992,
+  "matches_archived_log": true,
+  "max_child_rss_kb": 11808
+}

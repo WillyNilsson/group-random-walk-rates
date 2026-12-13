@@ -1,0 +1,29 @@
+name = "ordered_products"
+defaultTargets = ["OrderedProducts", "WeightedCollection", "LeadingBrackets", "Residual", "SortedResidual", "BlockCoding", "RatioRank"]
+version = "1.2.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "OrderedProducts"
+
+[[lean_lib]]
+name = "WeightedCollection"
+
+[[lean_lib]]
+name = "LeadingBrackets"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "SortedResidual"
+
+[[lean_lib]]
+name = "BlockCoding"
+
+[[lean_lib]]
+name = "RatioRank"

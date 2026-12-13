@@ -1,0 +1,17 @@
+[
+  {
+    "step": "lean-build",
+    "exit_code": 0,
+    "seconds": 3.999
+  },
+  {
+    "step": "lean-target",
+    "exit_code": 0,
+    "seconds": 4.111
+  },
+  {
+    "step": "lean-source-and-axioms",
+    "exit_code": 0,
+    "seconds": 0.201
+  }
+]

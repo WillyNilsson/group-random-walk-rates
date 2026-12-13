@@ -1,0 +1,297 @@
+def OrderedProducts.products.{u_3} : {G : Type u_3} → [Group G] → List (List G) → List G :=
+fun {G} [Group G] x => List.brecOn x OrderedProducts.products._f
+def OrderedProducts.paths.{u_3} : {G : Type u_3} → [Group G] → [DecidableEq G] → List (List G) → G → ℝ :=
+fun {G} [Group G] [DecidableEq G] x x_1 => List.brecOn (motive := fun x => G → ℝ) x OrderedProducts.paths._f x_1
+def OrderedProducts.signed.{u_3} : {G : Type u_3} → [Group G] → List (List G) → List (List G) → Prop :=
+fun {G} [Group G] x x_1 => List.brecOn (motive := fun x => List (List G) → Prop) x OrderedProducts.signed._f x_1
+def OrderedProducts.short.{u_3} : {G : Type u_3} → [Group G] → {l : ℕ} → Finset G → ℝ → (Fin l → G) → Prop :=
+fun {G} [Group G] {l} S R g =>
+  ∃ w, w.prod = g ∧ ↑w.length ≤ R / 4 ∧ ∀ a ∈ w, ∃ i, a i ∈ S ∧ ∀ (j : Fin l), j ≠ i → a j = 1
+OrderedProducts.full_statement.{u_3} {G : Type u_3} [Group G] [DecidableEq G] (F S : Finset G) (hF : F.Nonempty) {R : ℝ}
+  (hR : 0 < R) (boundary : ∀ s ∈ S, (∑ x ∈ F, if x * s ∈ F then 0 else 1) ≤ ↑F.card / R) {l : ℕ}
+  (ds : List (List (Fin l → G))) (hn : ∀ d ∈ ds, 1 ≤ d.length)
+  (hs : ∀ d ∈ ds, ∀ g ∈ d, ∃ w, w.prod = g ∧ ↑w.length ≤ R / 4 ∧ ∀ a ∈ w, ∃ i, a i ∈ S ∧ ∀ (j : Fin l), j ≠ i → a j = 1)
+  {E : ℝ} (hE : 0 < E)
+  (fibres :
+    ∀ (cs : List (List (Fin l → G))),
+      List.Forall₂ (fun d c => c = d ∨ c = List.map Inv.inv d) ds cs →
+        ∀ (y : Fin l → G), ↑(List.count y (OrderedProducts.products cs)) ≤ E) :
+  3 / 8 * (List.map (fun d => Real.log (↑d.length + 1)) ds).sum ≤ ↑l * Real.log ↑F.card + Real.log E
+'OrderedProducts.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.reverse_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.select_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.visits_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.visits_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.ordered_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.credit_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.signed_choice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.loss_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.loss_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.card_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.overlap_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.lift_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.folner_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.count_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.ordered_folner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedProducts.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure WeightedCollection.Alphabet.{u_3, u_4} (X : Type u_3) (G : Type u_4) [Monoid G] (T : ℕ) : Type (max u_3 u_4)
+number of parameters: 4
+fields:
+  WeightedCollection.Alphabet.val : X → G
+  WeightedCollection.Alphabet.wt : X → ℕ
+  WeightedCollection.Alphabet.key : X → ℕ
+  WeightedCollection.Alphabet.pos : ∀ (x : X), 1 ≤ self.wt x
+  WeightedCollection.Alphabet.bound : ∀ (x : X), self.key x < T
+  WeightedCollection.Alphabet.cross : ∀ (x y : X),
+      self.val x * self.val y = self.val y * self.val x ∨
+        ∃ z,
+          self.wt x + self.wt y ≤ self.wt z ∧
+            self.key x < self.key z ∧ self.val x * self.val y = self.val y * self.val z * self.val x
+constructor:
+  WeightedCollection.Alphabet.mk.{u_3, u_4} {X : Type u_3} {G : Type u_4} [Monoid G] {T : ℕ} (val : X → G)
+    (wt key : X → ℕ) (pos : ∀ (x : X), 1 ≤ wt x) (bound : ∀ (x : X), key x < T)
+    (cross :
+      ∀ (x y : X),
+        val x * val y = val y * val x ∨
+          ∃ z, wt x + wt y ≤ wt z ∧ key x < key z ∧ val x * val y = val y * val z * val x) :
+    WeightedCollection.Alphabet X G T
+def WeightedCollection.count.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} → [inst : Monoid G] → {T : ℕ} → WeightedCollection.Alphabet X G T → ℕ → List X → ℕ :=
+fun {X} {G} [Monoid G] {T} A j xs => (List.filter (fun x => decide (A.wt x ≤ j)) xs).length
+WeightedCollection.full_statement.{u_1, u_2} {X : Type u_1} {G : Type u_2} [Monoid G] {T : ℕ}
+  (A : WeightedCollection.Alphabet X G T) (xs : List X) :
+  ∃ ys,
+    WeightedCollection.ev A xs = WeightedCollection.ev A ys ∧
+      List.Pairwise (fun i j => A.key i ≤ A.key j) ys ∧
+        ∀ (j : ℕ), ↑(WeightedCollection.count A j ys) ≤ ((↑xs.length + 1) * Real.exp 1 ^ T) ^ j
+structure LeadingBrackets.Data.{u_3, u_4} (X : Type u_3) (G : Type u_4) [Group G] (c : ℕ) : Type (max u_3 u_4)
+number of parameters: 4
+fields:
+  LeadingBrackets.Data.wt : X → ℕ
+  LeadingBrackets.Data.val : X → G
+  LeadingBrackets.Data.br : X → X → X
+  LeadingBrackets.Data.pos : ∀ (x : X), 1 ≤ self.wt x
+  LeadingBrackets.Data.grade : ∀ (x y : X), self.wt (self.br x y) = self.wt x + self.wt y
+  LeadingBrackets.Data.eval_br : ∀ (x y : X), self.val (self.br x y) = LeadingBrackets.bracket (self.val x) (self.val y)
+  LeadingBrackets.Data.vanish : ∀ (x : X), c < self.wt x → self.val x = 1
+constructor:
+  LeadingBrackets.Data.mk.{u_3, u_4} {X : Type u_3} {G : Type u_4} [Group G] {c : ℕ} (wt : X → ℕ) (val : X → G)
+    (br : X → X → X) (pos : ∀ (x : X), 1 ≤ wt x) (grade : ∀ (x y : X), wt (br x y) = wt x + wt y)
+    (eval_br : ∀ (x y : X), val (br x y) = LeadingBrackets.bracket (val x) (val y))
+    (vanish : ∀ (x : X), c < wt x → val x = 1) : LeadingBrackets.Data X G c
+inductive LeadingBrackets.Tree.{u_3} : Type u_3 → Type u_3
+number of parameters: 1
+constructors:
+LeadingBrackets.Tree.input : {X : Type u_3} → List X → List X → LeadingBrackets.Tree X
+LeadingBrackets.Tree.fork : {X : Type u_3} → LeadingBrackets.Tree X → LeadingBrackets.Tree X → LeadingBrackets.Tree X
+def LeadingBrackets.budget.{u_1} : {X : Type u_1} → ℕ → LeadingBrackets.Tree X → ℕ :=
+fun {X} c x => LeadingBrackets.Tree.brecOn x (LeadingBrackets.budget._f c)
+def LeadingBrackets.choices.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} → [inst : Group G] → {c : ℕ} → LeadingBrackets.Data X G c → LeadingBrackets.Tree X → List X :=
+fun {X} {G} [Group G] {c} D x => LeadingBrackets.Tree.brecOn x (LeadingBrackets.choices._f D)
+def LeadingBrackets.pairs.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} → [inst : Group G] → {c : ℕ} → LeadingBrackets.Data X G c → List X → List X → List X :=
+fun {X} {G} [Group G] {c} D xs ys => List.flatMap (fun x => List.map (D.br x) ys) xs.reverse
+LeadingBrackets.expansion.{u_1, u_2} {X : Type u_1} {G : Type u_2} [Group G] {c : ℕ} (D : LeadingBrackets.Data X G c)
+  (t : LeadingBrackets.Tree X) (h : LeadingBrackets.proper D t) :
+  ∃ ws,
+    LeadingBrackets.evaluate D t = LeadingBrackets.ev D ws ∧
+      LeadingBrackets.heavy D (LeadingBrackets.leaves t) ws ∧
+        LeadingBrackets.lead D (LeadingBrackets.leaves t) ws = LeadingBrackets.choices D t ∧
+          ws.length ≤ LeadingBrackets.budget c t
+structure LeadingBrackets.Regime.{u_3, u_4} (X : Type u_3) (G : Type u_4) [Group G] (c k T : ℕ) : Type (max u_3 u_4)
+number of parameters: 6
+fields:
+  LeadingBrackets.Regime.D : LeadingBrackets.Data X G c
+  LeadingBrackets.Regime.positive : 1 ≤ k
+  LeadingBrackets.Regime.top : X → Bool
+  LeadingBrackets.Regime.flip : X → X
+  LeadingBrackets.Regime.key : X → ℕ
+  LeadingBrackets.Regime.inv_val : ∀ (x : X), self.D.val (self.flip x) = (self.D.val x)⁻¹
+  LeadingBrackets.Regime.inv_grade : ∀ (x : X), self.D.wt (self.flip x) = self.D.wt x
+  LeadingBrackets.Regime.inv_top : ∀ (x : X), self.top (self.flip x) = self.top x
+  LeadingBrackets.Regime.central : ∀ (x : X), self.D.wt x = k → self.top x = true → ∀ (g : G), Commute (self.D.val x) g
+  LeadingBrackets.Regime.higher : ∀ (x : X), k < self.D.wt x → self.top x = true → self.D.val x = 1
+  LeadingBrackets.Regime.bound : ∀ (x : X), self.D.val x ≠ 1 → self.key x < T
+  LeadingBrackets.Regime.order : ∀ (x y : X), self.D.wt x < self.D.wt y → self.D.val y ≠ 1 → self.key x < self.key y
+constructor:
+  LeadingBrackets.Regime.mk.{u_3, u_4} {X : Type u_3} {G : Type u_4} [Group G] {c k T : ℕ}
+    (D : LeadingBrackets.Data X G c) (positive : 1 ≤ k) (top : X → Bool) (flip : X → X) (key : X → ℕ)
+    (inv_val : ∀ (x : X), D.val (flip x) = (D.val x)⁻¹) (inv_grade : ∀ (x : X), D.wt (flip x) = D.wt x)
+    (inv_top : ∀ (x : X), top (flip x) = top x)
+    (central : ∀ (x : X), D.wt x = k → top x = true → ∀ (g : G), Commute (D.val x) g)
+    (higher : ∀ (x : X), k < D.wt x → top x = true → D.val x = 1) (bound : ∀ (x : X), D.val x ≠ 1 → key x < T)
+    (order : ∀ (x y : X), D.wt x < D.wt y → D.val y ≠ 1 → key x < key y) : LeadingBrackets.Regime X G c k T
+def LeadingBrackets.Regime.Good.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} → [inst : Group G] → {c k T : ℕ} → LeadingBrackets.Regime X G c k T → X → Prop :=
+fun {X} {G} [Group G] {c k T} S x => k ≤ S.D.wt x ∧ S.top x = false ∧ S.D.val x ≠ 1
+def LeadingBrackets.Regime.cost.{u_1} : {X : Type u_1} → ℕ → LeadingBrackets.Regime.Rows X → ℕ :=
+fun {X} c l => (List.map (fun a => LeadingBrackets.budget c a.1) l).sum
+def LeadingBrackets.Regime.valid.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} →
+    [inst : Group G] → {c k T : ℕ} → LeadingBrackets.Regime X G c k T → LeadingBrackets.Regime.Rows X → Prop :=
+fun {X} {G} [Group G] {c k T} S l => ∀ a ∈ l, LeadingBrackets.proper S.D a.1 ∧ k = LeadingBrackets.leaves a.1
+def LeadingBrackets.Regime.words.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} →
+    [inst : Group G] → {c k T : ℕ} → LeadingBrackets.Regime X G c k T → LeadingBrackets.Regime.Rows X → G :=
+fun {X} {G} [Group G] {c k T} S l =>
+  (List.map (fun a => LeadingBrackets.Regime.sign a.2 (LeadingBrackets.evaluate S.D a.1)) l).prod
+def LeadingBrackets.Regime.mainPart.{u_1, u_2} : {X : Type u_1} →
+  {G : Type u_2} →
+    [inst : Group G] → {c k T : ℕ} → LeadingBrackets.Regime X G c k T → LeadingBrackets.Regime.Rows X → G :=
+fun {X} {G} [Group G] {c k T} S l => (List.map (fun a => LeadingBrackets.Regime.sign a.2 (S.retained a.1)) l).prod
+LeadingBrackets.Regime.full_statement.{u_1, u_2} {X : Type u_1} {G : Type u_2} [Group G] {c k T : ℕ}
+  (S : LeadingBrackets.Regime X G c k T) (l : LeadingBrackets.Regime.Rows X) (hl : S.valid l) :
+  ∃ ys,
+    S.words l = S.mainPart l * WeightedCollection.ev S.alphabet ys ∧
+      List.Pairwise (fun i j => S.key ↑i ≤ S.key ↑j) ys ∧
+        ∀ (j : ℕ),
+          ↑(WeightedCollection.count S.alphabet j ys) ≤ ((↑(LeadingBrackets.Regime.cost c l) + 1) * Real.exp 1 ^ T) ^ j
+'WeightedCollection.ev_nil' depends on axioms: [propext]
+'WeightedCollection.ev_cons' depends on axioms: [propext]
+'WeightedCollection.ev_append' depends on axioms: [propext]
+'WeightedCollection.mass_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.mass_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.mass_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.charge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.charge_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.charge_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.mass_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.charge_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.monotone_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.base_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.sort_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.mass_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedCollection.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.ev_nil' depends on axioms: [propext]
+'LeadingBrackets.ev_cons' depends on axioms: [propext]
+'LeadingBrackets.ev_append' depends on axioms: [propext]
+'LeadingBrackets.heavy_nil' depends on axioms: [propext, Quot.sound]
+'LeadingBrackets.heavy_cons' depends on axioms: [propext, Quot.sound]
+'LeadingBrackets.heavy_append' depends on axioms: [propext, Quot.sound]
+'LeadingBrackets.lead_nil' depends on axioms: [propext]
+'LeadingBrackets.lead_append' depends on axioms: [propext]
+'LeadingBrackets.pow_step' depends on axioms: [propext, Quot.sound]
+'LeadingBrackets.conjugate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.conjugate_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.conj_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.pairs_cons' depends on axioms: [propext]
+'LeadingBrackets.bracket_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.commute_retained' depends on axioms: [propext, Quot.sound]
+'LeadingBrackets.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.Regime.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.Regime.wrap_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.Regime.isCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.Regime.before_sorting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadingBrackets.Regime.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure BlockCoding.Code.{u_5, u_6, u_7, u_8} (G : Type u_5) (A : Type u_6) (X : Type u_7) (Y : Type u_8) [Group G]
+  [AddCommGroup A] : Type (max (max (max u_5 u_6) u_7) u_8)
+number of parameters: 6
+fields:
+  BlockCoding.Code.tag : X → Y
+  BlockCoding.Code.lift : Y → G
+  BlockCoding.Code.err : X → A
+  BlockCoding.Code.ι : A → G
+  BlockCoding.Code.ρ : Y → A →+ A
+  BlockCoding.Code.zero : self.ι 0 = 1
+  BlockCoding.Code.plus : ∀ (a b : A), self.ι (a + b) = self.ι a * self.ι b
+  BlockCoding.Code.move : ∀ (y : Y) (a : A), self.lift y * self.ι a = self.ι ((self.ρ y) a) * self.lift y
+constructor:
+  BlockCoding.Code.mk.{u_5, u_6, u_7, u_8} {G : Type u_5} {A : Type u_6} {X : Type u_7} {Y : Type u_8} [Group G]
+    [AddCommGroup A] (tag : X → Y) (lift : Y → G) (err : X → A) (ι : A → G) (ρ : Y → A →+ A) (zero : ι 0 = 1)
+    (plus : ∀ (a b : A), ι (a + b) = ι a * ι b) (move : ∀ (y : Y) (a : A), lift y * ι a = ι ((ρ y) a) * lift y) :
+    BlockCoding.Code G A X Y
+def BlockCoding.correction.{u_1, u_2, u_3, u_4} : {G : Type u_1} →
+  {A : Type u_2} →
+    {X : Type u_3} →
+      {Y : Type u_4} → [inst : Group G] → [inst_1 : AddCommGroup A] → BlockCoding.Code G A X Y → List X → A :=
+fun {G} {A} {X} {Y} [Group G] [AddCommGroup A] C x => List.brecOn x (BlockCoding.correction._f C)
+BlockCoding.reassemble.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) (l : List X) :
+  BlockCoding.endpoint C l = C.ι (BlockCoding.correction C l) * (List.map C.lift (BlockCoding.recd C l)).prod
+'BlockCoding.reassemble' depends on axioms: [propext]
+BlockCoding.same_record.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) (l k : List X) (h : BlockCoding.recd C l = BlockCoding.recd C k) :
+  BlockCoding.endpoint C l = BlockCoding.endpoint C k ↔
+    C.ι (BlockCoding.correction C l) = C.ι (BlockCoding.correction C k)
+'BlockCoding.same_record' depends on axioms: [propext]
+BlockCoding.endpoint_bound.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) [DecidableEq G] (W : Finset (List X)) (R : Finset (List Y))
+  (S : Finset A) (hr : ∀ l ∈ W, BlockCoding.recd C l ∈ R) (hs : ∀ l ∈ W, BlockCoding.correction C l ∈ S) :
+  (Finset.image (BlockCoding.endpoint C) W).card ≤ R.card * S.card
+'BlockCoding.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockCoding.fibre_bound.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) [DecidableEq G] (W : Finset (List X)) (R : Finset (List Y))
+  (S : List Y → Finset A) (b : ℕ) (hr : ∀ l ∈ W, BlockCoding.recd C l ∈ R)
+  (hs : ∀ l ∈ W, BlockCoding.correction C l ∈ S (BlockCoding.recd C l)) (hb : ∀ r ∈ R, (S r).card ≤ b) :
+  (Finset.image (BlockCoding.endpoint C) W).card ≤ R.card * b
+'BlockCoding.fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockCoding.concatenate.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) (l k : List X) :
+  BlockCoding.correction C (l ++ k) =
+    BlockCoding.correction C l + (BlockCoding.act C (BlockCoding.recd C l)) (BlockCoding.correction C k)
+'BlockCoding.concatenate' depends on axioms: [propext, Quot.sound]
+BlockCoding.one_more.{u_1, u_2, u_3, u_4} {G : Type u_1} {A : Type u_2} {X : Type u_3} {Y : Type u_4} [Group G]
+  [AddCommGroup A] (C : BlockCoding.Code G A X Y) (l : List X) (x : X) :
+  BlockCoding.correction C (l ++ [x]) =
+    BlockCoding.correction C l + (BlockCoding.act C (BlockCoding.recd C l)) (C.err x)
+'BlockCoding.one_more' depends on axioms: [propext, Quot.sound]
+BlockCoding.upper_corner.{u_1} {K : Type u_1} [CommRing K] (l : List (BlockCoding.Block K)) :
+  (BlockCoding.run l).a = (BlockCoding.run (List.map BlockCoding.clean l)).a ∧
+    (BlockCoding.run l).b = (BlockCoding.run (List.map BlockCoding.clean l)).b ∧
+      (BlockCoding.run l).x = (BlockCoding.run (List.map BlockCoding.clean l)).x ∧
+        (BlockCoding.run l).y = (BlockCoding.run (List.map BlockCoding.clean l)).y ∧
+          (BlockCoding.run l).z = (BlockCoding.run (List.map BlockCoding.clean l)).z + BlockCoding.noise l
+'BlockCoding.upper_corner' depends on axioms: [propext]
+BlockCoding.counter_image.{u_1, u_2, u_3} {I : Type u_1} {B : Type u_2} [Fintype I] [Fintype B] {S : Type u_3}
+  [DecidableEq S] (n : I → ℕ) (value : BlockCoding.Counter n B → S) (W : Finset S) (rep : ∀ s ∈ W, ∃ f, value f = s) :
+  W.card ≤ ∏ i, (n i + 1) ^ Fintype.card B
+'BlockCoding.counter_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockCoding.log_cost.{u_1} {I : Type u_1} [Fintype I] (n : I → ℕ) (m : ℕ) (δ : ℝ) (hd : 0 < δ) :
+  Real.log ↑(∏ i, (n i + 1) ^ m) ≤ ↑m * (δ * ↑(∑ i, n i) + ↑(Fintype.card I) * (δ - 1 - Real.log δ))
+'BlockCoding.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.same_ker.{u_1, u_2, u_3, u_5} {K : Type u_1} {V : Type u_2} {W : Type u_3} [Field K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] {Y : Type u_5} [AddCommGroup Y] [Module K Y]
+  {f : V →ₗ[K] W} {g : V →ₗ[K] Y} (le : f.ker ≤ g.ker) (fr : Module.finrank K ↥f.range ≤ Module.finrank K ↥g.range) :
+  f.ker = g.ker
+'RatioRank.same_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.one_more.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {W : Type u_3} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W] {k : ℕ} {f g : V →ₗ[K] W}
+  {S : Submodule K W} (fr : Module.finrank K ↥f.range = k + 1) (dr : Module.finrank K ↥(f - g).range ≤ k + 1)
+  (diff : ¬f.ker ≤ g.ker) (gs : g.range ≤ S) : Module.finrank K ↥(f.range ⊔ S) ≤ Module.finrank K ↥S + k
+'RatioRank.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.general_count.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2} {W : Type u_3} {I : Type u_4} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] {k : ℕ} (s : Finset I) (P : I → V →ₗ[K] W)
+  (S : Submodule K W)
+  (step : ∀ i ∈ s, ∀ (T : Submodule K W), S ≤ T → Module.finrank K ↥((P i).range ⊔ T) ≤ Module.finrank K ↥T + k) :
+  Module.finrank K ↥((s.sup fun i => (P i).range) ⊔ S) ≤ Module.finrank K ↥S + k * s.card
+'RatioRank.general_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.pair_bound.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2} {W : Type u_3} {I : Type u_4} [Field K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W] {k : ℕ}
+  (s : Finset I) (P : I → V →ₗ[K] W) (r : ∀ i ∈ s, Module.finrank K ↥(P i).range ≤ k + 1)
+  (d : ∀ i ∈ s, ∀ j ∈ s, Module.finrank K ↥(P i - P j).range ≤ k + 1) {i j : I} (hi : i ∈ s) (hj : j ∈ s)
+  (ri : Module.finrank K ↥(P i).range = k + 1) (ne : ¬(P i).ker ≤ (P j).ker) :
+  Module.finrank K ↥(s.sup fun l => (P l).range) ≤ k * s.card + 1
+'RatioRank.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.full_statement.{u_1, u_2, u_3, u_4} {K : Type u_1} {V : Type u_2} {W : Type u_3} {I : Type u_4} [Field K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W] {k : ℕ}
+  (s : Finset I) (P : I → V →ₗ[K] W) (r : ∀ i ∈ s, Module.finrank K ↥(P i).range ≤ k + 1)
+  (d : ∀ i ∈ s, ∀ j ∈ s, Module.finrank K ↥(P i - P j).range ≤ k + 1) (dim : k + 2 ≤ Module.finrank K V)
+  (ker0 : ∀ (x : V), (∀ i ∈ s, (P i) x = 0) → x = 0) : Module.finrank K ↥(s.sup fun i => (P i).range) ≤ k * s.card + 1
+'RatioRank.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioRank.projection.{u_1, u_2, u_3, u_5} {K : Type u_1} {V : Type u_2} {W : Type u_3} [Field K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] {k : ℕ} {Z : Type u_5} [AddCommGroup Z]
+  [Module K Z] (f g : V →ₗ[K] W) (p : W →ₗ[K] Z) (fr : Module.finrank K ↥f.range ≤ k + 1)
+  (gr : Module.finrank K ↥g.range ≤ k + 1) (dr : k + 2 ≤ Module.finrank K ↥(f - g).range) (pe : p ∘ₗ f = p ∘ₗ g) :
+  Module.finrank K ↥(p ∘ₗ f).range ≤ k
+'RatioRank.projection' depends on axioms: [propext, Classical.choice, Quot.sound]

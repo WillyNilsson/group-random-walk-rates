@@ -1,0 +1,7 @@
+{
+  "check": "blocks",
+  "exit_code": 0,
+  "seconds": 4.344,
+  "matches_archived_log": true,
+  "max_child_rss_kb": 9344
+}

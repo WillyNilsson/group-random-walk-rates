@@ -1,0 +1,13 @@
+Unitriangular matrices over integers and mod 2, 3, 4, 5
+leading slots 29677
+lists 1000
+negative products 1211
+nontrivial residual 763
+nontrivial retained 710
+nontrivial sort corrections 2618
+outer conjugations changing value 2011
+outer corrections 6336
+trees 2507
+Witt W2(F4): 256 additions and 256 products agree with (Z/4)[t]/(t^2+t+1)
+All 46080 GL2(W2(F4)) images in GL7(F4) are distinct with correct inverse
+2000 further exact products, including singular matrices, passed

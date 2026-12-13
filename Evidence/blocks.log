@@ -1,0 +1,7 @@
+Gprime 240 signed-exponent commutators passed
+Gprime 500 independent dense-matrix product comparisons passed
+H1 240 signed-exponent commutators passed
+H1 500 independent dense-matrix product comparisons passed
+1576 maps of rank <=2; 2483776 ordered pairs
+617400 pairs with zero joint kernel and difference of rank <=2; 529200 attain rank 3
+846720 rank 4 examples when the outer-ratio hypothesis is dropped

@@ -1,0 +1,9 @@
+{
+  "engine": "Tectonic",
+  "exit_code": 0,
+  "pages": 36,
+  "pdf_bytes": 313754,
+  "pdf_sha256": "688b61e92d5e4f9c720da47a93491696262796c03560a540fcd5721f18e3fea1",
+  "tex_sha256": "518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02",
+  "warnings": "One underfull bibliography hbox; no overfull boxes or unresolved references."
+}

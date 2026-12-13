@@ -1,0 +1,7 @@
+kernel generator and six neighboring lamp conjugations: PASS
+centered action and semigroup obstruction: PASS
+quotient endpoint counts for n=0..7: [1, 5, 25, 125, 625, 3125, 15625, 78125]
+exhaustive codewords checked: 97656
+negative controls (marker, action quotient, kernel generator): PASS
+finite cardinalities agree with H(V_n)=H(U_n)=n log 5
+All-length injectivity and the entropy-rate conclusion use the written proof.
