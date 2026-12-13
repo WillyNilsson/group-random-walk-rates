@@ -26,7 +26,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Preparation draft 1.3}
+\date{13 December 2026 \quad $\cdot$ \quad Revision 1.4}
 
 \newcommand{\F}{\mathbb F}
 \newcommand{\Q}{\mathbb Q}
@@ -75,7 +75,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the orders of the logarithmic F\o lner function and the logarithmic return probability of every infinite finitely generated amenable linear group over a field. In a triangular representation the answer uses the characters that occur together in iterated group commutators. For metabelian groups we give an intrinsic formula using associated primes. This recovers Krull dimension from the full return rate. We prove the cubic boundary criterion conjectured by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian groups. Beyond that class we determine which rates allow both boundary behaviours. A relative entropy formula gives a test for preservation of all bounded harmonic functions under quotients of nilpotent-by-abelian groups.
+We determine the orders of the logarithmic F\o lner function and the logarithmic return probability of every infinite finitely generated amenable linear group over a field and every infinite finitely generated virtually metabelian group. The return estimates apply to symmetric probability laws whose support generates the group and whose second moment is finite. In a triangular representation the answer uses characters that occur together in iterated group commutators; for metabelian groups an intrinsic associated-prime formula recovers Krull dimension from the full return rate. We prove the cubic boundary criterion for simple walks conjectured by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian groups. Among finitely generated amenable linear groups we determine which attainable rates admit both Liouville and non-Liouville behaviour for simple walks. For a countable extension with abelian kernel and surjective abelian action quotient, absence of a large module prime gives equality of the full and quotient entropy rates for every finite-entropy law centered with finite second moment in that quotient. A large prime forces strict inequality when the law's support generates the extension as a semigroup. This yields a quotient test for bounded harmonic functions on finitely generated nilpotent-by-abelian groups, for laws satisfying all of these entropy, generation and projected moment conditions. The complete classification and entropy conclusions are written proofs, supported by Lean-checked finite ingredients.
 \end{abstract}
 \paragraph{Methodology.}
 Willy Nilsson directed the research. ChatGPT/Codex developed the proofs, ran the checks and wrote the paper. Claude critiqued earlier drafts, proposed the Krull and section consequences, the rate comparison and the two examples in Section~\ref{claudecases}. ChatGPT/Codex supplied the relative entropy argument, the solution of the transient example and the sharp bounds with rank constraints. Formal coverage is specified below. No human mathematical verification is claimed.
@@ -90,7 +90,6 @@ Throughout, groups are abstract discrete groups. There is no discreteness assump
 \]
 with value $+\infty$ for an empty family. Let $\mu$ be a symmetric probability whose support generates $G$ as a group and such that $\sum_g |g|_S^2\mu(g)<\infty$. Write $p_{2n}=\mu^{*2n}(e)$. All comparisons $\asymp$ are two-sided bounds by fixed positive multiples for sufficiently large arguments. Constants can depend on the group, representation, generators and law.
 
-\newpage
 \begin{theorem}[Rates]\label{rates}
 If $G$ is amenable and linear over a field, or virtually metabelian, then
 \begin{align}
@@ -187,20 +186,20 @@ Take $d$ independent variables as multipliers. With prime subring $\Z$ the resul
 
 \subsection{Comparison with earlier work}
 
-The distinction between an abstract linear group and a discrete subgroup of a Lie group matters here. For virtually polycyclic groups of exponential growth the order $-\log p_{2n}\asymp n^{1/3}$ is classical. See Alexopoulos \cite{alex} and Coulhon, Grigor'yan and Pittet \cite[Theorem 7.10]{cgp} for lower bounds on return, and Pittet and Saloff-Coste \cite{rank} for the finite Pr\"ufer rank extension. See also \cite{gp,jk} for the wider context and the role of wreath product sections.
+The distinction between an abstract linear group and a discrete subgroup of a Lie group matters here. For virtually polycyclic groups of exponential growth the order $-\log p_{2n}\asymp n^{1/3}$ is classical. See Alexopoulos \cite{alex} and Coulhon, Grigor'yan and Pittet \cite[Theorem 7.10]{cgp} for lower bounds on return, and Pittet and Saloff-Coste \cite{rank} for the finite Pr\"ufer rank extension. Jacoboni and Kropholler \cite{jk} relate the absence of $\Z\wr\Z$ sections to torsion-free rank and return probabilities.
 
 For wreath products the finite and integer lamp orders are established results. See \cite[Theorem 5.2]{cgp}, \cite{psc} and Erschler \cite[Theorems 0--2]{er}. Saloff-Coste and Zheng \cite[Theorem 1.1]{sol} give the return rate for free metabelian groups, crediting an earlier F\o lner calculation by Erschler. These cases are checks on our formulas. The linear formula must also handle commutator interactions among unrelated characters in a nonsplit subgroup.
 
 The printed results of Jacoboni \cite[Theorems 1.1 and 1.2, Proposition 1.3, Theorem 1.9]{jac} characterize the large-return threshold for metabelian groups. For torsion derived subgroup she gives a lower bound on return and obtains the matching order in the split case. Her Theorem 1.9(2) gives the upper bound under the additional hypothesis of a nice section whose torsion does not divide the dimension. The upper bound on return for torsion-free groups of dimension $k\ge2$ in Theorem 1.9(1) matches the slower of the two rates above. Our Theorem~\ref{meta} decides between them on the original module even for nonsplit groups.
 
-For the direct-sum method for lower bounds on F\o lner functions see Erschler and Zheng \cite[Corollary 1.2]{ez} and Saloff-Coste and Zheng \cite[Proposition 3.1]{scz}. The new lower bound permits noncommuting choices and a controlled number of collisions. Its field input is the spacing property asked for by Erschler, Frisch and Rychnovsky \cite[Question 1.2]{efr}. We give the analytic argument needed here. There is also a formal proof in \cite{height} and an independent public submission for the ordinary polynomial problem \cite{pr}.
+For the direct-sum method for lower bounds on F\o lner functions see Erschler and Zheng \cite[Corollary 1.2]{ez} and Saloff-Coste and Zheng \cite[Proposition 3.1]{scz}. The new lower bound permits noncommuting choices and a controlled number of collisions. Its field input is the spacing property asked for by Erschler, Frisch and Rychnovsky \cite[Question 1.2]{efr}. We give the analytic argument needed here. There is also a formal proof in \cite{height} and a separate public submission for the ordinary polynomial problem \cite{pr}.
 
 \paragraph{A sharp boundary test.}
 For a finitely generated group call a walk simple if the law is uniform on a finite symmetric generating set. A walk is Liouville if every bounded harmonic function is constant. Section~\ref{boundary} proves that an infinite virtually metabelian group has a non-Liouville simple walk exactly when
 \[
                             \log\Fol_G(R)\ge cR^3
 \]
-for some $c>0$ and all sufficiently large $R$. This covers the two-dimensional conjecture of Erschler and Frisch \cite[p.~5]{ef}. Sections~\ref{extension} and~\ref{attain} give a one-sided bound beyond the metabelian case, a relative test for bounded harmonic functions and sharp examples showing exactly how much the two rates can decide. All entropy arguments needed here are included.
+for some $c>0$ and all sufficiently large $R$. This proves the cubic criterion conjectured for linear groups of $2\times2$ matrices by Erschler and Frisch \cite[\S1.1, concluding discussion]{ef}. Sections~\ref{extension} and~\ref{attain} give a one-sided bound beyond the metabelian case, a relative test for bounded harmonic functions and sharp examples showing exactly how much the two rates can decide. All entropy arguments needed here are included.
 
 Erschler and Frisch \cite[Theorem B, Theorem 6.4]{ef} reduce the upper triangular problem to two-dimensional blocks. Their Corollary D gives the positive-characteristic simple-walk dichotomy. Their Corollary C gives triviality for simple and symmetric finite-second-moment walks when no basic block contains a three-dimensional wreath product and, in characteristic zero, every block containing the integer lamp group over $\Z^2$ is itself isomorphic to that group. Their Corollary 8.15 covers the low Krull dimension range. Erschler, Frisch and Rychnovsky \cite[Theorems A and B]{efr} treat the torsion-free Baumslag example in two variables and a three-multiplier spacing criterion. We use spacing inside a larger action, which can have extra directions and integer relations. The critical case has $d=2$, $r\ge3$ in characteristic zero. The bridge to the two growth rates, the nonsplit formulas and the sharp restrictions on the two behaviours are separate from the earlier block reduction.
 
@@ -1014,14 +1013,20 @@ For a large prime repeat the construction in Corollary~\ref{met} on three indepe
 \end{proof}
 
 \subsection{A relative entropy identity}\label{relentropy}
-Suppose $1\to M\to V\to U\to1$ is an extension of countable groups with $M$ abelian. Its action factors through $U\to Q$, with $Q$ finitely generated abelian. Write $h_V,h_U$ for the entropy rates of a finite-entropy law and its projection. We only require centering and finite second moment in $Q$, meaning that the free part of the projected increment has mean zero and finite second moment.
+Suppose $1\to M\to V\to U\to1$ is an extension of countable groups with $M$ abelian. Require the action factorization to have the form
+\[
+             U\xrightarrow{\rho} Q\longrightarrow\operatorname{Aut}(M),
+             \qquad \rho\text{ surjective},
+\]
+where $Q$ is finitely generated abelian, and put $A=\Z[Q]$.
+Equivalently, if an initial factorization uses a larger abelian group, replace it by the image of $\rho$ and compute the module primes over the resulting group ring. A subgroup of a finitely generated abelian group is again finitely generated. Write $h_V,h_U$ for the entropy rates of a law and its projection. Centering in $Q$ means that the free part of the projected increment has mean zero.
 
 \begin{theorem}\label{lift}
-If no prime over the annihilator of any $b\in M$ is large, then
+Let $\mu$ be a probability law on $V$ with finite entropy. If its projection to $Q$ is centered with finite second moment, and no proper prime of $A$ over the annihilator of any $b\in M$ is large, then
 \[
                             h_V=h_U.
 \]
-There is no generation assumption. Conversely, if the law generates $V$ as a semigroup and such a prime exists, then $h_V>h_U$, even without moment or centering assumptions.
+This direction needs no generation assumption. If instead the support of $\mu$ generates $V$ as a semigroup and such a large prime exists, then $h_V>h_U$. The strict direction requires finite entropy but no centering or moment assumption. Both conclusions use the surjective action factorization specified above.
 \end{theorem}
 
 \begin{proof}
@@ -1057,9 +1062,32 @@ Since the record list determines $U_{kn}$, the conditional cost of $S_n$ given t
 $\bits(V_{kn})\le n[\bits(U_k)+\bits(z)]+o(n)$.
 Taking limits in the same order proves the identity. Conditioning here prevents paying twice for a quotient of positive entropy.
 
-Finally suppose a large prime occurs. Use the dissociated orbit constructed in Proposition~\ref{section}. In Lemma~\ref{bits}, semigroup generation lets us choose the switch words to be the identity and a positive word for $b$, padding by lazy steps. The revealed data there determine the entire projected endpoint in $U$, since both switches have the same image. Thus the same positive linear lower bound applies to the entropy of the endpoint \emph{conditional on} its image in $U$. Dividing by time gives a strict gap for the lazy laws and hence for the original laws.
+Finally suppose a large prime occurs. The field construction in Proposition~\ref{section} supplies three dissociated multiplier directions in the image of $Q$. Surjectivity of $\rho$ lifts these directions, and a finite generating set of $Q$, to $U$ and then to $V$. Together with $b$ these lifts lie in a finitely generated subgroup mapping onto $Q$, so the algebraic orbit construction of that proposition applies even though $V$ itself need only be countable. Thus the directions used by the entropy argument are accessible to the walk. Semigroup generation represents all the required lifts and $b$ by positive words in the support. In Lemma~\ref{bits} choose the switch words to be the identity and a positive word for $b$, padding by lazy steps. The revealed data there determine the entire projected endpoint in $U$, since both switches have the same image. Thus the same positive linear lower bound applies to the entropy of the endpoint \emph{conditional on} its image in $U$. Dividing by time gives a strict gap for the lazy laws and hence for the original laws.
 \end{proof}
 
+
+\paragraph{Why the acting quotient must be the image.}
+The surjectivity hypothesis cannot be omitted from the strict direction.
+Take $U=1$, $Q=\Z^3$, and let $V=M$ be the additive group of
+$\F_2[\Z^3]$. Give $M$ the shift action of $Q$. Pulling it back along
+the zero map $U\to Q$ gives the trivial conjugation action of $V$.
+The monomial $1$ has annihilator $(2)$ in $\Z[Q]$, with $d=r=3$,
+so this artificially enlarged action has a large prime.
+Enumerate the monomial basis as $e_1,e_2,\ldots$ and put
+$\mu(e_i)=2^{-i}$. This law is symmetric, generates $V$ as a semigroup,
+and has entropy $2\log2$; its projected increments in $Q$ are zero.
+Nevertheless $h_V=h_U=0$. Indeed, retain the first $m$ lamp coordinates
+and replace every step among them by zero in a tail record $Z_m$.
+The retained endpoint has at most $2^m$ values, while the remaining
+endpoint is determined by the $n$ independent tail records. Hence
+\[
+ \bits(V_n)\le m\log2+n\bits(Z_m),\qquad
+ \bits(Z_m)=-(1-2^{-m})\log(1-2^{-m})+(m+2)2^{-m}\log2\longrightarrow0.
+\]
+First let $n$ and then $m$ tend to infinity. With the corrected acting
+quotient $\im\rho=0$, the group ring is just $\Z$ and the spurious
+rank-three prime no longer occurs. This example was identified in the
+public certXiv review of version~1 of this paper.
 
 \paragraph{Why semigroup generation is needed.}
 The distinction between group and semigroup generation already occurs in the
@@ -1118,7 +1146,7 @@ Take $N\triangleleft H$ nilpotent, $H$ finitely generated, $Q=H/N$ abelian. Put 
 They inject into the corresponding layers of $N$. An $A$-module passes the test below if no large prime contains the annihilator of any of its elements.
 
 \begin{corollary}\label{radical}
-Suppose $\mu$ has finite entropy, generates $H$ as a semigroup and projects to a centered finite-second-moment law on $Q$. For every normal subgroup $J$ the following are equivalent.
+Let $\mu$ be a probability law on $H$ with finite entropy whose support generates $H$ as a semigroup. Assume that its projection under the canonical surjection $H\to Q=H/N$ is centered and has finite second moment; no second moment on $H$ is required here. For every normal subgroup $J$ the following are equivalent.
 \begin{enumerate}
 \item All $M_i(J)$ pass the test.
 \item $h_H=h_{H/J}$.
@@ -1127,7 +1155,7 @@ Suppose $\mu$ has finite entropy, generates $H$ as a semigroup and projects to a
 In particular the kernel of the action on bounded harmonic functions is independent of the law in this class.
 \end{corollary}
 \begin{proof}
-Pass down from $H$ to $H/(J\cap N)$ by successively killing $J\cap N_i$ in decreasing order of $i$. Theorem~\ref{lift} applies at each step. The remaining image of $J$ is central since $[H,J]\subseteq J\cap N$. Use Theorem~\ref{lift} once more with trivial acting quotient. All entropy losses are nonnegative, so 1 and 2 are equivalent.
+Pass down from $H$ to $H/(J\cap N)$ by successively killing $J\cap N_i$ in decreasing order of $i$. At each step the intermediate quotient still maps surjectively onto $Q=H/N$, because the removed subgroup lies in $N$. Theorem~\ref{lift} therefore applies with its corrected action hypothesis and the same projected law. The remaining image of $J$ is central since $[H,J]\subseteq J\cap N$. Use Theorem~\ref{lift} once more with the surjective map to the trivial acting quotient. All entropy losses are nonnegative, so 1 and 2 are equivalent.
 
 For clarity we give the entropy argument for 2 and 3. Make the walk lazy. Call its position $X_n$ and its projection $Y_n$. For fixed $k$ the information $I(X_k;X_n)$ tends to $k h_H$ for this lazy law by the decreasing entropy increments in Lemma~\ref{lazy}. Likewise $I(X_k;Y_n)=I(Y_k;Y_n)\to k h_{H/J}$. Their difference is $I(X_k;X_n\mid Y_n)$.
 
@@ -1220,7 +1248,7 @@ For sharpness with all pairs visible, choose $m$ multiplicatively independent $z
                  \diag\big(z_i^{n_{c(i)}}\big)_{i=1}^m,
                  \qquad n\in\Z^3,
 \]
-and the simple transvections. The rank modulo scalars is three. Each ratio has rank at most two, and all pairs are visible by elementary commutators. Filter the unitriangular kernel by setting its entries zero in increasing order of distance from the diagonal. Each layer embeds in the additive field with the corresponding ratio action. The recurrent part of the proof of Theorem~\ref{lift} applies to each such subgroup verbatim. The diagonal quotient has zero rate, giving the Liouville property. Each successive ratio supplies both incident multipliers independently. Thus the nested commutator realizes arbitrary products in the $z_i$ at linear cost, giving the asserted rates. To attain $2m-4$ for $m\ge4$ take a size-$(m-1)$ example of Theorem~\ref{fixed} with two active columns at full capacity and attach a single independent diagonal coordinate of rank one. This direct product has $q_*=3$, remains Liouville and has the stated rate.
+and the simple transvections. The rank modulo scalars is three. Each ratio has rank at most two, and all pairs are visible by elementary commutators. Filter the unitriangular kernel by setting its entries zero in increasing order of distance from the diagonal. Each layer embeds in the additive field with the corresponding ratio action. Use the actual image of each ratio homomorphism as its acting quotient. The recurrent part of the proof of Theorem~\ref{lift} applies to each such subgroup verbatim. The diagonal quotient has zero rate, giving the Liouville property. Each successive ratio supplies both incident multipliers independently. Thus the nested commutator realizes arbitrary products in the $z_i$ at linear cost, giving the asserted rates. To attain $2m-4$ for $m\ge4$ take a size-$(m-1)$ example of Theorem~\ref{fixed} with two active columns at full capacity and attach a single independent diagonal coordinate of rank one. This direct product has $q_*=3$, remains Liouville and has the stated rate.
 \end{proof}
 
 
@@ -1250,7 +1278,7 @@ Write each block endpoint as a matrix with diagonal $(a,b,1)$ and entries $(u,v,
 \[
                       \sum_{i=1}^n (a_1\cdots a_{i-1})\,\Delta w_i .
 \]
-All cross terms are fixed by the quotient records. Apply \eqref{record} with any section, revealing the tail of the corner errors. Every remaining coefficient lies in a fixed finite set $T\subset\Q(x,y)$. On confinement of the projected prefixes to radius $\delta\sqrt n$ in $D_{13}$, Lemma~\ref{fieldup} costs only $O_T(\delta^2 n)$ in logarithmic cardinality, since this group has transcendence degree one. The coefficients in $T$ are allowed to depend on $x$. The positive-probability argument of Theorem~\ref{lift} proves zero entropy. The same calculation works on any additive subgroup of the field with this action. In particular every symmetric adapted finite-second-moment walk on $H_1$ is Liouville.
+All cross terms are fixed by the quotient records. The group $D_{13}$ is the actual image of the outer-ratio homomorphism on this quotient. Apply \eqref{record} with any section, revealing the tail of the corner errors. Every remaining coefficient lies in a fixed finite set $T\subset\Q(x,y)$. On confinement of the projected prefixes to radius $\delta\sqrt n$ in $D_{13}$, Lemma~\ref{fieldup} costs only $O_T(\delta^2 n)$ in logarithmic cardinality, since this group has transcendence degree one. The coefficients in $T$ are allowed to depend on $x$. The positive-probability argument of Theorem~\ref{lift} proves zero entropy. The same calculation works on any additive subgroup of the field with this action. In particular every symmetric adapted finite-second-moment walk on $H_1$ is Liouville.
 
 The large number of corner values obtainable by choosing two independent conjugations is compatible with the much smaller conditional count for a typical walk. This example attains the polynomial exponent of Theorem~\ref{projective} with a transient quotient even after scalar matrices are removed. A non-Liouville example with the same $m,q,q_*$ and rates is the affine group above embedded as a two-by-two block with last entry one.
 
@@ -1277,16 +1305,15 @@ The growth classification uses the cited algebraic group and commutative algebra
 \bibitem{dm} T. De Medts, \href{https://algebra.ugent.be/~tdemedts/files/LinearAlgebraicGroups-TomDeMedts.pdf}{Linear Algebraic Groups}, Ghent University, 2025--26.
 \bibitem{dklt} T. Delabie, J. Koivisto, F. Le Maître and R. Tessera, \href{https://arxiv.org/abs/2002.00719v5}{Quantitative measure equivalence between amenable groups}, Ann. Henri Lebesgue 5 (2022). Numbering here follows arXiv:2002.00719v5.
 \bibitem{ef} A. Erschler and J. Frisch, \href{https://arxiv.org/abs/2206.11111v3}{Poisson boundary of group extensions}, arXiv:2206.11111v3 (2025). The v3 PDF is titled \emph{Poisson boundary of nilpotent-by-abelian groups}; citations use that version's numbering.
-\bibitem{efr} A. Erschler, J. Frisch and M. Rychnovsky, \href{https://arxiv.org/abs/2305.13231}{Poisson boundary for upper-triangular groups}, arXiv:2305.13231 (2023).
+\bibitem{efr} A. Erschler, J. Frisch and M. Rychnovsky, \href{https://arxiv.org/html/2305.13231v1}{Poisson boundary for upper-triangular groups}, arXiv:2305.13231v1 (2023).
 \bibitem{ez} A. Erschler and T. Zheng, \href{https://arxiv.org/abs/1708.04730v3}{Isoperimetric inequalities, shapes of F\o lner sets and groups with Shalom's property $H_{\rm FD}$}, arXiv:1708.04730v3 (2023).
-\bibitem{gp} S. Garrabrant and I. Pak, \href{https://doi.org/10.4171/JCA/1-2-1}{Words in linear groups, random walks, automata and P-recursiveness}, J. Comb. Algebra 1 (2017), 127--144.
 \bibitem{jac} L. Jacoboni, \href{https://doi.org/10.5802/aif.3291}{Metabelian groups with large return probability}, Ann. Inst. Fourier 69 (2019), 2121--2167.
 \bibitem{jk} L. Jacoboni and P. Kropholler, \href{https://doi.org/10.5802/ahl.51}{Soluble groups with no $\Z\wr\Z$ sections}, Ann. Henri Lebesgue 3 (2020), 981--998.
 \bibitem{lbm} A. Le Boudec and N. Matte Bon, \href{https://arxiv.org/abs/2205.11924v2}{Growth of actions of solvable groups}, arXiv:2205.11924v2 (2022).
 \bibitem{kot} M. Kotowski and B. Vir\'ag, \href{https://arxiv.org/abs/1408.6895}{Non-Liouville groups with return probability exponent at most $1/2$}, Electron. Commun. Probab. 20 (2015), paper 12.
 \bibitem{pz} Y. Peres and T. Zheng, \href{https://arxiv.org/abs/1609.05174v2}{On groups, slow heat kernel decay yields Liouville property and sharp entropy bounds}, arXiv:1609.05174v2 (2017).
-\bibitem{height} W. Nilsson (direction) and ChatGPT/Codex (technical work), \emph{Exponential height and the spaced polynomial property}, companion manuscript and Lean source, 12 December 2026.
-\bibitem{stab} W. Nilsson (direction) and ChatGPT/Codex (technical work), \emph{Stability of the Liouville property for nilpotent-by-abelian and linear groups}, companion manuscript and partial formalization, 12 December 2026.
+\bibitem{height} W. Nilsson, \href{https://certxiv.org/abs/certxiv:2612.00064/exponential-height-and-the-spaced-polynomial-property}{\emph{Exponential height and the spaced polynomial property}}, certXiv:2612.00064, version 2 (2026). Technical work by ChatGPT/Codex.
+\bibitem{stab} W. Nilsson, \href{https://github.com/WillyNilsson/liouville-stability-lean}{\emph{Stability of the Liouville property for nilpotent-by-abelian and linear groups}}, companion manuscript and finite formal components, version 1.1 (2026). Technical work by ChatGPT/Codex; the group dichotomy remains written.
 \bibitem{pr} \texttt{@alinamuliak}, \href{https://github.com/lefttosolve2/open-math-agents/pull/257713}{public proof submission for MO 466903}, Left to Solve, 11 December 2026.
 \bibitem{scz} L. Saloff-Coste and T. Zheng, \href{https://arxiv.org/abs/1510.08830}{Isoperimetric profiles and random walks on some permutation wreath products}, arXiv:1510.08830 (2015).
 \bibitem{spr} T. A. Springer, \emph{Linear Algebraic Groups}, 2nd ed., Birkh\"auser, 1998.

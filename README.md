@@ -1,39 +1,32 @@
-# Rates 1.3: private submission candidate
+# Rates 1.4: correction of the relative entropy statement
 
 **Return probabilities and Følner functions of linear and metabelian groups**
 
-13 December 2026. Project direction: Willy Nilsson. Technical work, manuscript preparation, and audit: ChatGPT/Codex. Claude's contributions to earlier drafts remain acknowledged in the manuscript. This package has not been submitted to or assessed by certXiv.
+13 December 2026. Project direction: Willy Nilsson. Technical work, manuscript preparation and verification: ChatGPT/Codex. Claude's contributions to earlier drafts remain acknowledged in the manuscript.
 
-## What is ready
+The version-1 paper is [certXiv:2612.00068](https://certxiv.org/abs/certxiv:2612.00068). This package prepares a material correction to its general relative entropy theorem. The public review correctly observed that an action factorization U → Q need not be onto, allowing module primes arising from directions inaccessible to the walk. **Theorem 28 now requires U ↠ Q.** It also includes the counterexample and a direct proof of its zero entropy rate. Corollary 29 already uses the canonical quotient Q=H/N, and the revised proof checks surjectivity at every stage.
 
-`Manuscript/source.pdf` is the revised 36-page draft; `Manuscript/source.tex` is its source. The draft adds a centered, finite-support sharpness example for the generation hypothesis in Theorem 28, explains the density step in Theorem 32 more explicitly, and records the two titles attached to the same Erschler–Frisch arXiv version. All theorem numbers and existing theorem statements are preserved. No upstream repository content was modified during this preparation.
+`Manuscript/source.tex` and `Manuscript/source.pdf` contain revision 1.4. `REVIEW_RESPONSE.md` explains the mathematical repair and the other public review points. `AUDIT.md` acknowledges the earlier missed hypothesis, reconstructs the corrected argument and states the limits of the checks. `CLAIMS.md` gives fully qualified formal names and the remaining written steps. `references.bib` matches the manuscript's bibliography. The complete classification and entropy theorems remain written proofs.
 
-`AUDIT.md` gives the mathematical reconstruction, remaining scope limits, exact source identities, literature findings, and changes. `CLAIMS.md` maps each formal target to the manuscript and states which parts remain written proofs.
+## Verification
 
-## Observed verification
+The seven finite ingredient modules, Target audit wrapper, build configuration, pinned dependencies and four exact finite programs are unchanged from the published snapshot. Their archived source build, 79 axiom reports and complete fresh Target replay remain applicable to those exact bytes. The local fresh replay took 202.335 seconds including target compilation, with peak child RSS 2,474,224 KiB, and exited zero. Only `propext`, `Classical.choice` and `Quot.sound` occur in the audited reports. No new Lean run is presented as evidence for the prose correction.
 
-- All four exact finite Python programs passed. The three original programs matched their archived outputs byte-for-byte; the new example passed 97,656 exhaustive word checks and its negative controls.
-- All seven local Lean modules compiled using Lean 4.33.1 and the pinned Mathlib commit. The 79 printed axiom reports passed the checker, with only `propext`, `Classical.choice`, and `Quot.sound` reported.
-- A single fresh `leanchecker --fresh Target` replay covering all seven modules and their transitive imports exited zero. The measured run took 202.335 seconds including target compilation, with peak child resident memory of 2,474,224 KB. Its raw stdout/stderr log is empty because successful replay was silent; the result is in `Evidence/lean-kernel.json`.
-- The final PDF compiled successfully and was visually checked, including the added example, changed proof paragraph, and final bibliography. One underfull bibliography line remains; there are no overfull boxes or unresolved references.
-
-**Scope:** the complete growth classification and entropy theorems remain written proofs. The Lean files prove finite supporting ingredients. The new infinite sharpness example has a written proof and independent exact finite checks, not a Lean theorem. No human expert verification is claimed.
+The 1.4 package's finite replay, PDF build, source comparison and bibliography check have their own record in `Evidence/revision-1.4-checks.json`. Neither finite enumeration nor the finite Lean statements prove the infinite entropy counterexample or the corrected general theorem. Those proofs are written explicitly. No human expert verification is claimed.
 
 ## Read-only finite replay
 
-From this directory, with standard-library Python 3:
+From this directory, using standard-library Python:
 
 ```bash
 python3 -I -S -B verify.py
 ```
 
-The wrapper checks `SHA256SUMS`, runs the four programs under `Checks`, compares their output with `Evidence`, and applies the supplementary Lean source and version-pin screen. It does not write files, install dependencies, or access the network. A failure exits nonzero. Its successful result does not certify the infinite mathematical claims.
+This wrapper checks `SHA256SUMS`, executes the four exact finite programs under `Checks`, compares their output with the archived transcripts, and runs a supplementary Lean source and version-pin screen. It does not write files, install dependencies or access the network. The source screen is not a kernel replay. `certxiv.json` declares this wrapper with a 180-second limit and separately declares the Lean project at `Proof`.
 
-`certxiv.json` declares this wrapper with a 180-second limit and separately declares the Lean project at `Proof`. It uses one check entry and one Lean path. No certification tier is claimed.
+## Lean reproduction
 
-## Lean replay
-
-The project pins `leanprover/lean4:v4.33.1` and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. Dependencies must first be populated in the ordinary Lake manner, using the supplied lockfile. On a populated matching project:
+The project pins `leanprover/lean4:v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Populate dependencies using the supplied Lake lockfile, then run:
 
 ```bash
 cd Proof
@@ -43,19 +36,19 @@ python3 -I -S -B check.py --check-deps --report /tmp/rates-target.log
 LEAN_NUM_THREADS=1 lake env leanchecker --fresh Target
 ```
 
-`Target.lean` imports every local module, so this one fresh replay checks the complete local import graph without launching a separate environment for each module. The original `Proof/replay.sh` also remains available; it performs a fresh replay for each of the seven modules separately and repeats dependency work. Mathlib source was not rebuilt from scratch in this audit: the pinned compiled dependencies were used and their import graph was freshly kernel-checked.
+`Target.lean` imports every local module, so one fresh replay checks the complete local import graph. The original `Proof/replay.sh` also remains available; it separately replays each ingredient and repeats dependency work. The recorded local audit used pinned compiled Mathlib dependencies and freshly kernel-checked their imported declaration graph.
 
-## PDF build
-
-Use the standard packages named in the source and either XeLaTeX, run enough times for references to stabilize, or Tectonic:
+## PDF reproduction
 
 ```bash
 cd Manuscript
 tectonic -X compile --untrusted source.tex
 ```
 
-The supplied PDF was made with Tectonic. PDF metadata, fonts, and compiler versions can change output bytes, so exact source identity is recorded separately from the PDF hash.
+The bibliography is written directly in the TeX source; the matching root `references.bib` supports citation indexing. PDF output bytes can depend on the compiler and fonts, so the manuscript source identity is recorded separately.
 
-## Source provenance
+## Provenance and status
 
-The base manuscript is `papers/Rates/paper.tex` at commit `aec8694f601890141c55b430f49daa37ede489eb` in `WillyNilsson/paper-review`, byte-identical to the Rates 1.2 replay archive. Its SHA-256 is `d828d99139e45986d481aa9fe2fbe6737ff0795cd359d204c45bcdd27a32d34f`. The revised source SHA-256 is `518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02`. Current files and evidence are covered by `SHA256SUMS`. The package excludes build directories, caches, symlinks, and external dependencies.
+The exact published base is [commit c8801028](https://github.com/WillyNilsson/group-random-walk-rates/tree/c8801028904101a992f37831d1b07d9529811a7e), tree `82cb9bd10eec3d85be51e9bc852077ea3eb4ffb4`. Its manuscript SHA-256 is `518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02`. The revised manuscript SHA-256 is `3f5d2e2e9bb594eae7c337fccb93ff24587e6a39e79947a3f74bbe4570e4f824`. `Evidence/revision-1.4.json` records the source comparison and unchanged formal inputs; `SHA256SUMS` covers the current package.
+
+This folder prepares the next revision of the published paper. It does not itself assert a venue decision or a new venue replay for revision 1.4.

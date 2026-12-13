@@ -2,29 +2,35 @@
 
 13 December 2026. Project direction: Willy Nilsson. Technical work and this report: ChatGPT/Codex.
 
-## Decision
+## Decision and correction
 
-The focused audit found no counterexample to the stated relative entropy theorem, its quotient corollary, or the visibility argument examined here. It produced a useful new sharpness example: even a centered, finitely supported law whose support generates the group can have a large kernel prime and **zero relative entropy**. Semigroup generation is therefore a substantive hypothesis in the strict-gap direction of Theorem 28. The manuscript already had that hypothesis; the new example strengthens its explanation.
+The public certXiv review of version 1 found a real counterexample to the literal strict direction of Theorem 28: the action factorization U → Q was allowed to have proper image. This audit's earlier statement that no counterexample had been found missed that hypothesis gap. The correction is to require U ↠ Q, or first replace Q by the image and recompute the module-prime test over its group ring.
 
-An isolated preparation draft is included. It preserves all theorem numbers, expands the density step in Theorem 32, adds the sharpness example, and clarifies a genuine discrepancy between an arXiv metadata title and the corresponding PDF title. The original source is unchanged outside this candidate.
+Revision 1.4 makes that hypothesis explicit, gives the review's counterexample with a complete elementary entropy-rate proof, and explains exactly where surjectivity supplies accessible directions in the strictness argument. Corollary 29 already uses Q=H/N; the revised proof checks that the canonical surjection survives every intermediate quotient. The centered five-step example from revision 1.3 concerns a separate issue: group generation cannot replace semigroup generation, even when U ↠ Q.
 
-The packet supports a submission described as **written proofs with Lean-checked finite ingredients and exact finite tests**. It does not support describing the entire growth or entropy classification as formally proved. This distinction is already present in the manuscript and is made explicit in `CLAIMS.md`.
+The full classification, relative entropy theorem and quotient criterion are written mathematics. The seven unchanged Lean modules prove finite supporting ingredients. Their successful source build, 79 axiom reports and complete Target fresh kernel replay do not establish the corrected infinite theorem. There is no claim of human mathematical verification or exhaustive priority checking.
 
 ## Source identity and audit limits
 
-The source was fetched from `WillyNilsson/paper-review`, commit `aec8694f601890141c55b430f49daa37ede489eb`, path `papers/Rates/paper.tex`, Git blob `72563e28c21a7791733c5d0b202a46660b6e9172`. It is byte-for-byte identical to `Manuscript/source.tex` in the Rates 1.2 private replay archive:
+The published version-1 repository is [WillyNilsson/group-random-walk-rates](https://github.com/WillyNilsson/group-random-walk-rates), at commit `c8801028904101a992f37831d1b07d9529811a7e`, tree `82cb9bd10eec3d85be51e9bc852077ea3eb4ffb4`. Its manuscript source is the preparation draft 1.3, SHA-256 `518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02`. The revised 1.4 manuscript SHA-256 is `3f5d2e2e9bb594eae7c337fccb93ff24587e6a39e79947a3f74bbe4570e4f824`. `Evidence/revision-1.4.json` records the base and the unchanged proof/build inputs; `SHA256SUMS` records the current files.
 
-`d828d99139e45986d481aa9fe2fbe6737ff0795cd359d204c45bcdd27a32d34f`
+Historical line references below refer to `papers/Rates/paper.tex` at private review commit `aec8694f601890141c55b430f49daa37ede489eb`, Git blob `72563e28c21a7791733c5d0b202a46660b6e9172`, source SHA-256 `d828d99139e45986d481aa9fe2fbe6737ff0795cd359d204c45bcdd27a32d34f`. That source is byte-identical to the Rates 1.2 replay archive. These references identify the earlier reconstruction rather than the present page layout.
 
-All original line numbers below refer to that pinned source. The revised preparation source has SHA-256:
+The focused review examined the relative entropy argument, quotient criterion, second cubic example, fixed-rank realizations, positive-characteristic argument and visibility step. Previous review, response and formal-scope files were consulted. This was not a blinded review or a complete independent derivation of every cited result. The public review supplied the material correction documented here; its private coaching material is not part of this package.
 
-`518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02`
+## 1. Relative entropy: corrected action hypothesis and written argument
 
-The fresh review reconstructed the relative entropy argument and checked its main failure modes, the quotient argument, the second cubic example, fixed-rank realizations, and the positive-characteristic/visibility argument in Theorem 32. The original classification scaffold and its finite proof components were also examined. Previous review, response, and formal-scope files were consulted; this was not a blinded review. No human mathematical review or complete independent rederivation of every cited algebraic/analytic theorem is claimed.
+The corrected setup is `1 → M → V → U → 1`, with M abelian, U ↠ Q and Q finitely generated abelian. The small-prime direction assumes finite entropy and a projection centered with finite second moment in Q. It needs no generation. The strict large-prime direction assumes finite entropy and semigroup generation, without a moment or centering condition.
 
-## 1. Relative entropy: the delicate steps survive the audit
+Without surjectivity, take U=1, Q=Z³ and V=M=F₂[Z³] additively. Q acts by shifts, but its pullback along U→Q is the trivial conjugation action. The monomial 1 has annihilator (2) in Z[Q], so the fictitious quotient contributes a large prime with r=d=3. Enumerate the monomial basis eᵢ and put μ(eᵢ)=2⁻ⁱ. This symmetric law generates V as a semigroup and has entropy 2 log 2, while its projected increments vanish. Retaining the first m lamp bits and recording only the remaining increments gives
 
-Theorem 28 is at original lines 1016–1061. Write the extension as `1 → M → V → U → 1`, with `M` abelian and the action factoring through a finitely generated abelian group `Q`. The small-prime direction assumes a finite-entropy law whose projection to the free part of `Q` is centered with finite second moment. It does not assume generation. The strict large-prime direction explicitly assumes semigroup generation and dispenses with centering and moment bounds.
+`H(Vₙ) ≤ m log 2 + n H(Zₘ)`,
+
+where `H(Zₘ) = −(1−2⁻ᵐ) log(1−2⁻ᵐ) + (m+2)2⁻ᵐ log 2 → 0`. First n→∞ and then m→∞ proves h_V=h_U=0. Computing over the corrected image Q=0 removes the spurious rank-three prime.
+
+The repaired strictness proof lifts a finite generating set and the dissociated multiplier directions of Q to V, along with the kernel element b. They lie in a finitely generated subgroup mapping onto Q; its cyclic module generated by b has the same annihilator. The algebraic orbit construction therefore applies even for countable V. Semigroup generation then realizes the required elements by positive support words in the original walk. The conditional switch argument is applied to that walk. No passage from a subgroup's absolute non-Liouville property to arbitrary ambient laws is assumed.
+
+The following reconstruction concerns the remaining written steps under this corrected setup.
 
 ### A block record does not need conditional independence
 
@@ -50,7 +56,7 @@ For an arbitrary countable module, the retained finite set generates a finitely 
 
 For a large prime, the paper constructs a dissociated three-dimensional orbit. Semigroup generation supplies positive switch words for the identity and the desired kernel element, with equal lengths after laziness. All revealed data determine the quotient endpoint. The ordered switch estimate therefore gives entropy conditional on that endpoint, not merely positive absolute entropy. Dividing by time gives a strict relative gap. Absolute positivity under group generation would not suffice when the quotient already has positive entropy.
 
-## 2. New centered sharpness example
+## 2. Centered sharpness example from revision 1.3
 
 The added paragraph after Theorem 28 uses `U = F(a,b,c,t)`, `Q = Z³`, and the action map
 
@@ -68,7 +74,7 @@ The words `a,b,c,t,ab⁻¹c` concatenate without cancellation. Each inverse `b` 
 
 `H(V_n) = H(U_n) = n log 5`, hence `h_V = h_U = log 5`.
 
-This is a counterexample to replacing semigroup generation by group generation, even while retaining the centering and finite-support assumptions. It is not a counterexample to the theorem as written. The free-group quotient is allowed by Theorem 28's countable-group scope; the example does not assert an amenable version of this sharpness statement.
+This is a counterexample to replacing semigroup generation by group generation, even while retaining the centering and finite-support assumptions. It is not a counterexample to the corrected theorem, because that theorem retains semigroup generation in its strict direction. The free-group quotient is allowed by Theorem 28's countable-group scope; the example does not assert an amenable version of this sharpness statement.
 
 `Checks/generation.py` independently checks the semidirect arithmetic, the lamp-generation identity, six neighboring conjugates, exact centering, and the exponent obstruction. It exhausts 97,656 codewords of lengths 0 through 7; cardinalities are `1,5,25,125,625,3125,15625,78125`. Negative controls show failure of unique coding without the inverse-letter marker, failure of kernel generation without the lamp, and loss of information when only the acting quotient is retained. The all-length result follows from the written decoder proof, not from this finite enumeration. Another agent independently checked the mathematical construction during this preparation.
 
@@ -76,7 +82,7 @@ Erschler–Frisch already discuss the necessity of semigroup generation in their
 
 ## 3. Corollary 29 and the transient cubic example
 
-Corollary 29 occupies original lines 1064–1091. Killing the layers `J ∩ N_i` in descending order applies the relative theorem one abelian layer at a time. The residual image of `J` is central because `[H,J] ⊆ J ∩ N`; its entropy cost is then zero. Entropy losses are nonnegative, so a large-prime layer cannot be canceled by another layer.
+Corollary 29 occupies original lines 1064–1091. Killing the layers `J ∩ N_i` in descending order applies the relative theorem one abelian layer at a time. Each killed subgroup lies in N, so every intermediate quotient continues to map onto Q=H/N. The final central residual uses the trivial acting quotient, also surjectively. The residual image of `J` is central because `[H,J] ⊆ J ∩ N`; its entropy cost is then zero. Entropy losses are nonnegative, so a large-prime layer cannot be canceled by another layer.
 
 For the boundary equivalence, the quotient endpoint is a function of the full endpoint. The Markov property gives `I(X_k;Y_n)=I(Y_k;Y_n)`, and the difference from `I(X_k;X_n)` is conditional information. Equality of entropy rates, Pinsker, and the ability to realize every element at a common lazy time yield agreement of harmonic functions on cosets. The converse uses the finite-alphabet argument followed by entropy-tail lumping. Finite entropy controls that last approximation; total-variation convergence alone without the tail argument would not do so.
 
@@ -109,7 +115,7 @@ The three archived programs were rerun under `python3 -I -S -B`, each exiting ze
 
 The seven local Lean modules compiled from their unchanged sources with the pinned toolchain and matching cached Mathlib. `Target.lean` ran successfully. The dependency-commit screen and the axiom-report screen passed for all 79 named declarations, with only `propext`, `Classical.choice`, and `Quot.sound` reported. A fresh kernel replay of the complete `Target` import graph then exited zero: 202.335 seconds including target compilation, with peak child resident memory of 2,474,224 KB. `Evidence/lean-kernel.json` records those measurements; the successful checker emitted no stdout or stderr, so its raw log is empty. The source screen's five negative controls passed. No source screen, archived log, or theorem-name match is being substituted for a kernel replay.
 
-The final PDF was compiled with Tectonic from the revised source. It has 36 pages. Page layout was inspected across a contact sheet, with full-size inspection of the changed sections and final bibliography. The final build has no overfull boxes or unresolved references; one underfull bibliography line remains. The page break no longer leaves two bibliography items alone on an extra page.
+The 1.3 PDF was compiled and inspected during the earlier preparation. Revision 1.4 is rebuilt from its changed source; its separate PDF and package checks are recorded in `Evidence/revision-1.4-checks.json`. The historical Lean and exact-check evidence above is retained with its original scope.
 
 ## 6. Literature and submission issues
 
@@ -119,16 +125,17 @@ The novelty check concentrated on the closest cited primary sources, not an exha
 - [Erschler–Frisch–Rychnovsky, arXiv:2305.13231](https://arxiv.org/abs/2305.13231): the primary source formulates the spaced-polynomial issue relevant to the boundary criterion. The manuscript already distinguishes its height/spacing input and the extension of the boundary result. This audit does not establish priority for the companion height theorem or for every resulting classification claim.
 - [Jacoboni, *Metabelian groups with large return probability*, AIF 69 (2019), DOI 10.5802/aif.3291](https://www.numdam.org/articles/10.5802/aif.3291/): the paper gives important earlier bounds, including split torsion cases and a nonsplit result under an additional nice-section condition. The Rates discussion identifies the relevant differences. The full 2017 thesis could not be retrieved in this audit, so no assertion is made that its entire scope has been excluded from the novelty comparison.
 
-Before an exclusive priority assertion, the remaining useful step is a complete comparison against the thesis and other directly relevant unpublished results. This does not invalidate the written proof; it limits what this audit can certify about originality. The candidate itself makes no new exclusive priority claim for the added example.
+The full thesis and all directly relevant unpublished work have not been compared. This audit therefore does not establish exclusive priority. The manuscript attributes the cubic criterion to the explicit Erschler–Frisch conjecture, whose wording is checked in `Evidence/CITATION_REVIEW.md`; that source match is distinct from a priority search.
 
-The practical submission issue is the breadth of the formal claim. The top-level `certxiv.json` declares one read-only finite-check wrapper and the `Proof` Lean project. `CLAIMS.md` supplies the exact statement map. The packet should be reviewed and described at that scope even if an automated service successfully builds the Lean ingredients. The service has not been run on this private candidate, and no submission or upstream change was made during this audit.
+The top-level `certxiv.json` declares one read-only finite-check wrapper and the `Proof` Lean project. `CLAIMS.md` identifies the exact statements and unformalized steps. Revision 1.4 preserves every proof, build and finite-check source from the published version; the changed conclusion is in the written theorem and its explanation. Venue acceptance or replay of this revision is not asserted here.
 
-## Changes actually made
+## Changes in revision 1.4
 
-1. Added the centered five-step sharpness example and complete written proof after Theorem 28.
-2. Expanded Theorem 32's density argument to identify the nonzero regular function and the universally vanishing lower gaps.
-3. Recorded both Erschler–Frisch titles against the same correct versioned identifier.
-4. Tightened bibliography item spacing to keep the compiled manuscript at 36 pages.
-5. Added a new exact finite check, a read-only replay wrapper, an exact claim map, a submission configuration, fresh evidence, and file hashes.
+1. Required U ↠ Q in Theorem 28 and made both law classes explicit.
+2. Added the inaccessible-action counterexample and its complete tail-entropy proof; credited the public version-1 review.
+3. Explained accessible directions, the countable-group reduction, and the surviving surjections in Corollary 29 and the ratio applications.
+4. Specified return-law, realization-domain and harmonic-function hypotheses in the abstract.
+5. Removed the unsupported contextual `gp` citation, clarified the remaining `jk` comparison, supplied a matching bibliography file, and linked the published spacing companion and public Stability repository.
+6. Replaced the earlier audit's incorrect no-counterexample conclusion and removed author-directed review language. Fully qualified the claim-map declaration names.
 
-No theorem statement, existing proof module, or upstream repository content was changed by these edits.
+No Lean source, dependency pin, exact finite program or formal theorem statement changed in this revision.

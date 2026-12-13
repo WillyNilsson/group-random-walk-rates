@@ -1,0 +1,37 @@
+{
+  "revision": "1.4",
+  "date": "2026-12-13",
+  "published_base": {
+    "repository": "https://github.com/WillyNilsson/group-random-walk-rates",
+    "commit": "c8801028904101a992f37831d1b07d9529811a7e",
+    "tree": "82cb9bd10eec3d85be51e9bc852077ea3eb4ffb4",
+    "manuscript_sha256": "518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02"
+  },
+  "revised_manuscript_sha256": "3f5d2e2e9bb594eae7c337fccb93ff24587e6a39e79947a3f74bbe4570e4f824",
+  "proof_and_build_inputs_unchanged": true,
+  "finite_programs_unchanged": true,
+  "proof_and_build_sha256": {
+    "Proof/BlockCoding.lean": "4c9066aec0810c4b91af8ae2bd90a4b3bdc621dc8543f2c2a742b2321ceb1f1a",
+    "Proof/LeadingBrackets.lean": "b8b41e8f4d66bcb283b396503f1474b3da87a418c577c0703e379572c7ae14e1",
+    "Proof/OrderedProducts.lean": "8b5a5212d815e5640cdf9e64820a14ef063a74b7c093645e0d2262b8d39a0db2",
+    "Proof/RatioRank.lean": "164a5c8df24862dc02cc7ae1d35f17e42a3ff57bf6826ff667c1e3c88c3c55d6",
+    "Proof/Residual.lean": "ee3d8125227b394e74802d75ee0cd1a22561240f3b2e37aabe07f22e0ae5e25a",
+    "Proof/SortedResidual.lean": "a4054402d9a2e39c734d0db4f5812a9c96cc92ab3da4a402681ba0723e727f68",
+    "Proof/Target.lean": "1aecd8da38044dfe8544461e42127ef4e19858509e89e6783c91c5fe57f6c142",
+    "Proof/WeightedCollection.lean": "481676c4eb00ac3a0696e50d2d3154c681a3ae7de84e3d60fdf882bad6999868",
+    "Proof/check.py": "cfd1591475903e2de5dbc364a141cec554d370a8149f238ad7375db131efa8a2",
+    "Proof/lake-manifest.json": "6ca8961ed5c1b0b39bd366634daa26a884a1df674906c44cf601b92295606cf0",
+    "Proof/lakefile.toml": "35a8c6afe65ad1e03322e96bad1a1a88aa86a2421ae278f7b4134fbc471358e7",
+    "Proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "Proof/replay.sh": "27ff6026051ed85fad0588b1fd3edfb8cffd112de05bef9b3c8bfc48cb1e0347"
+  },
+  "finite_program_sha256": {
+    "Checks/blocks.py": "cf4a3a28ebfc00d42ea88fc6f374602b8109771a58d916e2bd119fdfd8356c85",
+    "Checks/generation.py": "fc55b4efa22790974940f6e6aefe5c5b13f7511c17640280e72227b4f3fdfb6d",
+    "Checks/stress.py": "2c942d5aeeb646d1b58f311ea6d0a164fa5be435c1a253c94d637612c4113844",
+    "Checks/verify.py": "47814593e46d7123d63a1546085edcdbab77d08b3d6b58ca9c8ac7828959ad03"
+  },
+  "new_lean_run": false,
+  "mathematical_change": "Require surjective U to Q in the written relative entropy theorem; add the counterexample and explain accessible directions and quotient applications.",
+  "scope": "Full entropy and growth theorems remain written; archived Lean evidence covers unchanged finite ingredients."
+}

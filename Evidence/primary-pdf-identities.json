@@ -1,0 +1,49 @@
+{
+  "scope": "Targeted primary-source verification only; not exhaustive literature review. PDF page numbers are one-based, including the cover. PDFs are identified by URL and hash, not redistributed in this package.",
+  "sources": [
+    {
+      "name": "jacoboni-2019",
+      "url": "https://www.numdam.org/item/10.5802/aif.3291.pdf",
+      "retrieved_date": "2026-12-13",
+      "bytes": 3232059,
+      "sha256": "67d39fccf568175b49c1b6ee7cbe1e35bb037f9ab367a7ac8a4b6660ba31fc43",
+      "pdf_pages": 48,
+      "locators": {
+        "Theorem 1.2": {
+          "printed_page": 2124,
+          "pdf_page": 5
+        },
+        "Proposition 1.3": {
+          "printed_page": 2125,
+          "pdf_page": 6
+        },
+        "Theorem 1.9": {
+          "printed_page": 2126,
+          "pdf_page": 7
+        },
+        "Proposition 2.30": {
+          "printed_page": 2135,
+          "pdf_page": 16
+        }
+      }
+    },
+    {
+      "name": "erschler-zheng-2020",
+      "url": "https://www.numdam.org/item/10.5802/aif.3360.pdf",
+      "retrieved_date": "2026-12-13",
+      "bytes": 3317478,
+      "sha256": "881deeb95c963f264baa42011d70346f30d3827b5c7e43fe6bd704a5ce902f7a",
+      "pdf_pages": 41,
+      "locators": {
+        "Corollary 1.2": {
+          "printed_page": 1364,
+          "pdf_page": 3
+        },
+        "Theorem 1.5": {
+          "printed_page": 1367,
+          "pdf_page": 6
+        }
+      }
+    }
+  ]
+}

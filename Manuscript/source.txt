@@ -1,0 +1,2063 @@
+                    Return probabilities and Følner functions
+                        of linear and metabelian groups
+                                   Willy Nilsson      (project direction)
+                          Technical work and manuscript by ChatGPT/Codex
+
+                               13 December 2026          ·    Revision 1.4
+
+
+                                                 Abstract
+         We determine the orders of the logarithmic Følner function and the logarithmic return
+     probability of every infinite finitely generated amenable linear group over a field and every
+     infinite finitely generated virtually metabelian group. The return estimates apply to symmetric
+     probability laws whose support generates the group and whose second moment is finite. In a
+     triangular representation the answer uses characters that occur together in iterated group com-
+     mutators; for metabelian groups an intrinsic associated-prime formula recovers Krull dimension
+     from the full return rate. We prove the cubic boundary criterion for simple walks conjectured
+     by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian
+     groups. Among finitely generated amenable linear groups we determine which attainable rates
+     admit both Liouville and non-Liouville behaviour for simple walks. For a countable extension
+     with abelian kernel and surjective abelian action quotient, absence of a large module prime
+     gives equality of the full and quotient entropy rates for every finite-entropy law centered with
+     finite second moment in that quotient. A large prime forces strict inequality when the law’s
+     support generates the extension as a semigroup. This yields a quotient test for bounded har-
+     monic functions on finitely generated nilpotent-by-abelian groups, for laws satisfying all of these
+     entropy, generation and projected moment conditions. The complete classification and entropy
+     conclusions are written proofs, supported by Lean-checked finite ingredients.
+
+
+Methodology. Willy Nilsson directed the research. ChatGPT/Codex developed the proofs, ran
+the checks and wrote the paper. Claude critiqued earlier drafts, proposed the Krull and section
+consequences, the rate comparison and the two examples in Section 9.2. ChatGPT/Codex supplied
+the relative entropy argument, the solution of the transient example and the sharp bounds with
+rank constraints. Formal coverage is specified below. No human mathematical verification is
+claimed.
+
+
+1   A discrete list of return rates
+A random walk on an amenable group can have many different rates of return to its starting point.
+We determine what is possible when the group has a faithful matrix representation. The answer
+depends both on polynomial relations between the matrix entries and on the way different entries
+interact. For example, two diagonal directions can give four independent exponents in a single
+commutator.
+   Throughout, groups are abstract discrete groups. There is no discreteness assumption on an
+embedding into a matrix group with a topology. Let G be infinite and finitely generated. For a
+finite symmetric generating set S, write
+                                                                           
+                                                           |F s \ F |    −1
+                   FolG (R) = min |F | : 0 < |F | < ∞, max            ≤R      ,
+                                                       s∈S    |F |
+
+
+                                                     1
+with value +∞ for an empty
+                         P family. Let µ be a symmetric probability whose support generates G
+as a group and such that g |g|2S µ(g) < ∞. Write p2n = µ∗2n (e). All comparisons  are two-sided
+bounds by fixed positive multiples for suﬀiciently large arguments. Constants can depend on the
+group, representation, generators and law.
+Theorem 1 (Rates). If G is amenable and linear over a field, or virtually metabelian, then
+
+                            log FolG (R)  B(R) = Rα (log(2 + R))β ,                              (1)
+                               − log p2n  nα/(α+2) (log(2 + n))2β/(α+2) .                        (2)
+
+Here (α, β) = (0, 1) for virtually nilpotent groups. Otherwise α is a positive integer and β ∈ {0, 1}.
+In positive characteristic only β = 0 occurs in the latter case. The same list, allowing both values
+of β, holds for amenable groups linear over a commutative ring.
+
+  Every pair in the list occurs already in characteristic zero among metabelian linear groups. In
+the case (0, 1) the more precise rates are FolG (R)  RD and p2n  n−D/2 for volume growth degree
+D. For nonamenable groups FolG (R) = ∞ for large R and − log p2n  n by Kesten’s theorem. We
+do not seek leading constants.
+
+1.1   The formula for linear groups
+For a finitely generated subgroup D of the multiplicative group of a field k with prime field k0 ,
+put r = rk D (torsion-free rank) and d = trdegk0 k0 (D). Thus d ≤ r. Define
+                                   
+                                   
+                                   R
+                                       d             char k > 0,
+                          bD (R) = R log(2 + R) char k = 0, r = d,
+                                       d                                                      (3)
+                                   
+                                    d+1
+                                     R               char k = 0, r > d.
+
+Passing to a finite-index subgroup has no effect, since the field generated by the original group
+is algebraic over the field generated by a subgroup of fixed positive powers. Enlarging D cannot
+decrease the order of bD . Indeed r and d cannot decrease, and when d stays fixed only a change
+from r = d to r > d can change the order.
+   Suppose G ≤ GLm (k) is amenable. Extend k to its algebraic closure. Pass to a finite-index
+subgroup H with connected solvable Zariski closure G. By the Tits alternative and the structure
+of connected solvable algebraic groups, we can choose a basis with G upper triangular, G = U ⋊ T
+for U upper unitriangular and T a diagonal torus. Denote the image of H in T by Q. We can
+arrange Q torsion-free by another finite-index passage.
+   A character of T means an algebraic homomorphism to k× . Let di be the ith diagonal character.
+For a primitive nontrivial character λ, put
+
+                     Uλ = {u ∈ U : uij = 0 if i < j and di /dj ∈
+                                                               / {λ, λ2 , . . .}}.
+
+We keep the two directions λ and λ−1 separate. Only finitely many of the Uλ can be nontrivial.
+We call them the ray subgroups. We use [x, y] = xyx−1 y −1 . A commutator word on k inputs has
+a binary bracketing and uses each input once in the listed order, with the one-input word equal to
+that input.
+Definition 2. A tuple Λ = (λ1 , . . . , λk ) is active if some commutator word on these inputs has a
+nonidentity value with ui ∈ Uλi . Repetition of a character is allowed. Set
+
+                                             Y
+                                             k
+                                      DΛ =         λi (Q) ≤ k× .
+                                             i=1
+
+The arguments in Q are independent for the different factors.
+
+                                                    2
+Theorem 3 (Linear formula). For an infinite finitely generated amenable group over a field as
+above, its logarithmic Følner function satisfies
+                                                                           
+                     log FolG (R)  max {log(2 + R)} ∪ {bDΛ (R) : Λ active} .
+
+It suﬀices to test 1 ≤ k ≤ m − 1. For an infinite finitely generated amenable subgroup of a finite
+product of matrix groups over fields, the order is the maximum of the contributions of its infinite
+coordinate images.
+
+   The resulting order is independent of every choice in this description, by (1). The formula is a
+finite list of algebraic tests given the closure and the multiplier data. No effectiveness assumption
+on a presentation of the field is made.
+
+Example. Work over the rational function field in four independent variables x1 , y1 , x2 , y2 . Gen-
+erate a group by I + E12 , I + E23 and two diagonals with successive ratios (x1 , x2 ) and (y1 , y2 )
+and last entry one. Independently conjugating the two transvections and taking their commutator
+gives
+                                       I + xa1 y1b xc2 y2d E13 .
+There are only two diagonal generators, yet the four powers can vary independently. The answer
+in characteristic zero is R4 log(2 + R), and in positive characteristic it is R4 . Merely inspecting
+each individual diagonal ratio misses this effect.
+
+1.2   The formula for metabelian groups
+Choose any finite-index metabelian subgroup H and any exact sequence
+                                                       π
+                                   1 −→ M −→ H −→ Q −→ 1
+
+with M and Q abelian. Write A = Z[Q], acting on M by conjugation. This is a finitely generated
+module over a Noetherian ring. Indeed Q has a finite presentation on the images of the generators
+and its relators normally generate M in H. For each associated prime p ∈ AssA M , put
+
+                             Kp = Frac(A/p),         Dp = im(Q → Kp× ).
+
+Theorem 4 (Metabelian formula). For an infinite virtually metabelian group with these data the
+logarithmic Følner function satisfies
+                                                                            
+                   log FolG (R)  max {log(2 + R)} ∪ {bDp (R) : p ∈ AssA M } .
+
+In computing each contribution use the characteristic of its own field Kp . No splitting of the
+extension is required.
+
+   For M = [H, H] the Krull dimension in Jacoboni’s convention [20, Proposition 2.30] is k =
+max(1, dimA M ) for H infinite, omitting the zero module. The dimension of a nonzero module
+is the maximum over its associated primes. The aﬀine dimension formula gives dim(A/p) = d in
+positive characteristic and d + 1 in characteristic zero. At each k ≥ 2 the two possibilities are
+therefore Rk and Rk−1 log(2 + R). The second occurs precisely when all top-dimensional primes
+have characteristic zero and r = d. Lower-dimensional contributions cannot change the answer.
+For k = 1 the alternatives are R and log(2 + R).
+
+
+
+
+                                                 3
+Recovering dimension. For every choice in Theorem 4 one obtains the identity
+                                                      
+                    max {1} ∪ {dim(A/p) : p ∈ AssA M } = α + β.                                 (4)
+
+Indeed, on each term the sum of the two exponents is its dimension, with the baseline log(2 + R)
+contributing one. The sum is nondecreasing in the lexicographic order on pairs in N0 × {0, 1}.
+This proves (4) and makes it independent of the finite-index choice. Independence of the abelian
+extension for a non-virtually-abelian metabelian group is already recorded in Le Boudec and Matte
+Bon [22, Proposition–Definition 6.20]. The logarithmic correction matters. Prime-order and integer
+lamps over Zd , d ≥ 1, have the same power of n in (2) and dimensions d and d + 1.
+
+Realization. For a multiplier group D write AD = k′0 [D] ⊂ k for the subring generated by D
+and the prime subring k′0 . Take AD ⋊D with the multiplication action. These groups are generated
+by one translation and a finite generating set of D, and embed in the two-dimensional aﬀine matrix
+group. The module has a single associated prime giving precisely D.
+   Take d independent variables as multipliers. With prime subring Z the resulting integer-lamp
+group over Zd gives Rd log(2 + R). Adding the multiplier 2 gives Rd+1 , including the case d = 0.
+With prime subring Fp the variables alone give Rd for d ≥ 1. These examples prove the realization
+claims.
+
+1.3   Comparison with earlier work
+The distinction between an abstract linear group and a discrete subgroup of a Lie group matters
+here. For virtually polycyclic groups of exponential growth the order − log p2n  n1/3 is classical.
+See Alexopoulos [2] and Coulhon, Grigor’yan and Pittet [5, Theorem 7.10] for lower bounds on re-
+turn, and Pittet and Saloff-Coste [11] for the finite Prüfer rank extension. Jacoboni and Kropholler
+[21] relate the absence of Z o Z sections to torsion-free rank and return probabilities.
+   For wreath products the finite and integer lamp orders are established results. See [5, Theorem
+5.2], [10] and Erschler [6, Theorems 0–2]. Saloff-Coste and Zheng [12, Theorem 1.1] give the return
+rate for free metabelian groups, crediting an earlier Følner calculation by Erschler. These cases
+are checks on our formulas. The linear formula must also handle commutator interactions among
+unrelated characters in a nonsplit subgroup.
+   The printed results of Jacoboni [20, Theorems 1.1 and 1.2, Proposition 1.3, Theorem 1.9] char-
+acterize the large-return threshold for metabelian groups. For torsion derived subgroup she gives
+a lower bound on return and obtains the matching order in the split case. Her Theorem 1.9(2)
+gives the upper bound under the additional hypothesis of a nice section whose torsion does not
+divide the dimension. The upper bound on return for torsion-free groups of dimension k ≥ 2 in
+Theorem 1.9(1) matches the slower of the two rates above. Our Theorem 4 decides between them
+on the original module even for nonsplit groups.
+   For the direct-sum method for lower bounds on Følner functions see Erschler and Zheng [19,
+Corollary 1.2] and Saloff-Coste and Zheng [28, Proposition 3.1]. The new lower bound permits
+noncommuting choices and a controlled number of collisions. Its field input is the spacing property
+asked for by Erschler, Frisch and Rychnovsky [18, Question 1.2]. We give the analytic argument
+needed here. There is also a formal proof in [25] and a separate public submission for the ordinary
+polynomial problem [27].
+
+A sharp boundary test. For a finitely generated group call a walk simple if the law is uniform
+on a finite symmetric generating set. A walk is Liouville if every bounded harmonic function is
+constant. Section 7 proves that an infinite virtually metabelian group has a non-Liouville simple
+walk exactly when
+                                        log FolG (R) ≥ cR3
+
+
+                                                 4
+for some c > 0 and all suﬀiciently large R. This proves the cubic criterion conjectured for linear
+groups of 2 × 2 matrices by Erschler and Frisch [17, §1.1, concluding discussion]. Sections 8 and 9
+give a one-sided bound beyond the metabelian case, a relative test for bounded harmonic functions
+and sharp examples showing exactly how much the two rates can decide. All entropy arguments
+needed here are included.
+   Erschler and Frisch [17, Theorem B, Theorem 6.4] reduce the upper triangular problem to two-
+dimensional blocks. Their Corollary D gives the positive-characteristic simple-walk dichotomy.
+Their Corollary C gives triviality for simple and symmetric finite-second-moment walks when no
+basic block contains a three-dimensional wreath product and, in characteristic zero, every block
+containing the integer lamp group over Z2 is itself isomorphic to that group. Their Corollary 8.15
+covers the low Krull dimension range. Erschler, Frisch and Rychnovsky [18, Theorems A and B]
+treat the torsion-free Baumslag example in two variables and a three-multiplier spacing criterion.
+We use spacing inside a larger action, which can have extra directions and integer relations. The
+critical case has d = 2, r ≥ 3 in characteristic zero. The bridge to the two growth rates, the
+nonsplit formulas and the sharp restrictions on the two behaviours are separate from the earlier
+block reduction.
+
+Plan. We first give the analytic transfer from counts of confined words and short products to
+the two growth rates. Next come the field and group arguments. The metabelian proof is separate
+and can be read without the algebraic group argument.
+
+
+2   Confined words and boundary estimates
+Let π : H → Q be a surjection of a finitely generated group onto a finitely generated abelian
+group. Use finite symmetric generating sets throughout this construction. For this section B(R) =
+Rα (log(2 + R))β has one of the forms above. In particular B(R) ≳ log R. Suppose that for each
+fixed a > 0, words of length at most Ra all of whose prefixes project to the identity ball of radius
+R give at most exp(Ca B(R)) endpoints in H. Replacing R in the radius by a fixed multiple is
+allowed by rescaling.
+
+Lemma 5. Under this counting hypothesis, on H and on each of its finite extensions G,
+
+                                      log FolG (R) ≤ CB(R).
+
+There are nonzero finitely supported functions fR with
+
+                 log | supp fR | ≤ CB(R),     max kfR (·s) − fR k22 ≤ CR−2 kfR k22 .
+                                               s∈S
+
+Proof. Work first in H and let S denote its generators. Write Q = Zb × T with T finite. Let DR
+be the coordinate box of radius R times T . Choose representatives σ(q) of length O(1 + |q|), with
+σ(0) = e. For s ∈ S and q ∈ D2R form
+
+                               c(q, s) = σ(q)sσ(q + π(s))−1 ∈ ker π.
+
+Let Xj be the set of products of at most j such elements and their inverses. Each word for one
+factor has length O(R) and ends back in the kernel. Thus all prefix projections in the concatenation
+have length O(R) independent of j.
+   Choose a fixed integer a > α + 4. Applying the counting hypothesis with exponent a + 2 gives
+log |X⌈Ra ⌉ | ≤ CB(R). By telescoping logarithms there is some j < dRa e with
+
+                                     |Xj+1 | ≤ (1 + R−2 )|Xj |.
+
+
+
+                                                 5
+                                                                     S
+Set X = Xj . In particular |Xc(q, s) \ X| ≤ R−2 |X|. Take F =            q∈DR Xσ(q). A right step acts on
+these coordinates by
+                                   (x, q) 7→ (xc(q, s), q + π(s)).
+The cost of leaving DR is a fraction O(R−1 ). On the remaining fibres the cost is at most R−2 .
+Rescaling R gives the Følner bound.
+   For the second assertion put fR (xσ(q)) = 1X (x)ϕ(q), where ϕ(q) = (1 − kqfree k∞ /R)+ , inter-
+preted as 1 if b = 0. Its squared norm is comparable with |X| |DR |. Only q ∈ D2R contribute to
+the difference for large R. On each fibre the change in ϕ is O(R−1 ) and the symmetric difference
+in X has size at most 2R−2 |X|. Squaring and summing proves the claim.
+                                      F
+   For a finite extension write G = t∈T ′ Ht with a fixed finite transversal. Repeat the set or
+the function on each coset by right translation. For each generator s of G write ts = ht,s t′ with
+ht,s ∈ H. These finitely many elements have bounded length in H. The triangle inequality gives
+both bounds with changed constants.
+
+2.1   Return from the upper and lower bounds
+Suppose we also have log FolG (R) ≥ cB(R). Write P for the symmetric transition operator. By
+telescoping, kfR (·g) − fR k2 ≤ C|g|S R−1 kfR k2 for the functions of Lemma 5. The second moment
+therefore gives
+                                   hP fR , fR i ≥ (1 − C/R2 )kfR k22 .
+By the spectral theorem and Jensen for x2n , the normalized quadratic form of P 2n at fR is at least
+(1−C/R2 )2n for large R. Every matrix entry of P 2n has magnitude at most p2n by Cauchy–Schwarz
+at time n. Thus
+                  p2n ≥ | supp fR |−1 (1 − C/R2 )2n ≥ exp[−C ′ (B(R) + n/R2 )].                       (5)
+
+   For the reverse bound the support of P 2 generates a subgroup J of index at most two. Choose
+a finite symmetric subset of this support generating J, possible by finite generation. The lower
+Følner bound holds there too. Indeed any set admissible in J gives one of at most twice its size in
+G at a fixed rescaling of the argument, by the coset construction in Lemma 5. It follows that for
+some a > 0, any nonempty finite subset E ⊂ J of size at most eaB(R) satisfies
+                                   X
+                                      µ∗2 (s)|Es \ E| ≥ c|E|/R.
+                                     s
+
+The minimum weight of the chosen finite set is positive.
+  Let g be a nonnegative function supported on such a set. Integrate the last inequality over
+superlevel sets of g 2 , then apply Cauchy–Schwarz to |g(xs) − g(x)| |g(xs) + g(x)|. This gives
+                                E(g) := h(I − P 2 )g, gi ≥ c′ R−2 kgk22 .
+The same holds for support in a coset of J, by left translation. Indeed the summed squared first
+factors give 2E(g) and the summed squared second factors at most 4kgk22 .
+   Put f = P j δe and uj = kf k22 = p2j . When uj ≥ 4e−aB(R) the truncation g = (f − uj /4)+ is
+supported on at most 4/uj points in one coset of J. We have
+                                   kf − gk22 ≤ (uj /4)kf k1 = uj /4.
+Thus kgk22 ≥ uj /4. The truncation is a contraction for the Dirichlet form, so
+                                uj − uj+1 = E(f ) ≥ E(g) ≥ c′′ uj /R2 .
+Until uj drops below the threshold it decays at least geometrically. Afterwards it is nonincreasing.
+Consequently
+                                                          ′′
+                                 un ≤ max{4e−aB(R) , e−c n/R }.
+                                                               2
+
+
+
+Taking R comparable with (n/(log(2 + n))β )1/(α+2) here and in (5) proves (2).
+
+                                                   6
+2.2   Polynomial growth
+If the ball VL of radius L satisfies |VL |  LD with D > 0, the usual volume argument gives the
+more precise rates. In fact if |F | < |V⌊R/2⌋ |/2, some g of length at most R/2 satisfies |F g ∩ F | <
+|F |/2. This follows by summing intersections over g. Such F cannot be admissible at scale R,
+by telescoping the boundary. Conversely some L ∈ [R, 2R] has |VL+1 | ≤ (1 + C/R)|VL |, by the
+bounded ratio of the endpoint volumes and telescoping logarithms. Rescale R.
+   The tent function (1 − |g|S /R)+ has support of size O(RD ), squared norm comparable with RD
+and squared gradient cost O(RD−2 ). Hence p2n ≥ cn−D/2 by the preceding spectral argument
+           √
+with R  n. For the reverse estimate the admissible support size in the coarea argument can be
+                                                                                     −1/D
+taken to be aRD for a small a > 0. Choose R a suﬀiciently large constant times uj           at step j.
+This gives
+                                                        1+2/D
+                                        uj − uj+1 ≥ cuj        .
+                   −2/D     −2/D
+Convexity shows uj+1 − uj      ≥ c′ > 0, proving the return estimate. Virtually nilpotent groups
+have this volume growth by the Bass–Guivarc’h formula.
+
+2.3   Finite-exponent isoperimetric profiles
+The same construction determines the profiles
+                                                       kf kp
+                    jp,G (v) =       sup                              ,           1 ≤ p < ∞.
+                                 0<| supp f |≤v maxs∈S kf (·s) − f kp
+
+Under the two bounds above, for α > 0 these satisfy
+                                                                      1/α
+                                                           log v
+                                       jp,G (v)                              .                   (6)
+                                                        (log log v)β
+
+In the polynomial case of volume degree D > 0 the order is v 1/D .
+   Indeed when |E| ≤ v < FolG (R), some generator moves at least a fraction 1/R of E outside it.
+Use the sum over generators and integrate as before on superlevel sets of |f |p . For p = 1 the result
+follows directly and for p > 1 use
+
+                            |ap − bp | ≤ p|a − b|(ap−1 + bp−1 )           (a, b ≥ 0)
+
+and Hölder. This yields jp,G (v) ≤ Cp R. In the exponential case take R a suﬀiciently large multiple
+of the right side of (6). For the lower bound in Lemma 5 choose a > α + p + 3 and require
+|Xj+1 | ≤ (1 + R−p )|Xj |. The same telescoping works. The pth power of the change in the tent is
+O(R−p ), and the relative cost on the kernel is also O(R−p ). Hence the test function has ratio at
+least cp R and support of size at most exp(Cp B(R)). Take R a suﬀiciently small multiple of the
+same expression. In the polynomial case use the volume bounds and the ball tent instead.
+   These arguments show exactly what remains to prove. We need an upper count under con-
+finement and a matching lower bound for the logarithmic Følner function. We treat the second
+requirement by counting how many different products can be made from individually short ele-
+ments.
+
+
+3     Ordered products and scalar multipliers
+Lemma 6 (Ordered choices). Let gi,a ∈ Gl for 1 ≤ i ≤ t, 0 ≤ a < mi , with mi ≥ 2 and gi,0 = 1.
+Use generators acting in one coordinate at a time. Suppose all |gi,a | ≤ R/4 and for every fixed
+ϵi ∈ {1, −1} the ordered map
+                                                ϵ1
+                                     (ai ) 7−→ g1,a 1
+                                                      · · · gt,a
+                                                             ϵt
+                                                                 t
+
+
+
+                                                          7
+has fibres of size at most E. Then
+                                                          X
+                                l log FolG (R) ≥      3
+                                                      8         log mi − log E.
+                                                           i
+
+
+        P F admissible in G at scale R, put X = F . For fP≥ 0 on G positive on X consider
+Proof. For                                          l               l
+
+Φ(f ) = x∈X log f (x). At one stage omit i, and put Z(x) = 0≤a<m f (xga ). For x ∈ X,
+                                                     X                                        
+                 m log Z(x) − log f (x)       ≥                log m + log f (xga ) − log f (x) .     (7)
+                                                  1≤a<m
+                                                  xga ∈X
+
+Indeed take m positive numbers, one for each digit. Use mf (xga )/Z(x) for each digit on the right,
+and f (x)/Z(x) for every other digit. Their sum is at most m since there are at most m copies of
+the latter ratio and the zero term belongs to Z(x). Thus the sum of their logarithms is nonpositive.
+  Sum (7) on X and average the two signs, replacing all ga by their inverses for the negative sign.
+Each log difference cancels with the one from the reverse edge. One of the two signs therefore gives
+
+                                     log m X
+                                              m−1
+                  Φ(Z) − Φ(f ) ≥             |{x ∈ X : xga ∈ X}| ≥                 8 |X| log m.
+                                                                                   3
+                                       m
+                                              a=1
+
+For the last inequality each overlap is at least 3|X|/4 by telescoping the word boundary in the
+product set.
+   Start with 1X and apply the stages from last to first, choosing a sign for the entire stage. The
+resulting function at x counts digit strings taking x into X in the original order, with no restriction
+on intermediate points. This count is at most |X|E. Comparing the two bounds on Φ and dividing
+by |X| proves the claim.
+
+  The proof permits repeated labels and noncommuting choices. Its finite statement, including
+the list multiplicities, is formalized in OrderedProducts.full_statement.
+
+3.1   Separation in fields
+Lemma 7. Let K have characteristic zero. Let a1 , . . . , ad+1 ∈ K × be multiplicatively independent
+with a1 , . . . , ad algebraically independent and ad+1 algebraic over Q(a1 , . . . , ad ). There is l ≥ 1
+such that                                              !
+                                               Y lv
+                                                  ai i
+                                                  i        v∈Zd+1
+has distinct finite subset sums.
+
+Proof. The kernel of evaluation on the ai in the integer Laurent ring is generated by a primitive
+irreducible P . Indeed the kernel over Q has height one, and we contract using Gauss’s lemma.
+Multiplicative independence excludes P | X v − 1 for every v 6= 0. We prove the required case of
+the spacing property here. See [25, 27] for formal approaches to the polynomial question.
+   If a vertex coeﬀicient has magnitude at least two, a linear functional exposing that vertex and
+separating the finite support of the other factor gives a coeﬀicient of magnitude at least two in
+every nonzero integer multiple. Otherwise choose a primitive integral functional separating all
+exponents of P . It gives a unique top and a unique bottom, both with coeﬀicients of magnitude
+one. Complete the functional to a unimodular basis with this last coordinate. The change preserves
+lZd+1 . After a monomial translation, P = P (z, y) is polynomial in the last variable y, with signed
+Laurent monomials at the two extremes.
+   The multivariate Kronecker theorem [13] gives m(P ) > 0, since the cyclotomic alternative would
+make P divide an excluded binomial. The top coeﬀicient has modulus one on the torus. Thus
+
+                                                      8
+Jensen’s formula in y, integrated over the first d circles, gives a point z = eiθ and a root with
+modulus greater than one. Choose a small contour Γ about this root, contained with its interior
+in |y| > ρ > 1 and avoiding the other distinct roots. There is a neighbourhood of θ with a fixed
+positive number h of roots inside, counted with multiplicity, and no root on Γ.
+   Fix a smooth probability density ψ compactly supported there. For j ≥ 0 put
+                                             Z
+                                          1          ∂y P (eiθ , y)
+                               Aj (θ) =         y −j                dy.
+                                        2πih Γ        P (eiθ , y)
+
+This is the average of y −j over the enclosed roots, so A0 = 1. Each derivative in θ through
+order d + 2 is bounded by Cρ−j on the support. All these choices and bounds depend only on P .
+Integrating by parts in a coordinate of largest |ui | gives
+                           Z
+                             eiu·θ ψ(θ)Aj (θ) dθ ≤ C ′ ρ−j (1 + kuk∞ )−d−2
+
+including u = 0 by the direct bound. For d = 0 use just the root average.
+   A nonzero signed relation would be a multiple of P . Divide by any one of its signed terms of
+maximal last exponent, evaluate at the enclosed roots, average and integrate. The distinguished
+term gives one. Every other term gives a signed integral as above with a distinct (u, j) 6= (0, 0) in
+lZd ×lN0 . Terms tied for the maximal last exponent have j = 0 and are controlled by Fourier decay
+alone. The bound is summable on Zd × N0 , and its sum over these nonzero dilated lattice points
+tends to zero by dominated convergence. This excludes every relation at once for all suﬀiciently
+large l.
+
+Lemma 8. Let D ≤ k× be finitely generated with a fixed word metric. For every suﬀiciently large
+R there are bi ∈ D of length at most R and integers 2 ≤ mi ≤ R with
+                                      X
+                                         log mi ≥ cbD (R),
+                                             i
+                                                               P
+such that for every fixed sign sequence ϵi = ±1 the sums           i ϵi ai bi are distinct as 0 ≤ ai < mi vary.
+
+Proof. Choose d algebraically independent elements of D. For characteristic p > 0 take their
+monomials with exponents between 0 and bcRc and use binary digits. In characteristic zero with
+r = d use the same list with mi = bcRc. Linear independence of the monomials suﬀices. For r > d
+in characteristic zero adjoin another multiplier making the d + 1 multiplicatively independent.
+It is algebraic over the field of the first d. Take the fixed spacing from Lemma 7 in a (d + 1)-
+dimensional box and use binary digits. In all three cases c is a suﬀiciently small fixed constant.
+Even in characteristic two each nonzero difference of binary digits stays nonzero. Empty tuples of
+variables give the single monomial 1.
+
+3.2   Counting sums in fields
+Lemma 9. Fix D as in Lemma 8, a finite set C ⊂ k and a > 0. The logarithm of the number of
+sums of at most Ra elements of the form cb, c ∈ C, b ∈ D of length at most R, is Oa (bD (R)). We
+may allow fixed multiples of the radius and integer coeﬀicients bounded by any fixed power of R.
+
+Proof. For characteristic zero with r = d there are only O(Rd ) possible multipliers, by growth in a
+finitely generated abelian group. Count the polynomially bounded coeﬀicients. Otherwise choose
+a transcendence basis x1 , . . . , xd from D. The field generated by D is finite over k0 (x1 , . . . , xd ). In
+a fixed basis, write matrices for multiplication by the generators, their inverses and the identity,
+and a vector for the element one.
+   These arrays have a common polynomial denominator f , using integer coeﬀicients in charac-
+teristic zero. Pad to length bRc using identities. All multipliers have denominator f ⌊R⌋+1 and
+
+                                                      9
+numerator arrays of degree O(R). There are O(Rd ) coeﬀicients. In characteristic p each has p
+possibilities even after addition. In characteristic zero a submultiplicative norm using the sum of
+absolute coeﬀicients gives an upper bound exp(C ′ R) on each numerator coeﬀicient. Polynomially
+many additions cost only O(log R) additional bits per coeﬀicient. This gives the bound O(Rd+1 )
+in that case. Use one array for each fixed c even if these scalars do not belong to k0 (D).
+
+   The two lemmas use different features of D. Transcendence supplies independent coordinates
+in both. The extra magnitude cost in characteristic zero when r > d is matched by a family of
+distinct binary sums of one higher dimension.
+
+
+4   Triangular groups and the upper count
+We work over an algebraically closed field with reduced algebraic groups and their points. By the
+Tits alternative an amenable linear group is virtually solvable. Pass to the identity component of
+the closure of a finite-index solvable subgroup. Lie–Kolchin supplies an invariant full flag. The
+connected solvable group splits as G = U ⋊ T as above. See [15, Theorem 10.2.9] and [29]. Choose
+a basis of torus eigenvectors adapted to the flag. Then U is exactly the kernel of the diagonal
+map in G. Any finite-index subgroup of a Zariski dense subgroup of G remains dense, since the
+irreducible variety G cannot be covered by finitely many proper closed translates. This justifies
+our preparation of H, Q.
+   Write Z = CU (T) for the subgroup supported on the trivial character. It normalizes each Uλ ,
+since multiplication on either side by matrices of trivial weight preserves the weight of an entry.
+Each Uλ is a closed subgroup. In a product of strictly upper triangular entries the weights along
+a chain multiply, and positive powers of λ multiply to a positive power.
+
+Lemma 10. Let L be generated by all the nontrivial ray subgroups. It is closed, connected and
+normal in G. Some fixed ordered product of ray subgroups equals L. Moreover
+                                                         Zar
+                                    U = LZ,       H ∩L         = L.
+
+Proof. A useful way to see the tangent spaces in arbitrary characteristic is the dynamic decompo-
+sition of a smooth aﬀine group [4, Appendix H.1]. For a cocharacter µ the centralizer is smooth
+with Lie algebra the zero-weight space. The subgroup contracted to the identity by µ(x) as x → 0
+is smooth with Lie algebra the sum of the positive weight spaces. Both are connected when the
+group is connected.
+   Since λ is primitive, ker λ is a subtorus and we can choose µ with λ ◦ µ = id. Form the
+smooth connected group CG (ker λ) by taking successive centralizers of cocharacters generating
+this subtorus. The ambient group is smooth since it is reduced over an algebraically closed field.
+Its Lie algebra retains exactly the T-weights in Zλ in additive character notation. The subgroup in
+this centralizer contracted by µ is precisely Uλ . Indeed on the diagonal contraction forces identity,
+and on an entry of weight λa conjugation multiplies by xa . Thus Lie(Uλ ) consists of precisely the
+positive multiples of λ in Lie(U). Likewise Z is smooth with the trivial-weight tangent space, since
+CG (T) = Z × T. This argument also retains weights divisible by the characteristic, even when
+their differentials as characters vanish.
+   The differential of multiplication from the product of these subgroups to U is therefore onto at
+the identity. Smoothness implies dominance, and constructibility gives a nonempty open subset of
+U in the image. A subgroup containing such a set equals the connected group U, by intersecting
+open translates.
+   The ray subgroups are irreducible. Take a product of all of them and repeat it. The closures of
+these products are nested irreducible varieties of bounded dimension. They stabilize and the stable
+closure is the closure of L. Some finite product P therefore contains a nonempty open subset of
+this closure. For every g in the closure, P and gP −1 contain intersecting nonempty open subsets.
+
+                                                 10
+Hence g ∈ P P . This proves closedness, connectedness and the fixed product assertion, with the
+empty case understood.
+   Both T and Z normalize the rays. The generation statement gives U = LZ and normality.
+The quotient G/L is generated by a central torus image and the image of Z. In particular it is
+nilpotent of class at most max(1, m − 1).
+   For density let γj H be the lower central series starting with H. Its closure contains every ray
+subgroup at j = 1. If this holds at j, the next closure contains [t, u] for t ∈ T and u on a ray, by
+density and regularity of the commutator map. Contracting along that ray puts u−1 in the same
+closure. This proves the assertion at j + 1. For large j, γj H ⊂ H ∩ L, proving density.
+
+4.1   Collecting products
+The weight of a commutator word in this subsection is its number of leaves. It has no connection
+with the torus weight of an individual entry. In the upper unitriangular group a word of weight j
+has all entries at gaps less than j equal to zero above the diagonal. Indeed matrices supported at
+gaps at least a and b above the identity commute modulo gaps at least a + b. Thus we can discard
+commutators of weight greater than m − 1.
+   Call a collection of ray elements at scale R bounded for our count if, for an element on ray λ,
+every matrix entry above the diagonal is a sum of polynomially many terms cλ(q)a with c in a
+fixed finite set, |q|Q = O(R) and a in a fixed finite range of positive integers. We allow signs in
+the fixed set. The polynomials and constants are fixed as R grows.
+Lemma 11 (Weighted collection). Let letters representing elements of a monoid have positive
+integer weights and keys in an ordered set of T types. Assume that for each x, y either their values
+commute or one has an identity of values
+
+                     xy = yzx,      w(z) ≥ w(x) + w(y),       key(z) > key(x).
+
+Every product of N letters has an expression in nondecreasing key order in which the number of
+occurrences of weight at most j is at most
+                                                     j
+                                           (N + 1)eT
+
+simultaneously for all j ≥ 0. Letters with one key can have different values.
+
+Proof. For b ≥ 1 charge a letter x the amount b−w(x) and a list the sum of its charges, called
+its mass. Moving x right across y leaves y unchanged and multiplies the charge of the moving
+part by at most 1 + b−w(y) . Across a list of mass u the moving part therefore has final mass at
+most b−w(x) eu . Indeed after each crossing move every current letter across the next stationary one,
+preserving the order of the stationary list.
+   Extract the least remaining key as one block at the front. Process the input from right to left,
+prepending a letter of this key to the block and otherwise moving it through the already extracted
+block. All corrections have larger key than the moving letter. Thus the extracted block consists
+of original letters from this pass. If the starting mass is v ≤ 1, the block always has mass at most
+v and the whole output has mass at most vev . Replace b by eb. Since all weights are positive, the
+new mass is at most v. Freeze this block and continue on the suﬀix, applying the change of base
+also to the frozen prefix. Its mass only decreases.
+   Start at b = N + 1. The initial mass is at most one. After at most T passes the mass
+at base (N + 1)eT is at most one. Every letter of weight at most j contributes at least
+the reciprocal of the displayed bound. This proves the claim. The proof is formalized in
+WeightedCollection.full_statement.
+
+Lemma 12. Consider products of polynomially many commutator values on such ray elements,
+allowing inverses. A type records the ordered tuple of rays and the bracketing. Suppose the possible
+
+                                                 11
+nontrivial types, including those created by further bracketing during collection, have bDΛ = O(B0 )
+for a common function B0 . Then the number of products is at most exp(O(B0 )).
+
+Proof. For an inverse bracket exchange the two branches at the root, and for an inverse leaf take
+the inverse ray element. Its entries satisfy the same condition by the finite upper triangular inverse
+series, allowing a fixed enlargement of the constants and writing products of values on the same
+ray as one value.
+   Order the finitely many types by increasing weight, resolving ties once and for all. Use the
+actual commutator values as letters with their formal types attached. Drop identity values. The
+interchange in Lemma 11 holds with z = [y −1 , x] whenever x, y do not commute. Such a correction
+has weight w(x) + w(y) and hence later key. All surviving weights are at most m − 1. Thus there is
+a sorted product of length at most ((N + 1)eT )m−1 , polynomial in the initial number N of factors,
+without changing its value.
+   For a fixed type Λ, expand its word in matrices. The word length is bounded in terms of m, so
+every entry is a sum of polynomially many products of fixed scalars and elements of DΛ of length
+O(R). The entire block of this type has the same property. In fact each term in an entry of a
+product of upper unitriangular matrices uses at most m − 1 strictly upper triangular entries, and
+the number of such terms is polynomial. By Lemma 9 each block has exp(O(bDΛ (R))) possibilities.
+Multiplying the finitely many counts suﬀices.
+
+Why collect first? Expanding the original product indiscriminately could put together inde-
+pendent multipliers even if the corresponding subgroups commute. For a direct product of two
+integer-lamp groups with unrelated variables that procedure could count products of the two vari-
+ables. Collection combines their rates by a maximum. An actual nontrivial matrix commutator,
+as in the example in Section 1.1, requires the joint multiplier group.
+
+4.2   Confined words in the triangular representation
+Fix a finite symmetric set of generators of H. For each generator write s = ℓs zs ts with ℓs ∈ L,
+zs ∈ Z, ts ∈ Q. Fix factorizations of the ℓs in ray elements by Lemma 10.
+   Given a word of polynomial length with diagonal prefixes of length O(R), move all the zs ts
+factors to the right, preserving their order. The remaining factors on the left are ray elements
+conjugated by zt, with t a diagonal prefix and z an ordered product of the preceding zs . The
+matrices z and z −1 have entries that are sums of polynomially many elements of a fixed finite
+list. This follows by the strictly increasing chain expansion in the proof of Lemma 12, since the
+letters and their inverses come from a fixed finite set. Such sums have only polynomially many
+possibilities. The diagonal endpoint also has polynomially many possibilities.
+   Each conjugated ray element lies on the same ray. Its entries satisfy the bound before Lemma 12,
+since conjugation by t supplies one character power and conjugation by z uses the fixed list just
+described. Lemma 12 therefore gives the confined endpoint count for B of Theorem 3. Apply
+Lemma 5 to obtain the Følner upper bound and the test functions for return.
+   If there are no rays, G = Z × T is nilpotent. Conversely any nontrivial ray gives a multiplier
+group of positive rank since Q is dense. In positive characteristic such a finitely generated group
+must have positive transcendence degree, since every nonzero element algebraic over a finite field
+has finite order. Hence in either characteristic a nontrivial ray contributes at least R. The lower
+bound below separates this case from polynomial growth.
+
+
+5     Recovering the largest contribution
+A diﬀiculty with the lower bound is that G may contain a matrix on a single ray while H has no
+such matrix. Choosing pure ray generators inside H would leave a gap. We instead choose actual
+
+                                                 12
+elements in the dense subgroup H ∩ L and recover a scalar sum from several products of short
+words, allowing a number of ambiguities with logarithm o(B(R)).
+   When B(R)  log(2 + R) the lower bound is immediate. Every nonempty finite subset of an
+infinite connected Cayley graph has an outgoing edge and hence an admissible set has size at least
+R. Assume B(R) ≳ R from now on.
+   Call a tuple maximal in rate if bDΛ  B and it is active. Let k be the greatest length of such
+a tuple. Each commutator value of a maximal-rate tuple of length k is central in L. Indeed
+bracketing it with any further ray value must give the identity. Otherwise the new tuple would
+have at least the same rate by monotonicity of (3), contradicting the choice of k.
+   Choose an entry (a, b) of minimum gap b − a which is nonzero for some such value, ranging
+over all these types. Fix a bracketing w and rays (λ1 , . . . , λk ) witnessing this. On products of all
+maximal-rate values of length k, the coordinate
+                                              ξ(u) = uab
+is additive. This follows from minimality of the gap, since all cross terms at that entry involve
+shorter gaps.
+
+5.1   Which factors can remain after expansion?
+Use c = m − 1 and call a formal bracket on bounded ray elements a letter. Its weight is its number
+of leaves. For this calculation we retain even letters whose evaluated value happens to be the
+identity. All weights above c have identity value. The following lemma tracks formal occurrences
+before taking any coordinates.
+Lemma 13 (Expansion with multiplicities). Suppose the inputs to a bracket tree with k leaves
+are lists of weight-one letters, each list conjugated by its own product of further letters. Evaluate
+a list by its product in order. There is a list of letters with the same value as the tree having the
+following properties.
+  1. Every weight in the expansion is at least k. The weight-k sublist consists of the given tree
+     applied to every choice of one letter from each input list, once per choice of positions. All
+     outer conjugating lists disappear from this sublist.
+  2. The length is bounded by the following recursive budget. For a list of n inputs conjugated by
+     a product of length s use n(1 + s)c−1 . At a node with subtrees of i, j leaves and budgets P, Q,
+     use
+                                         P Q(1 + P + Q)c−i−j .
+We use the estimate for k ≤ c. An empty input list represents the identity.
+
+Proof. Write a b = aba−1 . Conjugate a letter v of weight r by a word of length s. Conjugation by
+one letter u gives [u, v]v. The original occurrence survives unchanged and every other occurrence
+has strictly larger weight. Repeating, the number of occurrences is at most (1+s)max(c−r,0) . Indeed
+a new branch at a conjugation increases weight by at least one, so one may sum as for 0 ≤ a ≤ c−r
+when r ≤ c. Stop branching at weight c or higher, since the extra bracket is then trivial. This
+proves the leaf bound and preserves all weight-one occurrences.
+   At a fork, apply
+                      [AB, C] = A [B, C] [A, C],        [A, BC] = [A, B] B [A, C].
+The product on the left input is traversed from right to left, the right input from left to right. This
+gives one bracket for each pair of positions, conjugated by a product of prefixes of total length at
+most P + Q. The smallest possible weight i + j requires weight i on the left and j on the right.
+Every conjugation correction has larger weight. The preceding estimate gives the budget, and
+induction gives exactly the asserted list with multiplicities.
+
+                                                   13
+Lemma 14 (Residual types). Let k be the greatest length of an active tuple of maximal rate, as
+above. Take any ordered product of trees as in Lemma 13, all with k leaves. Each tree may be
+independently inverted. Let N be the sum of the budgets. The product equals CV , where
+
+  1. C is the product of precisely the maximal-rate choices of weight k, with the prescribed signs.
+     It is central in L.
+
+  2. V is a product sorted by type. Every factor is nonidentity, has weight in [k, c] and has strictly
+     smaller rate. Its length is at most ((N + 1)eT )c where T depends only on the finite list of
+     types of weight at most c.
+
+If N is bounded by a fixed polynomial in R and the leaf bounds are common, the number of possible
+residual tuples in any fixed number of copies is exp(o(B(R))) uniformly in all the choices and
+signs.
+
+Proof. Expand each tree before inverting it. At weight k pull forward the maximal-rate letters,
+using centrality proved above. A letter of larger weight and maximal rate is necessarily the identity
+by the definition of k. Drop all identity letters. Inversion reverses a list and inverts its individual
+letters, preserving weight and multiplier group. Centrality allows the retained parts of the different
+trees to be multiplied together at the front.
+   Apply Lemma 11 to the remainder. Any nonidentity correction [y −1 , x] now has weight at least
+2k > k. By maximality of k it must have strictly smaller rate, so sorting stays within the stated
+class. This proves the bound for V . If no lower type exists the remainder is empty. Otherwise
+the maximum of the finitely many strictly smaller rates is o(B). The block count in Lemma 12
+applies with that maximum. Raising the resulting count to any fixed number of copies preserves
+the estimate.
+
+   Lean checks the expansion and signed residual statements in the namespace LeadingBrackets.
+The declarations are expansion and Regime.full_statement. For the latter use formal trees
+labelled by actual ray elements, evaluated in L, with inverse given by reversing the top bracket
+or inverting a single leaf. Mark a type by the rate of its multiplier group, also for a type whose
+value is the identity. Order all types up to weight c by weight, resolving ties as in Lemma 12.
+Give arbitrary keys to the heavier formal types, whose values all vanish. The assumptions about
+centrality and vanishing at higher weights were proved from maximality. The algebraic group and
+field counts are separate written steps.
+
+5.2   Choosing genuine group elements
+For each i = 1, . . . , k take a finite ordered list of rays λij containing λi in a designated slot. Add
+enough slots that the multiplication map onto L is surjective, by Lemma 10. Write vij ∈ Uλij and
+     Q
+ni = j vij . For now these are variables. For t = (ti ) ∈ Tk and z = (zi ) ∈ Zk put
+                                            X                                      
+                                Fv (t, z) =    ξ w z1 t1 v1j1 , . . . , zk tk vkjk
+                                         (ji )
+
+where the sum uses exactly those slot choices whose tuple of rays is maximal in rate. This function
+is regular. It is the coordinate of the part retained in the preceding expansion. It need not be a
+coordinate function of the full product.
+Lemma 15. The vij can be fixed so that all ni lie in H ∩ L and in Fv (t, 1) the coeﬀicient of a
+character
+                                     Yk
+                              θ(t) =    λi (ti )ei ,  ei ≥ 1,                               (8)
+                                            i=1
+is nonzero.
+
+                                                  14
+Proof. Set all the extra slots equal to the identity and the designated slots equal to the chosen
+witnesses. Only one summand can survive, and at t = 1 it is nonzero. Its entries are polynomials
+in the variables xi = λi (ti ), since the weights on the ray are strictly positive powers and inverses
+of unipotents are polynomial. The coordinate vanishes when any xi = 0, since the corresponding
+input becomes the identity. Thus some monomial as in (8) occurs. Independence of the different
+arguments ti matters even if some rays coincide.
+   Fix that character. Nonvanishing of its coeﬀicient in Fv (t, 1) is a nonempty open condition on
+the product of the ray subgroups. The product is irreducible. The map (vij ) 7→ (ni ) is dominant,
+so the image of this open set is dense and constructible, hence contains a nonempty open subset
+of Lk . Lemma 10 supplies a point of (H ∩ L)k in it. Fix one preimage in the open set.
+
+   This use of the multiplication map does not require the factors vij to lie in H, or the factorization
+to be unique. Only the products ni will be letters in actual group words.
+
+5.3   Removing the extra weights
+Choose lifts h1 , . . . , hs of a basis of Q ∼
+                                             = Zs . Write hj = ℓj zj tj as before. In this paragraph these
+indices refer to the basis, not to the k inputs of w. For q = (qj ) set
+
+                         Y
+                         s
+                                q
+                                                                      Y
+                                                                      s
+                                                                             q
+                                                                                            Y
+                                                                                            s
+                                                                                               q
+                h(q) =         hj j = ℓ(q)z(q)t(q),          z(q) =         zj j ,   t(q) =   tj j .
+                         j=1                                          j=1                   j=1
+
+All products here use the given basis order. The factor ℓ(q) is a product of bounded ray elements
+in the sense of Section 4 for |q| = O(R). To see this also for negative powers, use
+                                                          −1
+                                                                
+                                   (ℓj zj tj )−1 = (zj tj ) ℓ−1
+                                                              j   zj−1 t−1
+                                                                        j
+
+and the same collection of prefixes as in the upper bound.
+  In positive characteristic restrict q to Q′ = aQ for a fixed power a of the characteristic killing
+every zj . This is possible since each zj is unipotent. In characteristic zero let Q′ = Q. There the
+entries of z(q) and its inverse are polynomial functions of the integer coordinates, by the finite
+binomial formula, including negative exponents.
+  For q = (q1 , . . . , qk ) ∈ (Q′ )k write
+                                                                                 
+                             F (q) = Fv (t(qi ))i , (z(qi ))i , χ(q) = θ (t(qi ))i .
+
+Expanding the finite character sum in t, we have
+                                             X
+                                     F (q) =     ψ(q)Pψ (q)
+                                                       ψ
+
+where the Pψ are polynomials in characteristic zero and constants in positive characteristic. Dis-
+tinct algebraic characters stay distinct on (Q′ )k by density. In particular Pχ (0) 6= 0 by Lemma 15.
+The image D′ = χ((Q′ )k ) has finite index in DΛ for the witnessing tuple, by (8) and finite gener-
+ation.
+
+Lemma 16. There exist a fixed l, shifts δj ∈ (Q′ )k and scalars cj ∈ k such that
+
+                                                      X
+                                                      l
+                                          χ(q) =            cj F (q + δj ).
+                                                      j=1
+
+Proof. For each other ψ choose u with ψ(u) 6= χ(u). Let Tu translate the argument by u. Applying
+Tu −ψ(u) enough times kills that summand by ordinary finite differences. On the desired summand
+
+                                                        15
+it preserves the polynomial degree and multiplies the highest homogeneous part by the nonzero
+number χ(u) − ψ(u). Do this for each unwanted character. In characteristic zero use operators
+Tv − χ(v) in basis directions to reduce the last nonzero polynomial to a nonzero constant. For
+example take the differences specified by a monomial of maximal total degree in basis coordinates.
+In positive characteristic no such last step is needed. Normalize and expand the operators.
+
+5.4   Decoding ordered products
+Apply Lemma 8 to D′ at scale R. Choose lifts qν of the resulting bν under χ with |qν | = O(R).
+This uses fixed preimages of finitely many generators. For each ν and digit 0 ≤ A < mν make an
+element gν,A of H l . Its jth coordinate, using qν + δj = (q1 , . . . , qk ), is
+                                                                              
+                                  w h(q1 ) nA
+                                            1 , h(q2 )
+                                                       n 2 , . . . , h(qk )
+                                                                            n k .          (9)
+
+The zero choice is the identity. Each word has length O(R) including the digit, since A ≤ R and
+the bracketing is fixed. Powering the whole commutator could instead cost order R2 .
+   Fix signs ϵν . In copy j the lists at the inputs of (9) are the slots conjugated by z(qi )t(qi ), with
+the first list repeated Aν times. The remaining outer conjugators are exactly ℓ(qi ). The prefix
+argument gives at most CR bounded ray letters in any of these lists, including each outer one.
+Constants are common because there are fixed factorizations, finitely many shifts and Aν ≤ R.
+   For clarity, with c = m − 1 each leaf budget is O(Rc ). A subtree with s leaves has budget
+           s−1
+O(Rc(c+2) ) by the recursion in Lemma 13. Indeed each node multiplies at most c + 2 quantities
+of the larger order. There are O(Rd+1 ) stages by the boxes of Lemma 8, where d is for D′ . Thus,
+even summing over the fixed l copies, the total budget is
+                                                          k−1   
+                                          O Rd+1+c(c+2)
+
+for every sequence of signs and digits. Lemma 14 applies. The outer conjugators change only
+weights greater than k. The residual tuples have at most exp(o(B(R))) possibilities. More explic-
+itly, for B = Rα (log(2 + R))β their log count is O(Rα ) if β = 1, O(Rα−1 log(2 + R)) if β = 0 in
+characteristic zero and O(Rα−1 ) in positive characteristic, by (3). The additive coordinate of the
+retained part in copy j is              X
+                                           ϵν Aν F (qν + δj ).
+                                           ν
+
+Given the final product and the residual
+                                       P parts, we can recover these coordinates. Their linear
+combination with coeﬀicients cj gives ν ϵν Aν bν , which determines all the digits by Lemma 8.
+   The ordered map in Lemma
+                        P       6 consequently has fibres of size at most exp(o(B(R))) for every
+sign sequence. We have ν log mν ≥ cB(R) because D′ has the maximal rate. The same words
+have length at most CR in the fixed product of copies of G. Applying the lemma at scale 4CR
+proves the lower bound in (1). Fixed rescaling changes B by at most fixed factors. With Section 2
+this proves Theorem 3 in the single-field case.
+
+5.5   Finite products and commutative rings
+Let G be amenable and embedded in a finite product of matrix groups over fields, possibly of
+different characteristics. Apply the triangular reduction to its coordinate images. In G intersect
+the preimages of the finitely many finite-index subgroups just chosen. The resulting subgroup H
+has finite index and projects onto a finite-index subgroup of each of the chosen images. Each of
+these projected subgroups is still dense in the corresponding connected closure.
+   Use the joint diagonal image of H as the abelian quotient in Lemma 5. A projected prefix of
+length at most R in the joint image has length O(R) in each coordinate image. Our upper count
+therefore applies in each coordinate, using the images of the generators of H. Counts multiply, so
+
+                                                   16
+their logarithm is bounded by the largest of the finitely many bounds up to constants. A finite
+image costs only a constant.
+   For the converse choose a coordinate of largest rate. Lift each short word used for the lower
+bound there through the surjection onto the coordinate image, at a fixed linear cost. Lift the
+zero choice to the identity. Equality of products upstairs would imply equality downstairs, so the
+bound on fibre sizes is preserved. The universal log R bound covers the case when every image is
+virtually nilpotent. In that case intersecting preimages of nilpotent finite-index subgroups gives a
+nilpotent finite-index subgroup of G.
+   For a finitely generated group linear over a commutative ring, the entries of the generators and
+their inverses lie in a finitely generated subring A over its prime subring. The following reduction
+is a special case of Wehrfritz’s theorem [30, 14]. We give the argument in the required generality
+to make the treatment of nilpotents explicit.
+
+Lemma 17 (Ring reduction). For a commutative ring A of finite type over Z, the group GLm (A)
+embeds in a finite product of matrix groups over fields, possibly of different characteristics.
+
+Proof. The zero ring is trivial. By primary decomposition of zero in the Noetherian ring A, it
+suﬀices to treat a primary quotient B = A/q with prime radical p. Every element outside the
+nilradical p/q is a non-zero-divisor. Hence B injects into the localization C at that prime. This
+is a Noetherian ring of dimension zero, hence Artinian local, with nilpotent maximal ideal and
+residue field K = Frac(A/p) finitely generated over its prime field.
+   Choose lifts u of a transcendence basis of K. If K has characteristic zero, C contains Q(u),
+since nonzero polynomial denominators remain nonzero in the residue field. The finite filtration
+by powers of the maximal ideal has layers of finite dimension over K, and K is finite over Q(ū).
+Hence C m is a finite-dimensional vector space over Q(u) and the natural action is faithful.
+   If K has characteristic p, let h be least with ph = 0 in C. Use the coeﬀicient ring
+                                                          
+                                         D = (Z/ph Z)[U ] (p)
+
+acting via U 7→ u. Denominators become units. Every nonzero element of D is a unit times pa with
+0 ≤ a < h, by factoring the largest common power of p out of the numerator. In particular this
+ring injects into C. The same filtration as above makes C m a finite D-module since D/(p) = Fp (U )
+and [K : Fp (ū)] < ∞.
+   Let E be an algebraic closure of K. Send U to the Teichmüller lifts of ū in the length-h Witt ring
+Wh (E). Again denominators become units and pa survives for a < h, so D embeds. Every finite
+D-module is a sum of cyclic modules D/(pj ), 1 ≤ j ≤ h, by diagonal reduction over a principal
+local ring. Indeed at each step a matrix entry of least valuation divides every entry, so it clears
+its row and column. The natural map into the scalar extension to Wh (E) is injective on each
+summand since an element has valuation at least j before extension exactly when it has valuation
+at least j afterwards. In particular the action on the extended module is faithful.
+   This module is a sum of Wj (E), hence a finite-dimensional aﬀine space in Witt coordinates.
+Here we use Wh (E)/(pj ) = Wj (E) for perfect E and the polynomial laws for Witt addition
+and multiplication [3, §4.2], [8, Proposition 2]. Every linear endomorphism over Wh (E) acts by
+polynomial maps of uniformly bounded degree. To compute such an endomorphism, lift inputs by
+appending zero coordinates, multiply by the images of the basis generators of the cyclic summands,
+add and truncate. The number of operations and the lengths of the Witt vectors are fixed even as
+the coeﬀicients vary. Since E is infinite, the span over E of all coordinate functions precomposed
+with all module automorphisms is a finite-dimensional space of polynomials. Pullback by inverse
+gives a faithful linear representation there since the original coordinates separate points.
+
+  Apply the finite product argument to this embedding. In particular the nilpotent elements of
+the coeﬀicient ring need not be discarded.
+
+
+                                                 17
+                                                                  L
+A size bound in positive residue characteristic. For a sum a Wja (E) assign weight pi to
+coordinate i of each summand, starting at i = 0. Each output coordinate i of an endomorphism is
+                                                                                      i
+homogeneous of this weight. Indeed a Teichmüller scalar [t] acts on coordinate i by tp and linear
+maps commute with these scalars. Compare coeﬀicients over the infinite field E. Thus one can
+take representation dimension at most
+
+                                      X
+                                      h−1             a −1
+                                                   Y jY
+                                             pi
+                                                             (1 − z p )−1 .
+                                                                     u
+                                            [z ]
+                                      i=0          a   u=0
+
+For example GL2 ((Z/4Z)[t, t−1 ]) embeds in GL7 (F2 (t)). Here the coordinate weights are 1, 1, 2, 2,
+giving two linear and five weight-two monomials. The aﬀine subgroup generated by x 7→ tx and
+x 7→ x + 1 is the restricted wreath product (Z/4Z) o Z, since distinct sites are independent Laurent
+powers. Its logarithmic Følner function has order R.
+   This completes the proof of Theorem 1 for linear groups. For the metabelian case we will use a
+direct module argument, which gives the formula from any abelian kernel and quotient.
+
+5.6   An example with no isolated first entry
+The diﬀiculty in Section 5 already appears with one diagonal generator. Over the rational function
+field in x, y put z = xy and take
+
+                    T = diag(z, y, z −1 , 1),          A = I + E12 + E24 + E13 + E34 .
+
+In the group generated by T, A, every element of the diagonal kernel is a product of the Aq =
+T q AT −q and their inverses. In such a product entries (1, 2) and (2, 4) are f (x) and f (y) for the
+same Laurent polynomial over the prime subring. Entries in position (2, 3) are always zero. Thus
+one cannot set one of the first two entries to zero and keep the other nonzero.
+   The commutator [Aq , Ar ] is supported above the identity at (1, 4) with coeﬀicient
+
+                               C(q, r) = xq y r − xr y q + z 2q−r − z 2r−q .
+                                                           |      {z     }
+                                                                      L(q,r)
+
+This follows by multiplying the two possible paths of length two. Raising the first input to the
+power a multiplies the coeﬀicient by a. The term L has only one independent exponent. Over a
+box of radius R, polynomially many signed sums of L with digits of size O(R) have logarithmic
+count O(R log R) in characteristic zero and O(R) in positive characteristic. The same holds for
+L(q + 1, r).
+  With F = C − L we have
+
+                                F (q + 1, r) − yF (q, r) = (x − y)xq y r .
+
+Use the two commutators [Aaq , Ar ] and [Aaq+1 , Ar ]. Knowing the two residual sums therefore de-
+termines the signed array of digits from the endpoints. This gives R2 log(2 + R) in characteristic
+zero, and R2 in positive characteristic with binary digits. The upper count follows directly from
+Lemma 9 applied to hx, yi, since all prefix multipliers are in that group. Thus both orders are
+attained here.
+   In the accompanying finite check, q, r ∈ {0, 1, 2} and all nine digits are binary. In characteristic
+two, the first commutator product alone has just eight values among 512 input arrays. The pair has
+512 different values in this box. The proof at arbitrary scale needs only a bound on the logarithm
+of the ambiguity. It makes no assumption that the pair is injective in every box.
+
+
+
+
+                                                        18
+6     An intrinsic formula for metabelian groups
+Keep the notation of Theorem 4. For each associated prime p there is an element b ∈ M with
+AnnA b = p. Hence Ab is an actual copy of A/p. Apply Lemma 8 to Dp . Each multiplier bi has
+a lift to Q of length O(R) and thence a lift hi ∈ H of length O(R). Form the choices in M given
+additively by
+                                  a (hi bh−1
+                                          i ),     0 ≤ a < mi .
+These have length O(R) in G, since we conjugate the ath power of b. The signed digit sums are
+distinct in M , by the embedding of A/p in Kp . Lemma 6 with l = E = 1 gives the contribution
+bDp to the lower bound. Again log R is always a lower bound, including when M = 0.
+
+6.1   Counting bounded translates
+We need a uniform estimate on sums of translates. The number of summands can be an arbitrarily
+large fixed power of the radius. The control of this parameter will absorb the cost of a nonsplit
+extension.
+
+Lemma 18. Let M be finitely generated over A = Z[Q] for Q finitely generated abelian. Fix a
+finite list E in M and a constant a > 0. For every R ≥ 2 the logarithm of the number of sums
+
+                              X
+                              t
+                                    [qi ]ei ,   t ≤ Ra ,   |qi | ≤ R,   ei ∈ E,
+                              i=1
+
+is at most Ca B(R). Here [q] denotes the group-ring unit and B is computed from M as in
+Theorem 4.
+
+Proof. For M = 0 there is nothing to show. By a reduced primary decomposition of zero [1],
+M injects into a finite direct sum of primary quotients V , with primes in AssA M . It suﬀices
+to prove the bound separately for these images. For a p-primary quotient, some ph kills V , and
+multiplication by any element of A \ p is injective on V . Use K = Kp , with prime field K0 , and
+D = Dp , with d, r as in (3).
+   Choose u1 , . . . , ud ∈ Q with algebraically independent images in K. Write U = hui i ∼         = Zd .
+Localize V at S = Z[U ] \ (p ∩ Z[U ]). The map into the localization is injective. For characteristic
+zero this gives a vector space over Q(U ), the fraction field of Z[U ]. In characteristic p > 0, ph V = 0
+and the coeﬀicient ring in the localization can be taken to be
+                                                               
+                                        T = S −1 (Z/ph Z)[U ]
+
+because p ∩ Z[U ] = pZ[U ].
+
+Finite generation in the localization. Every generator of Q and its inverse is algebraic in
+K over K0 (U ). Use a monic relation there. In characteristic p lift its coeﬀicients to T , whose
+reduction modulo p is Fp (U ). In characteristic zero use the original relation. Substitution of the
+corresponding ring unit in the lifted relation gives an element of the localized prime, so raising the
+relation to the hth power gives a monic annihilating relation on the localized module. The finitely
+many commuting generators and their inverses therefore reduce to bounded powers. The localized
+module has a finite spanning list over the coeﬀicient ring. No freeness over T is needed.
+
+Fixed denominators. For each shift generator choose expressions for its action on this list. Also
+express E and include the identity action. All coeﬀicient arrays have one common denominator f in
+the Laurent ring of U , invertible in the localization. Pad products by identities to length bRc. With
+the initial expression for ei , all terms can be written with denominator f ⌊R⌋+1 . Each numerator
+
+
+                                                      19
+uses a fixed number of Laurent polynomials supported in a box of radius O(R) in d dimensions.
+Choosing expressions for generators of a module with relations still gives valid expressions after
+multiplication.
+   In characteristic p each coeﬀicient has at most ph choices after any number of additions. The
+logarithm of the number of sums is O(Rd ). In characteristic zero the polynomial ℓ1 norm of the
+numerator arrays is at most exp(CR) by multiplication of the fixed arrays, using a matrix norm.
+After Ra additions the logarithmic count is Oa (Rd (R + log R)). This proves the required estimate
+for r > d.
+
+Saving one power when r = d in characteristic zero. Let W be the kernel of Q → D. Then
+U ∩W = 0 and U +W has finite index in Q. An element of length at most R has a representation by
+a fixed transversal element, u ∈ U of length O(R), and a product of fixed generators wj of W with
+powers mj of magnitude O(R). This follows from the word-metric comparison for a finite-index
+subgroup and the direct product decomposition there.
+   On V , write [wj ] = 1 + Tj . All products of h of the Tj vanish. The finite binomial expansion
+                                                                 
+                                 Y                X Y  mj 
+                                   (1 + Tj )mj =                 Tγ
+                                                              γj
+                                j               |γ|<h   j
+
+is valid also for negative exponents by the truncated inverse series. Hence every translate has an
+expression in a common list of O(Rd ) elements, with integer coeﬀicients polynomially bounded in
+R. These elements are the shifts by u, the transversal and finitely many T γ applied to the original
+list. Even after Ra additions the coeﬀicients are polynomially bounded. This gives the logarithmic
+count Oa (Rd log R), as required.
+
+6.2   The cost of a nonsplit extension
+Upper bound in (1). It remains to check the counting hypothesis for H. Each kernel word of length
+L in the generators is a sum in M of O((1 + L)2 ) translates of a fixed finite list by positions of
+length O(1 + L) in Q. To see this, choose lifts of the standard free and torsion generators of
+Q. Rewrite each original generator by a fixed word in these lifts and a fixed kernel error. Move
+errors to the left by conjugation. Sort the lifted letters by adjacent swaps, each introducing a fixed
+commutator or its inverse, conjugated by the preceding prefix. The number of swaps is quadratic.
+Reduce the torsion powers by their defining relators and cancel the free exponents, which are zero.
+Throughout, conjugation of the kernel depends only on the prefix in Q.
+   For a word of length at most Ra confined in Q to radius R, insert the representatives from
+Lemma 5 between its letters. This expresses its endpoint as a product of at most Ra factors c(q, s)
+and one final representative.
+   Each factor is a kernel word of length O(R). By the preceding paragraph all its translations have
+radius O(R) and the number of summands over all factors is polynomial in R. Apply Lemma 18,
+allowing a change of constants and exponent a. The polynomially many possibilities for the last
+representative cost only O(log R) in the logarithm. This proves the hypothesis and the upper
+bound.
+
+  Section 2 now proves the return assertion. For completeness, if the resulting maximum is of
+order log R, all positive-characteristic associated primes have d = 0 and all characteristic-zero ones
+have r = d = 0. Thus every multiplier group is finite. There is a common finite-index subgroup
+Q1 ≤ Q acting trivially on every residue domain A/p. By the primary decomposition above, a
+power of the ideal generated by [q] − 1, q ∈ Q1 , kills M . The inverse image of Q1 in H has derived
+subgroup contained in M and further commutators apply this ideal. It is nilpotent. Conversely
+a virtually nilpotent group has polynomial volume and hence the logarithmic rate by Section 2.
+This proves Theorem 4 and completes Theorem 1.
+
+                                                 20
+Finite groups. A finite group has eventual Følner function equal to its order. Its return prob-
+ability at even times is bounded below by the reciprocal of its order by Cauchy–Schwarz. This is
+why the logarithmic rate statements were for infinite groups.
+
+
+7     Liouville consequences
+Call a group Liouville here if all its simple walks are Liouville. A law is adapted if its support
+generates the group, with no semigroup assumption. We prove the statements needed here. The
+argument for positive entropy specializes the ordered entropy estimate of our companion paper [26],
+with the averaging box taken to infinity. For the metabelian case the converse uses the primary
+decomposition from Section 6. We do not assume the stability theorem.
+
+7.1   Entropy and passage to a subgroup
+For a law µ of finite Shannon entropy write Xn for its right walk starting at the identity, H for
+entropy in nats and
+                                    h(µ) = lim n−1 H(Xn ).
+                                               n→∞
+
+We recall the needed entropy facts, following [9]. Subadditivity gives the limit. Kingman’s subad-
+ditive ergodic theorem applied on the independent increment space gives
+
+                           −n−1 log µ∗n (Xn ) −→ h(µ)       almost surely.
+
+Indeed the probability of a product is at least the product of the probabilities of its two consecutive
+blocks, and the one-step information is integrable. In particular, if some sets of at most exp(an +
+o(n)) endpoints have probability bounded away from zero, then h(µ) ≤ a. Otherwise each typical
+endpoint would have probability at most exp(−(a + δ)n) for some δ > 0.
+
+Lemma 19. If h(µ) = 0 for an adapted law of finite entropy, then all bounded harmonic functions
+are constant. Moreover, writing ν = (δe + µ)/2, one has
+
+                                   kgν ∗n − ν ∗n k1 −→ 0   (g ∈ G).
+
+The converse also holds for finite entropy.
+
+Proof. The lazy walk has the same harmonic functions and half the entropy rate. For the latter
+condition on the binomial number of original steps, whose entropy is at most log(n + 1). For
+the lazy walk the information in the endpoint about the first step is the difference of consecutive
+endpoint entropies. These differences decrease by data processing and tend to h(ν). If the limit is
+zero, Pinsker’s inequality gives kgν ∗(n−1) −ν ∗n k1 → 0 for each atom g of ν, including e. Translation
+and the triangle inequality give the assertion on the generated group. Taking expectations of a
+bounded harmonic function at time n gives constancy.
+   Conversely, failure of approximate invariance supplies functions |fj | ≤ 1 and times nj → ∞ with
+P nj fj (g)−P nj fj (e) bounded below by a positive constant for some fixed g, where P averages by ν.
+A pointwise convergent subsequence has harmonic limit, since kν ∗(n+1) −ν ∗n k1 → 0 by unimodality
+and the vanishing maximal binomial atom. Thus the Liouville property implies approximate
+invariance. For a finite step alphabet this gives vanishing first-step information. Indeed the
+conditional endpoint laws for the finitely many possible first steps are pairwise close in total
+variation, so the joint law approaches the product of its marginals. The mean distance of the
+first-step posterior from its prior tends to zero, and entropy on this finite simplex is uniformly
+continuous. For countable support first lump all but finitely many atoms into one. The information
+lost by this operation is at most the conditional entropy of the first step given its lumping, tending
+to zero by finite entropy. Thus h(ν) = 0.
+
+
+                                                  21
+Lemma 20. First return to a finite-index subgroup preserves adaptedness, finite entropy and the
+Liouville property. It preserves symmetry and finite second moment when present. Zero entropy
+rate passes to that return walk.
+
+Proof. The finite coset walk on H\G is irreducible since each generator acts by a permutation.
+Its positive return time τ has an exponential tail. Every positive loop at H decomposes into first-
+return loops. Choose positive words rv from the base to v and lv back, with empty words allowed.
+Each Schreier generator for a support edge v → vs satisfies
+                                         −1
+                                    rv srvs = (rv slvs )(rvs lvs )−1 .
+
+Hence the return law generates H as a group. For symmetry reverse and invert each first-return
+word. The entropy of the stopped word is Eτ H(µ) by the product rule and independence of step
+j from {τ ≥ j}. The return position is its image. ForPfinite second moment the L2 norm of
+the stopped length is bounded by the step norm times j≥1 P(τ ≥ j)1/2 by Minkowski, up to
+fixed metric comparison. Bounded harmonic functions restrict by optional stopping and extend
+by expectation at the first hit, allowing time zero when in H. These maps are inverse.
+   If the original rate is zero, the nth return time lies between n and Cn with probability tending
+to one for any fixed C > Eτ . Almost surely, for every ϵ > 0 and all suﬀiciently large j, the walk
+lies at time j in the set of atoms of mass at least e−ϵj under µ∗j . The union of these deterministic
+sets for n ≤ j ≤ Cn has cardinality at most CneCϵn and contains the nth return position with
+probability tending to one. Apply the endpoint bound to the return walk and let ϵ decrease to
+zero.
+
+7.2   Three independent directions in a module
+A family is dissociated if distinct finite subsets have distinct sums. For this subsection H can
+be any countable group with an abelian normal subgroup M . Suppose conjugation on M factors
+through a surjection π : H → Q with Q abelian and π(M ) = 0. Write bq = q · b for b ∈ M , using
+additive notation on Q.
+
+Lemma 21. Suppose (bq )q∈L is dissociated for some L ∼
+                                                     = Z3 in Q. Every adapted finite-entropy
+walk on H has positive entropy rate.
+
+Proof. Suppose the rate vanishes and make the walk lazy. Approximate invariance under b from
+Lemma 19 gives overlapping supports and hence x = by for two positive words x, y of equal length.
+Also choose eight positive words projecting onto a translate of {0, 1}3 in L coordinates. Each basis
+element is a difference of two projected positive words since Q is abelian. Concatenate a choice
+for each basis element. Pad the ten words by identities to a common length a.
+   Realize each independent block of a steps as follows. With probability η > 0 take a uniform
+one of the eight words, with probability ϵ > 0 make a fair switch between y and x, and otherwise
+use the residual law. Choose η small and then ϵ as small as needed. Each prescribed atom has
+positive mass and coincidences are harmless. Reveal the labels and all outcomes except the fair
+switches. The pre-switch positions s1 , . . . , sm in Q are then known. Moving the inserted copies of
+b through their prefixes shows that the conditional endpoint entropy is
+                                                                X        
+                            F ({s1 , . . . , sm }),   F (A) = H     ε q bq ,
+                                                                   q∈A
+
+with a fresh fair bit per occurrence of a multiset A. The reference product with every switch set
+to y is fixed. Here F is translation invariant. Write ∆u (A) = F (A + {u}) − F (A) with + between
+multisets denoting addition of multiplicities. This is the information about the new bit in the
+sum. It is nonnegative, bounded by log 2 and decreases when independent terms are added by
+data processing.
+
+                                                   22
+   Order B = {0, . . . , N − 1}3 ⊂ L and let B<u be the earlier sites. Write τz A for translation and
+set                         X
+           g(A) = |B|−1         ∆u (τu A + B<u ),   LB (z, A) = g(τz A) − g(τz A + {z}).
+                          u∈B
+
+Then 0 ≤ g(A) ≤ ∆0 (A) and g(∅) = log 2 by telescoping and dissociation. If a random Z is
+supported on a finite W with maximal atom p, then for fixed A
+                                                      |B + W |
+                                 0 ≤ ELB (Z, A) ≤ p            log 2,                           (10)
+                                                        |B|
+where B + W is the ordinary sumset. To see it, fix t and telescope
+        X
+           (∆u (τt A + B<u ) − ∆u (τt A + {t} + B<u )) = ∆t (τt A) − ∆t (τt A + B) ≤ log 2.
+         u∈B
+
+Each summand is nonnegative. For each (u, t) at most one Z = t−u contributes to the expectation.
+This proves (10).
+  For a fixed switch list put Aj = {sv − sj : v > j} with multiplicities. Summing gains from the
+end of the list gives
+                                   X                    X
+                       F ({si }) ≥   g(Ai ) = m log 2 −   LB (sj − si , Aj ).
+                                      i                   i<j
+
+The equality follows by building each Ai from the last position backwards. The same order in the
+preceding telescoping identity is essential.
+   Consider a pair of actual block times with r blocks strictly between. Both are switches with
+probability ϵ2 . Reveal everything strictly after the later switch and the intervening labels and
+non-cube outcomes. The multiset relative to the later switch is now fixed because that switch has
+fixed projection. The difference is a translate of three independent Bin(K, 1/2) variables, where
+K is the number of intervening cube labels. Thus |B + W |/|B| ≤ (1 + K/N )3 and p = a3K for
+                
+ak = 2−k ⌊k/2⌋
+            k
+                  . We have used no conditioning on the absolute location of either switch. For fixed
+horizon n take N → ∞ in the resulting upper bounds. Before revealing the labels K ∼ Bin(r, η).
+We have                        X                      X
+                                   Ea3Bin(r,η) = η −1   a3k =: Cη < ∞.
+                                r≥0                k≥0
+
+Indeed the Bernoulli count spends mean 1/η instants at each integer, and ak = O((k + 1)−1/2 ).
+Averaging conditional entropy gives the lower bound n(ϵ − Cη ϵ2 ) log 2 at time an for the lazy walk.
+This is a contradiction for suﬀiciently small ϵ > 0.
+
+7.3   Small primary components
+The following two mechanisms cover every component below the cubic threshold. The nilpotent
+kernel in the first one need not be finitely generated.
+Lemma 22. Suppose a countable group has a nilpotent normal subgroup with finitely generated
+abelian quotient of rank at most two. Every symmetric adapted walk whose projection has finite
+second moment is Liouville.
+
+Proof. The projected symmetric walk is recurrent by the finite-variance recurrence theorem, also
+with a finite torsion factor. Thus first return to the kernel is almost surely finite. Its support
+generates the kernel as a semigroup, since symmetry and adaptedness give every element by a
+positive word and every loop splits into first-return loops. A countable nilpotent group is Choquet–
+Deny by [7, Theorem 1], since every nontrivial quotient has a nontrivial center. Bounded harmonic
+functions are constant on the kernel by optional stopping, then everywhere by first hitting. No
+moment condition on the induced law is needed.
+
+                                                 23
+Lemma 23. If no associated prime of M in Theorem 4 contributes a rate at least R3 , every
+symmetric adapted walk of finite second moment on H has zero entropy rate.
+
+Proof. Every such law has finite entropy by comparison with a summable distribution proportional
+to e−a|g| for large a. Use the primary decomposition in Lemma 18, writing the primary quotients
+as M/Mi = ViT    . The submodules Mi are normal in H. The map into the product of H/Mi is
+injective since i Mi = 0. Thus the endpoint entropy is bounded above by the sum of those of
+the images, without any independence requirement. Include the abelian image Q as well to cover
+M = 0. This image has zero entropy rate by [7] and Lemma 19. It suﬀices to work on one group
+H/Mi , with primary module V , prime p and multiplier group D.
+   Suppose first r = rk D ≤ 2. Let W = ker(Q → D). Its inverse image J in H/Mi has derived
+group contained in V . Further commutators with elements of J apply factors [w] − 1 ∈ p. Since
+some ph kills V , the subgroup J is nilpotent. Its quotient is D, so Lemmas 22 and 19 apply.
+   Now r ≥ 3. The hypothesis forces d ≤ 1 in characteristic zero and d ≤ 2 in positive characteristic.
+Thus the confined endpoint count for H/Mi has logarithm O(R2 ) even for words of length R3 , by
+the single-component proof in Section 6. We give the details needed for a possibly unbounded
+increment law.
+   By the functional central limit theorem in the free part of Q, for each fixed δ > 0 the probability
+                                                                √
+that all projected step endpoints up to time n are within δ n of zero has positive lower limit.
+Indeed a centered Brownian motion has positive probability of lying in any such open ball in path
+space, also for singular covariance. The torsion component is bounded. The total word length of
+the increments is at most Cn with probability tending to one by the law of large numbers. Their
+                                  √                                                      √
+largest word length is at most δ n with probability tending to one since nP(|Y | > δ n) → 0 for
+an increment Y with finite second moment. Expanding each increment as a shortest word therefore
+gives, with probability bounded away from zero, a word confined also at intermediate letters to
+                 √
+radius R = C ′ δ n in Q, with C ′ independent of δ. For large n one has Cn ≤ R3 . The endpoint
+bound now implies h ≤ C ′′ δ 2 with C ′′ independent of δ. Letting δ decrease to zero proves the
+lemma.
+
+7.4   The cubic threshold
+Corollary 24. For a finitely generated virtually metabelian group the following are equivalent.
+
+  1. Some simple walk is non-Liouville.
+
+  2. Every adapted finite-entropy walk has positive asymptotic entropy.
+
+  3. log FolG (R) ≥ cR3 for all large R and some c > 0.
+
+  4. For one, or equivalently every, symmetric adapted law of finite second moment, p2n ≤
+     exp(−c′ n3/5 ) for all large n and some c′ > 0.
+
+The Liouville property is consequently invariant under quasi-isometry and L1 measure equivalence
+within this class. More generally, if there is a regular map from one such group into another and
+the target is Liouville, then so is the source.
+
+Proof of Corollary 24. Finite groups are immediate. For an infinite group pass to the finite-index
+metabelian subgroup in Theorem 4. By (3) the third assertion holds exactly when some associated
+prime satisfies
+                     (char K > 0, d ≥ 3) or (char K = 0, d ≥ 2, r ≥ 3) .
+Choose b with this annihilator. When d ≥ 3, three algebraically independent multipliers give a
+dissociated family on a rank-three subgroup by the monomial basis argument. In the remaining
+case extend two algebraically independent multipliers to a multiplicatively independent triple. The
+
+
+                                                 24
+third is algebraic over the first two. Lemma 7 supplies a common power yielding dissociation. Lift
+the multipliers or their powers to Q. They generate a free abelian subgroup of rank three by
+multiplicative independence, and Ab ≃ A/p identifies the orbit with exactly the monomials used.
+Lemma 21 gives assertion 2 on H and Lemma 20 gives it on G. Then assertion 1 follows from
+Lemma 19.
+   If assertion 3 fails, Lemmas 20, 23 and 19 show that every symmetric adapted walk of finite
+second moment is Liouville, excluding assertion 1. In this case B(R) = O(R2 log(2 + R)). Formula
+(2) gives the equivalence with assertion 4, including the strict separation between n1/2 (log n)1/2
+and n3/5 .
+   A regular map means a Lipschitz map with uniformly bounded fibres. By Delabie, Koivisto,
+Le Maître and Tessera [16, Theorems 1 and 3], the ℓ1 isoperimetric profile of amenable groups is
+invariant up to equivalence under L1 measure equivalence and monotone under regular maps.
+   In terms of Følner functions the latter assertion gives Folsource (R) ≤ C Foltarget (CR) for all large
+R, with changed constants, by passing to generalized inverses. This proves the final claims. In
+particular quasi-isometries give regular maps both ways. By (4) this also proves invariance of the
+stated Krull dimension under quasi-isometry and L1 measure equivalence and its monotonicity
+under regular maps in the infinite virtually metabelian class.
+
+7.5   The limit of the cubic criterion
+Theorem 25. Let G be a finitely generated Liouville subgroup of GLm (k) for a field k, m ≥ 2.
+Then                                (
+                                      R2(m−1) log(2 + R) char k = 0,
+                   log FolG (R) ≤ C
+                                      R2(m−1)              char k > 0.
+For each m and each indicated characteristic, equality of orders is attained by a triangular group
+with diagonal quotient Z2 . The examples also attain the corresponding orders in (2).
+
+   For m = 2, a finitely generated amenable linear group has a finite-index metabelian subgroup.
+A nonamenable group has infinite Følner function at suﬀiciently large scales and is non-Liouville.
+Thus the cubic threshold in Corollary 24 answers the conjecture on p. 5 of Erschler and Frisch
+[17]. Already at m = 3 there are Liouville groups with log FolG (R)  R4 log R in characteristic
+zero. It is the Følner function of the whole group which fails to give the same criterion in higher
+dimensions. Each two-dimensional block, considered as a group, retains it.
+
+Upper bounds. Suppose a simple walk on G is Liouville. By Lemma 19 its lazy convolution powers
+are approximately invariant, so G is amenable. Take H, G, U, T as in Theorem 3. By Lemma 20,
+H carries an adapted Liouville law of finite entropy. This suﬀices for the bound. Call a pair i < j
+small if χij = di /dj on Q gives
+                            (
+                              d≤2             in positive characteristic,
+                              d ≤ 1 or r ≤ 2 in characteristic zero.
+
+Say a pair is connected if a strictly increasing path joins the two indices with all successive pairs
+small.
+   We claim that gij = 0 for all g ∈ G and every disconnected pair. Proceed by increasing j − i.
+For a disconnected pair, each product gik hkj with i < k < j vanishes by induction, since two
+paths would concatenate. The two diagonal entries and this off-diagonal entry therefore give a
+homomorphism to a group of upper triangular two-by-two matrices. If the entry is nonzero on G,
+it is nonzero on U as T is diagonal. The image of G is then nonabelian, since χij is nontrivial.
+Thus the image of H is nonabelian by density. Its derived group contains a nontrivial transvection.
+   Conjugation on that transvection acts by χij (Q). In the derived group the cyclic module gen-
+erated by the transvection has prime annihilator. Indeed it is a copy of the ring generated by
+
+                                                   25
+these multipliers over the prime subring, with the indicated action of the abelianization. Since the
+pair is not small, Theorem 4 and Corollary 24 show that every adapted finite-entropy walk on this
+image has positive entropy rate. This contradicts Lemma 19 applied to the projected law from H,
+as bounded harmonic functions pull back. This proves the claim.
+   Consider a nonzero entry above the diagonal in an active commutator. Expand it in entries of
+the inputs I + Xi using the finite inverse series. Every surviving monomial uses every Xi at least
+once. Indeed the word becomes the identity on setting any Xi = 0, even as a formal word in the
+truncated free associative algebra. A nonzero term gives an increasing chain of indices of length at
+most m − 1. Each λi occurs on at least one edge through a positive power. Every edge is connected
+by the claim. Refine the chain by its small paths, still keeping length at most m − 1.
+   It follows that a finite-index subgroup of DΛ is contained in the product of the multiplier groups
+along the refined chain, since a fixed positive power of each λi is a product of the characters on a
+subpath. If there are s edges, in positive characteristic this product has transcendence degree at
+most 2s. In characteristic zero each edge gives at most two algebraically independent multipliers.
+If the total degree is 2s, every edge must have degree two, and smallness forces its rank to be
+two. The product then has rank 2s as well. If the total degree is smaller than 2s, the unbalanced
+contribution in (3) is at most R2s . Theorem 3 proves both upper bounds, including the case of no
+active tuple.
+
+7.6   Groups attaining the bound
+Put h = m − 1 and let xi , yi , 1 ≤ i ≤ h, be independent variables over the prime field. Take two
+diagonal matrices Dx , Dy with final entry one and respective successive ratios xi , yi . Let
+
+                              Gm = hDx , Dy , I + Ei,i+1 (1 ≤ i ≤ h)i.
+
+The diagonal image has rank two and the kernel is unitriangular. Lemma 22 proves directly that
+Gm is Liouville in every characteristic.
+  For each i, conjugating I + Ei,i+1 by Dxai Dybi supplies the coeﬀicient zi = xai i yibi . Left-nested
+commutators in order give
+                                         I + (z1 · · · zh )E1m .
+Here [g, h] = ghg −1 h−1 and [I + sEij , I + tEjk ] = I + stEik when i < j < k. For h = 1 take the
+single transvection. All the displayed top-right elements commute. The monomials obtained by
+letting the 2h exponents vary independently from zero to bcRc are linearly independent over the
+prime field.
+   A digit power of a resulting element is obtained by taking that power of the first simple transvec-
+tion before conjugation. Thus the length is bounded by Cm (1 + cR) even with digits up to bcRc
+in characteristic zero. In positive characteristic take binary digits. Choose c small and apply
+Lemma 6 with l = E = 1. This proves the matching lower bounds. The proof of Section 2.1 uses
+only the Følner lower bound and the test functions from Lemma 5, both now available for these
+examples. It gives                          (
+                                              n1−1/m (log n)1/m char k = 0,
+                          − log p2n (Gm ) 
+                                              n1−1/m             char k > 0.
+This completes the proof of Theorem 25.
+
+Indistinguishable growth rates, different boundaries. Take m ≥ 3. The groups Gm have
+the same two rates (1)–(2) as integer lamps over Z2(m−1) in characteristic zero and prime-order
+lamps over that base in positive characteristic. For the latter wreath products a simple walk is non-
+Liouville by Corollary 24. For Gm every simple walk is Liouville. Thus even knowing both orders
+does not classify the boundary among linear groups of dimension at most m. This comparison
+does not assert a quasi-isometry between the examples.
+
+                                                  26
+7.7   Sharp bounds with limited diagonal or field data
+Let m ≥ 2 and let q ≥ 1 be the rank of the diagonal image after triangular reduction. Suppose
+the field generated by the entries of a finite generating set of the original representation has
+transcendence degree at most t < ∞ over the prime field. In positive characteristic assume t ≥ 1,
+since t = 0 gives only finite groups. Set h = q(m − 1) and put
+                                      
+                                      
+                                      R
+                                          min(h,t)     char k > 0,
+                           Uh,t (R) = R log(2 + R) char k = 0, t ≥ h,
+                                          h
+                                      
+                                       t+1
+                                        R              char k = 0, t < h.
+
+Corollary 26. With these constraints every amenable G satisfies log FolG (R) ≤ CUh,t (R). In the
+Liouville class one can replace q by min(q, 2). Each bound is attained for every admissible m, q, t
+and characteristic.
+
+Proof. Each active tuple has at most m − 1 inputs. Its multiplier group has rank at most h.
+All diagonal values are algebraic over the original entry field since they are eigenvalues. The
+relevant primitive characters have positive powers which are ratios of such values, so their group
+has transcendence degree at most t. Formula (3) gives the stated bound. For Liouville groups take
+the smaller of this and Theorem 25. When q = 0, outside the statement, the group is virtually
+nilpotent since the diagonal image is finite.
+   For equality choose h multiplicatively independent elements zij , 1 ≤ i < m, 1 ≤ j ≤ q, of joint
+transcendence degree min(h, t). Take that many independent variables. In characteristic zero fill
+the remaining slots with distinct rational primes. In positive characteristic use distinct irreducible
+polynomials in the first variable other than that variable. Multiplicative independence follows by
+factorization.
+   Take q diagonal generators, the jth with final diagonal entry one and successive ratios zij .
+Include all the simple transvections used for Gm . The diagonal image has rank q. Every multiplier
+of length O(R) in the group generated by all zij is a product of the m − 1 independent conjugating
+multipliers in the nested commutator above, using diagonal powers of size O(R). Hence the digits
+of Lemma 8 are obtained at cost O(R), by putting each digit on the first input. Lemma 6 proves
+equality.
+   For the Liouville example use the construction with min(q, 2) diagonal generators and add q − 2
+independent scalar generators if q > 2. Use further primes or irreducibles as appropriate. These
+scalars add the required rank and leave all ratios unchanged. Project to the diagonal action modulo
+scalars. Its image has rank at most two and the kernel is contained in the product of the scalar
+group and the upper unitriangular group. This kernel is nilpotent, so Lemma 22 applies.
+
+Small characteristic. The use of group words avoids a pitfall with Lie brackets. In dimension
+five in characteristic p, consider u(a) = I + aE12 + ap E34 and v(b) = I + bE45 . Their commutator
+is I + ap bE35 . The tangent directions at zero commute. If a torus acts on u by a 7→ xa, both
+entries lie on the same ray. Character extraction retains powers divisible by p. We restrict to a
+sublattice before the finite-difference argument, and never divide by a factorial in characteristic p.
+
+
+8     Abelian sections and entropy of a quotient
+We separate the contribution of one abelian layer to a random walk. The quotient may itself have
+positive entropy. In the applications to a triangular group, the layer may be the last corner and
+the quotient may already determine many of the cross terms in that corner.
+
+
+
+
+                                                 27
+8.1   A lower bound that requires only a section
+Let H be finitely generated, let N ′′ ≤ N ′ be normal subgroups of H, and let M = N ′ /N ′′ be
+abelian. Suppose conjugation on M factors through a surjection H → Q with Q abelian. Put
+A = Z[Q]. Use any b ∈ M and any proper prime p ⊇ AnnA (b), and define K, D, d, r as in
+Theorem 4 for this prime. Call the prime large if
+                          (
+                            d≥3              in positive characteristic,
+                                                                                          (11)
+                            d ≥ 2, r ≥ 3 in characteristic zero.
+
+This means precisely bD (R) ≥ R3 for all large R.
+
+Proposition 27. For every finitely generated overgroup G ≥ H we have log FolG (R) ≥ cbD (R)
+for all suﬀiciently large R. If (11) holds, every adapted finite-entropy walk on H has positive rate.
+This last assertion passes to finite-index overgroups.
+
+Proof. There is a surjection Ab → A/p sending b to 1. Lift the multipliers of Lemma 8 to words
+wi of length O(R) in H by fixing lifts of generators. Lift b to u ∈ N ′ . In the section and then in
+A/p, ordered products of signed choices wi u±ai wi−1 map to the signed sums of that lemma. Every
+factor has length O(R) also in G. Lemma 6 gives the lower bound. This uses neither splitting nor
+finite generation of the section.
+   For a large prime repeat the construction in Corollary 24 on three independent directions. The
+monomials are dissociated downstairs and hence so are their lifts in Ab. In H/N ′′ use the image of
+the conjugation action on M as the abelian quotient. This quotient kills M . The lifted directions
+remain independent there, since an element acting trivially on M acts trivially on A/p. Apply
+Lemma 21, then project the walk from H and use Lemma 20 for a finite-index enlargement.
+
+8.2   A relative entropy identity
+Suppose 1 → M → V → U → 1 is an extension of countable groups with M abelian. Require the
+action factorization to have the form
+                                 ρ
+                              U−
+                               → Q −→ Aut(M ),           ρ surjective,
+
+where Q is finitely generated abelian, and put A = Z[Q]. Equivalently, if an initial factorization
+uses a larger abelian group, replace it by the image of ρ and compute the module primes over the
+resulting group ring. A subgroup of a finitely generated abelian group is again finitely generated.
+Write hV , hU for the entropy rates of a law and its projection. Centering in Q means that the free
+part of the projected increment has mean zero.
+
+Theorem 28. Let µ be a probability law on V with finite entropy. If its projection to Q is centered
+with finite second moment, and no proper prime of A over the annihilator of any b ∈ M is large,
+then
+                                          hV = hU .
+This direction needs no generation assumption. If instead the support of µ generates V as a
+semigroup and such a large prime exists, then hV > hU . The strict direction requires finite entropy
+but no centering or moment assumption. Both conclusions use the surjective action factorization
+specified above.
+
+Proof. First suppose M = A/p with a prime failing (11). Regard M as a subgroup of the additive
+group of K. Fix a block length k, and a set-theoretic section s : U → V . Write the endpoint g
+of each independent k-step block as ι(e)s(u), where ι includes M and u is the projected endpoint.
+Fix a finite T ⊂ M containing zero. Split e = t + z by taking t = e on T and zero otherwise. The
+
+
+                                                 28
+record of the block is (u, z). It has entropy at most H(Uk ) + H(z). Here H(z) → 0 as T exhausts
+M at fixed k, because H(e) ≤ kH(µ) < ∞ and all the mass on T is lumped into one atom.
+   For n blocks put qi equal to the image of u1 · · · ui in Q, with q0 = 0. Moving the retained terms
+left gives the exact product
+                                                        ! n
+                               Yn         Xn              Y               
+                                   gi = ι     qi−1 · ti       ι(zi )s(ui ) .                      (12)
+                              i=1          i=1          i=1
+
+The second factor is entirely recorded. No independence of the ti conditional on the records is
+used. By the law of large numbers for record information, with probability tending to one the list
+of records belongs to a fixed set of size at most exp[n(H(Uk ) + H(z) + ϵ)] for any ϵ > 0.
+   If r ≤ 2, the projected walk on D is recurrent. Indeed on the lattice generated by its free part
+this follows from centered finite-variance recurrence in dimension at most two, and a finite torsion
+factor preserves recurrence. The number sn of distinct prefix sites in D is o(n) in probability. By
+reversing the first j increments the probability of a fresh site at j equals the probability of no
+return through j, so Esn = o(n) by Cesàro averaging. This also covers a walk supported on a
+subgroup. For a fixed record with visit counts nx we need only count each symbol in T at each
+site. For any δ > 0 the logarithm of the number of possibilities for the sum in (12) is at most
+                              X                                            
+                         |T |    log(1 + nx ) ≤ |T | δn + sn (δ − 1 − log δ) ,
+                              x
+
+by log v√≤ v − 1. Restrict to sn ≤ o(n) with probability tending to one, choosing for example the
+bound nEsn . Then send δ to zero after n → ∞.
+   If r ≥ 3, failure of (11) gives d ≤ 1 in characteristic zero or d ≤ 2 in positive characteristic. For
+                                                                                   √
+every fixed δ > 0, all the projected prefixes in D lie in a ball of radius R = δ n with probability
+bounded away from zero, by the functional central limit theorem as in Lemma 23. This concerns
+only block endpoints. Once n is large, n ≤ R3 . Lemma 9 bounds the logarithm of the number of
+possible sums by CT R2 with CT independent of δ. Intersect with the typical record event, then
+send δ to zero after taking the limit.
+   In either case the positive-probability endpoint bound of Section 7.1 gives khV ≤ H(Uk ) + H(z)
+on letting ϵ decrease to zero. Exhaust M by T , then let k tend to infinity. Projection gives the
+reverse inequality.
+   For a finitely generated A-module M , take a finite filtration by submodules with quotients A/pi ,
+available by Noetherianity. Each pi contains the annihilator of a lift to M of the generator of the
+corresponding quotient. Apply the result one quotient at a time to the intermediate groups V /Mj ,
+always with the same projection to Q.
+   For arbitrary M use (12) once more. The submodule B = AT is finitely generated. On the split
+group B ⋊ U use the independent increments (ti , ui ). This law has finite entropy, its projection to
+Q is centered of finite second moment, and its endpoint is (Sn , Ukn ), with Sn precisely the sum in
+(12). By the finitely generated case both endpoint entropy rates per block are khU . Thus
+
+                            H(Sn | Ukn ) = H(Sn , Ukn ) − H(Ukn ) = o(n).
+
+Since the record list determines Ukn , the conditional cost of Sn given the whole list is at most this
+much. We obtain H(Vkn ) ≤ n[H(Uk ) + H(z)] + o(n). Taking limits in the same order proves the
+identity. Conditioning here prevents paying twice for a quotient of positive entropy.
+   Finally suppose a large prime occurs. The field construction in Proposition 27 supplies three
+dissociated multiplier directions in the image of Q. Surjectivity of ρ lifts these directions, and a
+finite generating set of Q, to U and then to V . Together with b these lifts lie in a finitely generated
+subgroup mapping onto Q, so the algebraic orbit construction of that proposition applies even
+though V itself need only be countable. Thus the directions used by the entropy argument are
+accessible to the walk. Semigroup generation represents all the required lifts and b by positive
+
+                                                  29
+words in the support. In Lemma 21 choose the switch words to be the identity and a positive word
+for b, padding by lazy steps. The revealed data there determine the entire projected endpoint in
+U , since both switches have the same image. Thus the same positive linear lower bound applies
+to the entropy of the endpoint conditional on its image in U . Dividing by time gives a strict gap
+for the lazy laws and hence for the original laws.
+
+Why the acting quotient must be the image. The surjectivity hypothesis cannot be omitted
+from the strict direction. Take U = 1, Q = Z3 , and let V = M be the additive group of F2 [Z3 ].
+Give M the shift action of Q. Pulling it back along the zero map U → Q gives the trivial
+conjugation action of V . The monomial 1 has annihilator (2) in Z[Q], with d = r = 3, so this
+artificially enlarged action has a large prime. Enumerate the monomial basis as e1 , e2 , . . . and
+put µ(ei ) = 2−i . This law is symmetric, generates V as a semigroup, and has entropy 2 log 2;
+its projected increments in Q are zero. Nevertheless hV = hU = 0. Indeed, retain the first m
+lamp coordinates and replace every step among them by zero in a tail record Zm . The retained
+endpoint has at most 2m values, while the remaining endpoint is determined by the n independent
+tail records. Hence
+
+  H(Vn ) ≤ m log 2 + nH(Zm ),         H(Zm ) = −(1 − 2−m ) log(1 − 2−m ) + (m + 2)2−m log 2 −→ 0.
+
+First let n and then m tend to infinity. With the corrected acting quotient im ρ = 0, the group
+ring is just Z and the spurious rank-three prime no longer occurs. This example was identified in
+the public certXiv review of version 1 of this paper.
+
+Why semigroup generation is needed. The distinction between group and semigroup gener-
+ation already occurs in the comparison theorem of Erschler–Frisch [17, Remark 4.3]. The following
+finite-support example exhibits it directly for the large-prime condition in Theorem 28, even with
+a centered action of finite second moment.
+   Let U = F (a, b, c, t) be the free group on four generators, let Q = Z3 , and define a surjection
+ρ : U → Q by
+
+                  ρ(a) = e1 ,       ρ(b) = e2 ,     ρ(c) = e3 ,     ρ(t) = −2e1 − 2e3 .
+          L
+Let M = Q F2 , with U acting by translations through ρ, and put V = M ⋊ U . Write δq for the
+lamp at q ∈ Q. Take the uniform law on
+
+               A = (0, a),      B = (0, b),   C = (0, c),   T = (0, t),   D = (δ0 , ab−1 c).
+
+Its five action increments sum to zero, so its projection to Q is centered; finite support gives all
+moment and entropy assumptions. The support generates V as a group: the first four elements
+generate the pure copy of U , and
+                                      DC −1 BA−1 = (δ0 , 1).
+Conjugating this element by pure lifts of Q gives every lamp. It does not generate V as a semigroup.
+The homomorphism U → Z sending each of a, b, c, t to 1 takes all five projected support elements
+to 1, so no positive product can have negative value.
+   As a Z[Q]-module, M is F2 [X ±1 , Y ±1 , Z ±1 ] with generator δ0 . Its annihilator is the prime ideal
+(2); the resulting field is F2 (X, Y, Z) and the multiplier group generated by X, Y, Z has r = d = 3.
+Thus a large prime occurs.
+   Nevertheless the quotient endpoint determines the entire increment sequence. Indeed the words
+a, b, c, t, ab−1 c have no cancellation when concatenated. Every letter b−1 uniquely marks a block
+ab−1 c, and all remaining letters are singleton blocks. Hence distinct sequences of n support ele-
+ments have distinct endpoints in U . Both Un and Vn therefore have exactly 5n equiprobable values,
+and
+                             H(Vn ) = H(Un ) = n log 5,     hV = hU = log 5.
+
+                                                    30
+Group generation, centering and finite support alone consequently cannot replace semigroup gen-
+eration in the strict-inequality conclusion of Theorem 28.
+
+8.3   Which normal subgroups can be discarded?
+Take N ◁ H nilpotent, H finitely generated, Q = H/N abelian. Put N1 = N and Ni+1 = [N, Ni ].
+For any J ◁ H consider the A-modules
+
+                                  Mi (J) = (J ∩ Ni )/(J ∩ Ni+1 ).
+
+They inject into the corresponding layers of N . An A-module passes the test below if no large
+prime contains the annihilator of any of its elements.
+
+Corollary 29. Let µ be a probability law on H with finite entropy whose support generates H as a
+semigroup. Assume that its projection under the canonical surjection H → Q = H/N is centered
+and has finite second moment; no second moment on H is required here. For every normal subgroup
+J the following are equivalent.
+
+  1. All Mi (J) pass the test.
+
+  2. hH = hH/J .
+
+  3. Every bounded µ-harmonic function factors through H/J.
+
+In particular the kernel of the action on bounded harmonic functions is independent of the law in
+this class.
+
+Proof. Pass down from H to H/(J ∩ N ) by successively killing J ∩ Ni in decreasing order of i. At
+each step the intermediate quotient still maps surjectively onto Q = H/N , because the removed
+subgroup lies in N . Theorem 28 therefore applies with its corrected action hypothesis and the same
+projected law. The remaining image of J is central since [H, J] ⊆ J ∩ N . Use Theorem 28 once
+more with the surjective map to the trivial acting quotient. All entropy losses are nonnegative, so
+1 and 2 are equivalent.
+   For clarity we give the entropy argument for 2 and 3. Make the walk lazy. Call its position Xn
+and its projection Yn . For fixed k the information I(Xk ; Xn ) tends to khH for this lazy law by
+the decreasing entropy increments in Lemma 19. Likewise I(Xk ; Yn ) = I(Yk ; Yn ) → khH/J . Their
+difference is I(Xk ; Xn | Yn ).
+   If the rates agree, this difference tends to zero. Pinsker’s inequality, averaged over Xk , shows
+that for each atom a of Xk the conditional law of Xn given Xk = a approaches the mixture of the
+laws of Xn given Yn = y, weighted by P(Yn = y | Xk = a). Indeed the conditional information
+is the mean relative entropy between the two corresponding conditional laws before mixing. The
+mixture depends only on the image of a. Thus two atoms with the same image give asymptotically
+identical endpoint laws. Any two elements can be made atoms at a common k by generation and
+laziness. Averaging a bounded harmonic function proves 3.
+   Conversely, 3 and the compactness argument of Lemma 19 imply that atoms of Xk in the same
+coset give asymptotically identical endpoint laws. Hence I(Xk ; Xn | Yk ) → 0. For each coset use
+the finite-alphabet argument and then lump the tail as in that lemma. Dominated convergence
+over cosets applies by H(Xk | Yk ) < ∞. Consequently khH ≤ H(Yk ), which gives 2 as k → ∞.
+Finally, the elements acting trivially on all bounded harmonic functions by left translation form a
+normal subgroup. This is the largest J satisfying 3.
+
+   The elementwise conclusion also passes to a finite extension for symmetric adapted laws of finite
+second moment. Choose H normal of finite index by replacing H with its core and N with its
+intersection with that core. The kernel on G intersects H in the kernel J0 for the return law
+
+                                                31
+on H, by the H-equivariant restriction and extension in Lemma 20. Thus J0 ◁ G. In G/J0 the
+remaining kernel is precisely the centralizer of H/J0 . Indeed its commutators with H/J0 lie in the
+trivial intersection. Conversely H/J0 has trivial center, since each central cyclic subgroup there
+has zero entropy cost by Theorem 28, and hence fixes all bounded harmonic functions by the proof
+just given. Every such function on H/J0 lifts and all functions on H descend. The centralizer is
+therefore a finite normal subgroup of G/J0 , injecting into G/H. Factoring it out costs at most a
+constant in endpoint entropy, so the same argument shows it acts trivially.
+
+8.4    Consequences for return probabilities
+Corollary 30. Let G be finitely generated and either virtually nilpotent-by-abelian or linear over
+a commutative ring. If some symmetric adapted walk of finite second moment is non-Liouville,
+every adapted finite-entropy walk has positive entropy rate and
+
+                             log FolG (R) ≥ cR3 ,        p2n ≤ exp(−c′ n3/5 )
+
+for all large arguments. The return bound holds for every symmetric adapted law, without any
+moment assumption.
+
+Proof. For nonamenable groups use Lemma 19 and Kesten’s theorem. For an amenable linear
+group, Lemma 17 and simultaneous triangular reduction give a finite-index subgroup H with
+nilpotent kernel N and abelian quotient Q. Indeed the kernel embeds in a finite product of
+unitriangular groups. In either class use Lemma 20 and Corollary 29 with J = H. Some layer
+has a large prime over a cyclic annihilator. Proposition 27 now gives the entropy and Følner
+conclusions. The upper return estimate of Section 2.1 uses only this lower bound, with R = n1/5 ,
+and symmetry and generation.
+
+   For the rates in Theorem 1, this includes the whole range α ≤ 2 on the Liouville side, in
+particular R2 log(2 + R). When the confined-word count has logarithm O(R2 ), one can bypass all
+layer arguments. Use the last paragraph of the proof of Lemma 23 on the finite-index subgroup
+where the count is available, then Lemmas 19 and 20. The extra logarithm defeats that shorter
+argument.
+   The exponent 3/5 is attained by prime-order lamps over Z3 . For general groups Peres and Zheng
+[24, Theorem 1.1] give triviality under a lower return bound e−γ(n) for symmetric finite-entropy
+                                  √                            √
+walks, with γ unbounded, γ and n/γ increasing and γ = o( n). The non-Liouville example of
+Kotowski and Virág [23] has a return lower bound exp(−n1/2+o(1) ) up to constants. Thus it is
+outside both classes of Corollary 30. For a different exclusion, take τ (n) = bn3/2 c and c = 2 in
+Erschler and Zheng [19, Theorem 1.5]. Their rescaled bounds give log Fol  R3/2 . Theorem 1 rules
+out both linearity over a commutative ring and virtual metabelianity for this nilpotent-by-cyclic
+example.
+
+
+9     Which rates determine the boundary?
+We distinguish the rank q of the diagonal subgroup Q from the rank q∗ of its image modulo scalar
+matrices. The latter is the rank of the joint map of all successive ratios. The distinction matters
+even in dimension three.
+
+Theorem 31. Fix a field k, m ≥ 2 and q ≥ 1. Consider an attainable rate (α, β) with α ≥ 3
+among amenable subgroups of GLm (k) with diagonal rank q as in Corollary 26.
+
+    1. It occurs for a non-Liouville group if and only if q ≥ 3.
+
+    2. It occurs for a Liouville group if and only if α ≤ min(q, 2)(m − 1).
+
+
+                                                    32
+In particular, without restrictions on the field or the rank, both behaviours occur for each rate
+with α ≥ 3. The least respective matrix sizes are 2 and 1 + dα/2e. For α ≤ 2 only the Liouville
+behaviour occurs.
+
+Proof. Necessity follows from Lemma 22 and Corollary 26. For existence put h = m − 1. Use
+α multiplicatively independent multipliers, taking independent variables except that for β = 0 in
+characteristic zero take 2 in place of one variable. The required number of algebraically independent
+elements exists in k by (3) and the algebraicity of the diagonal data over the entry field. Also
+α ≤ qh.
+   Place these multipliers in distinct slots of an h by q array, filling all other slots with ones. Take
+the q diagonal generators with the corresponding columns of successive ratios, last diagonal entry
+one. Replace each empty column by an independent scalar generator, using additional rational
+primes or, in positive characteristic, distinct irreducibles in the first variable as in Corollary 26.
+Include all simple transvections. The diagonal rank is q. The upper rate follows since a fixed
+power of each relevant character value lies in the group of all the multipliers. For the lower bound
+realize its entire box by the nested commutator of Section 7, with the exponents in each row chosen
+independently. The digit argument of Corollary 26 applies unchanged.
+   For the first assertion place three multipliers in the first row, including 2 if used. Project to
+the first two diagonal positions and their common off-diagonal entry. The translation by one has
+an orbit under the first ratio with a large prime annihilator. Proposition 27 or Corollary 24 on
+this image proves nontriviality. For the second assertion use at most two nonempty columns. The
+kernel of the diagonal map modulo scalars is nilpotent, so Lemma 22 applies. Finally one can take
+m = 2, q = α in the first construction and q = 2, h = dα/2e in the second. Use Corollary 30 for
+the last assertion of the theorem.
+
+9.1   Forcing three genuinely different diagonal directions
+Call a pair i < j visible if H contains a unitriangular element whose restriction to the interval
+[i, j] is I + aEij with a 6= 0, in the original numbering. Inside the interval all other off-diagonal
+entries must vanish. Such a corner is a normal abelian section after restriction to the interval.
+Its conjugation action is multiplication by di /dj . Proposition 27 implies that in a Liouville group
+every visible ratio is small in the sense used in Theorem 25. Indeed one nonzero entry generates a
+cyclic module with annihilator the evaluation kernel in the field.
+
+Theorem 32. Let m ≥ 3 and q∗ ≥ 3. For an infinite finitely generated Liouville matrix group as
+above,
+                                 α ≤ max{m, 2m − 4}.
+If every pair is visible, the sharper bound is α ≤ m. Both bounds are sharp for q∗ = 3, in each
+characteristic, with either logarithmic choice available in characteristic zero.
+
+Proof. First suppose every ratio is small. We bound the group D generated by all ratio values.
+Write a(D) for the power of R in (3), so a(D) = d in positive characteristic and a(D) = min(r, d+1)
+in characteristic zero. It suﬀices to show a(D) ≤ m. Indeed every DΛ lies in D after taking a fixed
+positive power.
+   Put V = Q⊗Q modulo the kernel of all ratios and W = D ⊗Q, writing multiplication additively
+after tensoring. Choose vertex 0 as origin, renumbering the other vertices 1, . . . , m − 1 without
+regard to their order. Write Pi : V → W for the map of di /d0 and P0 = 0. Thus the differences
+give all ratios, their images span W , and the Pi have zero common kernel in dimension q∗ ≥ 3.
+   Suppose all differences have rank at most two. Apply the following linear algebra fact with
+n = m − 1 and k = 1.
+
+
+
+
+                                                  33
+Rank bound. Over any field, let P1 , . . . , Pn be maps of finite-dimensional vector spaces with zero
+common kernel, on a domain of dimension at least k + 2. If the maps and all differences have rank
+at most k + 1, their images span at most kn + 1 dimensions.
+   Indeed if every rank is at most k, sum the ranks. Otherwise take P1 of rank k + 1 and P2
+with row space not contained in that of P1 . Such a map exists by the common-kernel condition.
+Their images intersect nontrivially. If disjoint, ker(P1 − P2 ) = ker P1 ∩ ker P2 , giving rank at least
+k + 2. Each further rank-(k + 1) map has row space different from that of P1 or fails to contain
+the row space of P2 . In either case its image intersects the preceding span by the same argument.
+Thus every map after the first adds at most k dimensions. For sharpness take n ≥ 2 and send
+(t, u) ∈ K k ⊕ K n to (ui , 0, . . . , t, . . . , 0) in K ⊕ (K k )n , with t in slot i. This proves the fact and
+gives dim W ≤ m in our case.
+   If some difference has rank greater than two, choose the origin so rank P1 ≥ 3. In characteristic
+zero the field from P1 has transcendence degree at most one. For each further i, if Pi or Pi − P1
+has rank at least three, its smallness costs at most one new transcendence degree. If both have
+rank at most two, their common projection modulo im P1 has rank at most one. Otherwise both
+rank-two maps would have the same kernel as their projection, forcing rank P1 ≤ 2. Thus here too
+at most one new transcendence degree is needed, since a fixed power of every remaining multiplier
+lies in the old group times a cyclic group. Consequently d ≤ m − 1.
+   In positive characteristic with the same high-rank difference, fix a basis of the free part of Q. For
+vertex i let Xi be the irreducible locus of its tuple of ratio values on this basis in a split torus over
+Fp . We work in an algebraic closure of the given field. Then dim Xi ≤ 2, and the coordinatewise
+ratio with the tuple for vertex 1 also has dimension at most two. If some vertex added two
+transcendence degrees over vertex 1, the joint tuple would be generic on X1 × Xi with dim Xi = 2.
+The closure of Xi X1−1 would have dimension at most two. It contains all translates Xi x−1 , x ∈ X1 ,
+of dimension two, so they all coincide by irreducibility. Hence X1 lies in a coset of the stabilizer of
+Xi , whose dimension is at most two since it acts freely by translations. A component of this coset
+is a translate of a subtorus of dimension at most two by a point over Fp . Such a translating point
+is torsion. The tuple for vertex 1 therefore generates a group of rank at most two, a contradiction.
+Each further vertex adds at most one degree. We obtain d ≤ 2 + (m − 2) = m.
+   Now drop visibility. For finitely many multiplier groups Di ,
+                                                           X
+                                                   a hDi i ≤      a(Di ).
+                                                           i
+
+In characteristic zero, if all ri = di use the sum of ranks. Otherwise the extra one in the
+transcendence-degree bound is paid for by a summand with ri > di . Positive characteristic is
+immediate.
+   Suppose α > 2(m − 2). In the proof of Theorem 25 one may use paths of small edges whose
+entries are nonzero somewhere on G. Indeed if an entry is nonzero and there is no such path,
+the induction makes the corresponding projection a homomorphism, and the pair itself would be a
+small edge or give the same contradiction as there. Take the refined path for a maximizing active
+tuple. It has at most m − 1 edges, each contributing at most two. By subadditivity it must use
+all m − 1, so these are the successive pairs. They have nontrivial characters, no two on the same
+ray. A trivial one contributes power zero, and two on the same ray could be replaced by one up
+to finite index, again giving at most 2(m − 2).
+   Each successive entry is nonzero somewhere on U as the torus is diagonal. By Lemma 10 and
+addition on the first superdiagonal, for each such entry a ray element has that entry nonzero and
+all other first-superdiagonal entries zero. For any interval take these elements in order and form
+the left-nested commutator. Its first possible superdiagonal has distance equal to the interval
+length j − i, and the (i, j) entry there is the product of the selected entries. This follows by
+multiplication modulo the next superdiagonal, also in positive characteristic. The (i, j) coordinate
+of this commutator is a regular function on Lj−i , and the ray witnesses show that it is not identically
+
+                                                      34
+zero. The set (H ∩ L)j−i is Zariski dense there, so this coordinate is nonzero for some tuple of
+genuine inputs from H ∩ L. For every tuple of unipotent inputs, all entries closer to the diagonal
+vanish by the commutator length. Thus no pure ray element is required inside H. This proves
+visibility of every pair, reducing to the first part.
+   For sharpness with all pairs visible, choose m multiplicatively independent zi as in Theorem 31
+with α = m. Assign to the m vertices labels c(i) from {1, 2, 3}, using all three, with successive
+labels different. Use the diagonals
+                                             n   m
+                                     diag zi c(i) i=1 , n ∈ Z3 ,
+
+and the simple transvections. The rank modulo scalars is three. Each ratio has rank at most two,
+and all pairs are visible by elementary commutators. Filter the unitriangular kernel by setting its
+entries zero in increasing order of distance from the diagonal. Each layer embeds in the additive
+field with the corresponding ratio action. Use the actual image of each ratio homomorphism as
+its acting quotient. The recurrent part of the proof of Theorem 28 applies to each such subgroup
+verbatim. The diagonal quotient has zero rate, giving the Liouville property. Each successive ratio
+supplies both incident multipliers independently. Thus the nested commutator realizes arbitrary
+products in the zi at linear cost, giving the asserted rates. To attain 2m − 4 for m ≥ 4 take a
+size-(m − 1) example of Theorem 31 with two active columns at full capacity and attach a single
+independent diagonal coordinate of rank one. This direct product has q∗ = 3, remains Liouville
+and has the stated rate.
+
+9.2   Two cubic examples
+Here are two examples proposed by Claude. Work over Q(x, y) with x, y algebraically independent.
+Include I + E12 and I + E23 in each generating set. The first uses diag(2x, 2, 1) and diag(y, 1, 1).
+It is Liouville by recurrence of the diagonal quotient. The commutator coeﬀicients xa y b 2c yield
+log Fol  R3 , with the upper bound from the same three multipliers. The aﬀine translation
+group with ring Z[1/2, x±1 , y ±1 ] and multipliers 2, x, y has this same order and is non-Liouville by
+Corollary 24.
+   In the second group H1 take the three diagonals
+
+                        diag(2, 2/x, 1),         diag(3, 3/x, 1),         diag(5y, 5, 1).
+
+Here q = q∗ = 3. The diagonal walk for a simple law is transient. The successive and outer ratio
+groups are
+                  D12 = hx, yi,    D23 = h2/x, 3/x, 5i,      D13 = h2, 3, 5yi.
+Their (r, d) pairs are (2, 2), (3, 1), (3, 1). The combined group is hx, y, 2, 3, 5i, with (r, d) = (5, 2).
+Conjugate the two simple transvections independently and take their commutator. Lemmas 6 and
+8 applied to this combined group and the upper count in Theorem 3 give
+
+                            log FolH1 (R)  R3 ,             − log p2n (H1 )  n3/5 .
+
+   Here is a direct check of the boundary. Modulo the corner the group embeds in the product of
+its two adjacent triangular projections, with the diagonal included. Each projected walk has zero
+rate by Corollary 24, since its multipliers cost at most R2 log(2 + R) by Theorem 3. Endpoint
+entropy is subadditive over these projections. It remains to check the corner.
+   Write each block endpoint as a matrix with diagonal (a, b, 1) and entries (u, v, w) at 12, 23, 13.
+The corner in the product of two blocks is w + aw′ + uv ′ . Thus, given all blocks modulo the corner,
+changing their individual wi changes the final corner by exactly
+                                           X
+                                           n
+                                                 (a1 · · · ai−1 ) ∆wi .
+                                           i=1
+
+
+                                                        35
+All cross terms are fixed by the quotient records. The group D13 is the actual image of the outer-
+ratio homomorphism on this quotient. Apply (12) with any section, revealing the tail of the corner
+errors. Every remaining coeﬀicient lies in a fixed finite set T ⊂ Q(x, y). On confinement of the
+                              √
+projected prefixes to radius δ n in D13 , Lemma 9 costs only OT (δ 2 n) in logarithmic cardinality,
+since this group has transcendence degree one. The coeﬀicients in T are allowed to depend on
+x. The positive-probability argument of Theorem 28 proves zero entropy. The same calculation
+works on any additive subgroup of the field with this action. In particular every symmetric adapted
+finite-second-moment walk on H1 is Liouville.
+   The large number of corner values obtainable by choosing two independent conjugations is
+compatible with the much smaller conditional count for a typical walk. This example attains
+the polynomial exponent of Theorem 32 with a transient quotient even after scalar matrices are
+removed. A non-Liouville example with the same m, q, q∗ and rates is the aﬀine group above
+embedded as a two-by-two block with last entry one.
+
+Dependencies and scope. The growth classification uses the cited algebraic group and com-
+mutative algebra structure and the classical multivariate Kronecker theorem. The signed lower
+bound, weighted collection, expansion and handling of residual bracket words have Lean proofs
+with the finite hypotheses stated here. The file BlockCoding.lean checks the product identity
+underlying (12), the endpoint and multiplicity bounds, the logarithmic estimate and the matrix
+corner formula. The file RatioRank.lean proves the rank bound for general k and the projection
+step used for the high-rank difference in characteristic zero. The identification of the matrix group
+data, counting in fields, asymptotic and entropy arguments and the resulting classification are
+written mathematics. We do not determine leading constants in the stretched exponential regime.
+The list of growth rates does not extend to arbitrary nilpotent-by-abelian groups.
+
+
+References
+ [1] M. F. Atiyah and I. G. Macdonald, Introduction to Commutative Algebra, Addison-Wesley, 1969. See
+     especially the discussion of primary decomposition and localization.
+ [2] G. Alexopoulos, A lower estimate for central probabilities on polycyclic groups, Canad. J. Math. 44
+     (1992), 897–910.
+ [3] O. Brinon and B. Conrad, CMI summer school notes on p-adic Hodge theory, §4.2.
+ [4] B. Conrad, Linear Algebraic Groups I, Stanford, notes by S. Lichtenstein, 2020 version, Appendix H.
+ [5] T. Coulhon, A. Grigor’yan and C. Pittet, A geometric approach to on-diagonal heat kernel lower
+     bounds on groups, Ann. Inst. Fourier 51 (2001), 1763–1827.
+ [6] A. Erschler, Isoperimetry for wreath products of Markov chains and multiplicity of selfintersections of
+     random walks, Probab. Theory Related Fields 136 (2006), 560–586.
+ [7] J. Frisch, Y. Hartman, O. Tamuz and P. Vahidi Ferdowsi, Choquet–Deny groups and the infinite
+     conjugacy class property, Ann. of Math. 190 (2019), 307–320.
+ [8] L. Hesselholt, Lecture notes on Witt vectors, Proposition 2 and the discussion of p-typical vectors.
+ [9] V. A. Kaimanovich and A. M. Vershik, Random walks on discrete groups, boundary and entropy, Ann.
+     Probab. 11 (1983), 457–490.
+[10] C. Pittet and L. Saloff-Coste, On random walks on wreath products, Ann. Probab. 30 (2002), 948–977.
+[11] C. Pittet and L. Saloff-Coste, Random walks on finite rank solvable groups, J. Eur. Math. Soc. 5
+     (2003), 313–342.
+[12] L. Saloff-Coste and T. Zheng, Random walks on free solvable groups, Math. Z. 279 (2015), 811–848.
+[13] D. W. Boyd, Kronecker’s theorem and Lehmer’s problem for polynomials in several variables, J. Num-
+     ber Theory 13 (1981), 116–121.
+
+
+                                                    36
+[14] J. Cornick and P. H. Kropholler, Homological finiteness conditions for modules over group algebras, J.
+     London Math. Soc. 58 (1998), 49–62. See Theorem 8.2 in the preprint for the formulation of Wehrfritz’s
+     theorem.
+[15] T. De Medts, Linear Algebraic Groups, Ghent University, 2025–26.
+[16] T. Delabie, J. Koivisto, F. Le Maître and R. Tessera, Quantitative measure equivalence between
+     amenable groups, Ann. Henri Lebesgue 5 (2022). Numbering here follows arXiv:2002.00719v5.
+[17] A. Erschler and J. Frisch, Poisson boundary of group extensions, arXiv:2206.11111v3 (2025). The v3
+     PDF is titled Poisson boundary of nilpotent-by-abelian groups; citations use that version’s numbering.
+[18] A. Erschler, J. Frisch and M. Rychnovsky, Poisson boundary for upper-triangular groups,
+     arXiv:2305.13231v1 (2023).
+[19] A. Erschler and T. Zheng, Isoperimetric inequalities, shapes of Følner sets and groups with Shalom’s
+     property HFD , arXiv:1708.04730v3 (2023).
+[20] L. Jacoboni, Metabelian groups with large return probability, Ann. Inst. Fourier 69 (2019), 2121–2167.
+[21] L. Jacoboni and P. Kropholler, Soluble groups with no Z o Z sections, Ann. Henri Lebesgue 3 (2020),
+     981–998.
+[22] A. Le Boudec and N. Matte Bon, Growth of actions of solvable groups, arXiv:2205.11924v2 (2022).
+[23] M. Kotowski and B. Virág, Non-Liouville groups with return probability exponent at most 1/2, Elec-
+     tron. Commun. Probab. 20 (2015), paper 12.
+[24] Y. Peres and T. Zheng, On groups, slow heat kernel decay yields Liouville property and sharp entropy
+     bounds, arXiv:1609.05174v2 (2017).
+[25] W. Nilsson, Exponential height and the spaced polynomial property, certXiv:2612.00064, version 2
+     (2026). Technical work by ChatGPT/Codex.
+[26] W. Nilsson, Stability of the Liouville property for nilpotent-by-abelian and linear groups, companion
+     manuscript and finite formal components, version 1.1 (2026). Technical work by ChatGPT/Codex; the
+     group dichotomy remains written.
+[27] @alinamuliak, public proof submission for MO 466903, Left to Solve, 11 December 2026.
+[28] L. Saloff-Coste and T. Zheng, Isoperimetric profiles and random walks on some permutation wreath
+     products, arXiv:1510.08830 (2015).
+[29] T. A. Springer, Linear Algebraic Groups, 2nd ed., Birkhäuser, 1998.
+[30] B. A. F. Wehrfritz, Automorphism groups of Noetherian modules over commutative rings, Arch. Math.
+     27 (1976), 276–281.
+
+
+
+
+                                                    37
+

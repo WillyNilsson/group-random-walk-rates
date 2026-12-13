@@ -1,0 +1,65 @@
+Packet SHA-256 checks passed: 50 files
+
+Finite check: verify
+ordered products (p, set size, largest fibre) [(2, 7, 42), (3, 25, 18), (5, 123, 14)] signed labelled paths 20736
+conjugation control 5472 0 out of 6480
+nested commutators with independent exponent coordinates 1700
+mixed brackets (p, one uncorrected channel, two, recovered) 0 27 512 512
+mixed brackets (p, one uncorrected channel, two, recovered) 2 8 512 512
+mixed brackets (p, one uncorrected channel, two, recovered) 3 27 512 512
+unipotent twists and Frobenius controls 231
+noncommutative collection cases 180 inverted neighbour swaps 158163
+truncated binomial and mixed characteristic controls 324 4
+nonsplit section words 16384
+period-two truncations 128 rate balances 27
+extremal rank and field parameter tests 1920
+PASS. These are exact finite checks only.
+
+Finite check: stress
+Unitriangular matrices over integers and mod 2, 3, 4, 5
+leading slots 29677
+lists 1000
+negative products 1211
+nontrivial residual 763
+nontrivial retained 710
+nontrivial sort corrections 2618
+outer conjugations changing value 2011
+outer corrections 6336
+trees 2507
+Witt W2(F4): 256 additions and 256 products agree with (Z/4)[t]/(t^2+t+1)
+All 46080 GL2(W2(F4)) images in GL7(F4) are distinct with correct inverse
+2000 further exact products, including singular matrices, passed
+
+Finite check: blocks
+Gprime 240 signed-exponent commutators passed
+Gprime 500 independent dense-matrix product comparisons passed
+H1 240 signed-exponent commutators passed
+H1 500 independent dense-matrix product comparisons passed
+1576 maps of rank <=2; 2483776 ordered pairs
+617400 pairs with zero joint kernel and difference of rank <=2; 529200 attain rank 3
+846720 rank 4 examples when the outer-ratio hypothesis is dropped
+
+Finite check: generation
+kernel generator and six neighboring lamp conjugations: PASS
+centered action and semigroup obstruction: PASS
+quotient endpoint counts for n=0..7: [1, 5, 25, 125, 625, 3125, 15625, 78125]
+exhaustive codewords checked: 97656
+negative controls (marker, action quotient, kernel generator): PASS
+finite cardinalities agree with H(V_n)=H(U_n)=n log 5
+All-length injectivity and the entropy-rate conclusion use the written proof.
+
+Lean source and pin screen (not a kernel replay):
+8b5a5212d815e5640cdf9e64820a14ef063a74b7c093645e0d2262b8d39a0db2 OrderedProducts.lean
+481676c4eb00ac3a0696e50d2d3154c681a3ae7de84e3d60fdf882bad6999868 WeightedCollection.lean
+b8b41e8f4d66bcb283b396503f1474b3da87a418c577c0703e379572c7ae14e1 LeadingBrackets.lean
+ee3d8125227b394e74802d75ee0cd1a22561240f3b2e37aabe07f22e0ae5e25a Residual.lean
+a4054402d9a2e39c734d0db4f5812a9c96cc92ab3da4a402681ba0723e727f68 SortedResidual.lean
+4c9066aec0810c4b91af8ae2bd90a4b3bdc621dc8543f2c2a742b2321ceb1f1a BlockCoding.lean
+164a5c8df24862dc02cc7ae1d35f17e42a3ff57bf6826ff667c1e3c88c3c55d6 RatioRank.lean
+1aecd8da38044dfe8544461e42127ef4e19858509e89e6783c91c5fe57f6c142 Target.lean
+6ca8961ed5c1b0b39bd366634daa26a884a1df674906c44cf601b92295606cf0 lake-manifest.json
+35a8c6afe65ad1e03322e96bad1a1a88aa86a2421ae278f7b4134fbc471358e7 lakefile.toml
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+Five negative controls passed for the source screen.
+PASS: four exact finite programs and the supplementary source screen.
+Headline infinite theorems remain written proofs; see CLAIMS.md.
