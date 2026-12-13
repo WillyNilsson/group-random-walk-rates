@@ -26,7 +26,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Revision 1.4}
+\date{13 December 2026 \quad $\cdot$ \quad Revision 1.5}
 
 \newcommand{\F}{\mathbb F}
 \newcommand{\Q}{\mathbb Q}
@@ -75,7 +75,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the orders of the logarithmic F\o lner function and the logarithmic return probability of every infinite finitely generated amenable linear group over a field and every infinite finitely generated virtually metabelian group. The return estimates apply to symmetric probability laws whose support generates the group and whose second moment is finite. In a triangular representation the answer uses characters that occur together in iterated group commutators; for metabelian groups an intrinsic associated-prime formula recovers Krull dimension from the full return rate. We prove the cubic boundary criterion for simple walks conjectured by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian groups. Among finitely generated amenable linear groups we determine which attainable rates admit both Liouville and non-Liouville behaviour for simple walks. For a countable extension with abelian kernel and surjective abelian action quotient, absence of a large module prime gives equality of the full and quotient entropy rates for every finite-entropy law centered with finite second moment in that quotient. A large prime forces strict inequality when the law's support generates the extension as a semigroup. This yields a quotient test for bounded harmonic functions on finitely generated nilpotent-by-abelian groups, for laws satisfying all of these entropy, generation and projected moment conditions. The complete classification and entropy conclusions are written proofs, supported by Lean-checked finite ingredients.
+We determine the orders of the logarithmic F\o lner function and the logarithmic return probability of every infinite finitely generated amenable linear group over a field and every infinite finitely generated virtually metabelian group. The return estimates apply to symmetric probability laws whose support generates the group and whose second moment is finite. In a triangular representation the answer uses characters that occur together in iterated group commutators; for metabelian groups an intrinsic associated-prime formula recovers Krull dimension from the full return rate. We prove the cubic boundary criterion for simple walks conjectured by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian groups. Among finitely generated amenable linear groups we determine which attainable rates admit both Liouville and non-Liouville behaviour for simple walks. For a countable extension with abelian kernel whose quotient maps onto a finitely generated abelian acting group, absence of a large module prime gives equality of the full and quotient entropy rates for every finite-entropy law centered with finite second moment in that quotient. A large prime forces strict inequality when the law's support generates the extension as a semigroup. This yields a quotient test for bounded harmonic functions on finitely generated nilpotent-by-abelian groups, for laws satisfying all of these entropy, generation and projected moment conditions. The complete classification and entropy conclusions are written proofs, supported by Lean-checked finite ingredients.
 \end{abstract}
 \paragraph{Methodology.}
 Willy Nilsson directed the research. ChatGPT/Codex developed the proofs, ran the checks and wrote the paper. Claude critiqued earlier drafts, proposed the Krull and section consequences, the rate comparison and the two examples in Section~\ref{claudecases}. ChatGPT/Codex supplied the relative entropy argument, the solution of the transient example and the sharp bounds with rank constraints. Formal coverage is specified below. No human mathematical verification is claimed.
@@ -186,7 +186,7 @@ Take $d$ independent variables as multipliers. With prime subring $\Z$ the resul
 
 \subsection{Comparison with earlier work}
 
-The distinction between an abstract linear group and a discrete subgroup of a Lie group matters here. For virtually polycyclic groups of exponential growth the order $-\log p_{2n}\asymp n^{1/3}$ is classical. See Alexopoulos \cite{alex} and Coulhon, Grigor'yan and Pittet \cite[Theorem 7.10]{cgp} for lower bounds on return, and Pittet and Saloff-Coste \cite{rank} for the finite Pr\"ufer rank extension. Jacoboni and Kropholler \cite{jk} relate the absence of $\Z\wr\Z$ sections to torsion-free rank and return probabilities.
+The distinction between an abstract linear group and a discrete subgroup of a Lie group matters here. For virtually polycyclic groups of exponential growth the order $-\log p_{2n}\asymp n^{1/3}$ is classical. See Alexopoulos \cite{alex} and Coulhon, Grigor'yan and Pittet \cite[Theorem 7.10]{cgp} for lower bounds on return, and Pittet and Saloff-Coste \cite{rank} for the finite Pr\"ufer rank extension. Alexopoulos treats finitely supported symmetric generating laws; Pittet and Saloff-Coste state their result for walks associated with finite symmetric generating sets. Our return estimates allow symmetric generating laws of finite second moment. Jacoboni and Kropholler \cite{jk} relate the absence of $\Z\wr\Z$ sections to torsion-free rank and return probabilities.
 
 For wreath products the finite and integer lamp orders are established results. See \cite[Theorem 5.2]{cgp}, \cite{psc} and Erschler \cite[Theorems 0--2]{er}. Saloff-Coste and Zheng \cite[Theorem 1.1]{sol} give the return rate for free metabelian groups, crediting an earlier F\o lner calculation by Erschler. These cases are checks on our formulas. The linear formula must also handle commutator interactions among unrelated characters in a nonsplit subgroup.
 
@@ -1062,7 +1062,23 @@ Since the record list determines $U_{kn}$, the conditional cost of $S_n$ given t
 $\bits(V_{kn})\le n[\bits(U_k)+\bits(z)]+o(n)$.
 Taking limits in the same order proves the identity. Conditioning here prevents paying twice for a quotient of positive entropy.
 
-Finally suppose a large prime occurs. The field construction in Proposition~\ref{section} supplies three dissociated multiplier directions in the image of $Q$. Surjectivity of $\rho$ lifts these directions, and a finite generating set of $Q$, to $U$ and then to $V$. Together with $b$ these lifts lie in a finitely generated subgroup mapping onto $Q$, so the algebraic orbit construction of that proposition applies even though $V$ itself need only be countable. Thus the directions used by the entropy argument are accessible to the walk. Semigroup generation represents all the required lifts and $b$ by positive words in the support. In Lemma~\ref{bits} choose the switch words to be the identity and a positive word for $b$, padding by lazy steps. The revealed data there determine the entire projected endpoint in $U$, since both switches have the same image. Thus the same positive linear lower bound applies to the entropy of the endpoint \emph{conditional on} its image in $U$. Dividing by time gives a strict gap for the lazy laws and hence for the original laws.
+Finally suppose a large prime occurs. The field construction in Proposition~\ref{section} supplies three dissociated multiplier directions in the image of $Q$. Surjectivity of $\rho$ lifts these directions, and a finite generating set of $Q$, to $U$ and then to $V$. Together with $b$ these lifts lie in a finitely generated subgroup mapping onto $Q$, so the algebraic orbit construction of that proposition applies even though $V$ itself need only be countable. Thus the directions used by the entropy argument are accessible to the walk.
+
+Here we use the quantitative switch estimate in the proof of Lemma~\ref{bits}, not merely its absolute positive-entropy conclusion. Make the law lazy, writing $\nu=(\delta_e+\mu)/2$. Semigroup generation supplies positive support words for the eight cube choices and for $b\in M$. Use the identity and $b$ as switch endpoints, and pad all prescribed words by identities to a common length $a$. The block law $\nu^{*a}$ has the mixture from that proof: cube probability $\eta>0$, switch probability $\epsilon>0$, and a residual law. Choose $\eta$ first and $\epsilon$ sufficiently small.
+
+Write $X_{an}$ and $Y_{an}$ for the endpoints in $V$ and $U$ after $n$ such blocks. Let $\mathcal D_n$ record every block label, the chosen cube word at each cube block and the endpoint at each residual block. It records no fair switch bit. These labels and nonswitch outcomes are sampled independently of those bits. Both switch endpoints project to the identity of $U$, so $\mathcal D_n$ determines every projected block and in particular $Y_{an}$. It also determines the multiset $A_n$ of pre-switch positions in $Q$ and the reference product obtained by setting every switch to the identity.
+
+Moving the switches past their prefixes writes $X_{an}$ as the fixed reference product multiplied on the left by
+$\iota(\sum_{q\in A_n}\varepsilon_q b_q)$, with one independent fair bit per occurrence. Earlier switches do not alter the action of a prefix on $M$, since $M$ is abelian. Conditional on $\mathcal D_n$, right multiplication by the fixed reference product is a bijection. Thus, with $F$ as in Lemma~\ref{bits},
+\begin{equation}\label{relative-switch}
+ \bits(X_{an}\mid Y_{an})
+ \ \ge\ \bits(X_{an}\mid\mathcal D_n)
+ \ =\ \E F(A_n)
+ \ \ge\ n(\epsilon-C_\eta\epsilon^2)\log 2.
+\end{equation}
+The first inequality is conditioning: $Y_{an}$ is a function of $\mathcal D_n$. The final estimate is the averaged pair-loss calculation in that lemma. When bounding a pair loss, it conditions on the intervening labels and non-cube outcomes and the future relative configuration, and averages the intervening cube choices. It does not fix those cube choices while invoking their binomial concentration. Nor does any reveal or selection depend on a hidden switch bit.
+
+Choose $0<\epsilon<C_\eta^{-1}$ compatible with the mixture. Since $Y_{an}$ is also a function of $X_{an}$, its conditional entropy is $\bits(X_{an})-\bits(Y_{an})$. Divide \eqref{relative-switch} by $an$ and take limits to obtain $h_V(\nu)-h_U(\nu)>0$. Lazification halves both rates, so $h_V(\mu)>h_U(\mu)$.
 \end{proof}
 
 
@@ -1284,6 +1300,16 @@ The large number of corner values obtainable by choosing two independent conjuga
 
 \paragraph{Dependencies and scope.}
 The growth classification uses the cited algebraic group and commutative algebra structure and the classical multivariate Kronecker theorem. The signed lower bound, weighted collection, expansion and handling of residual bracket words have Lean proofs with the finite hypotheses stated here. The file \texttt{BlockCoding.lean} checks the product identity underlying \eqref{record}, the endpoint and multiplicity bounds, the logarithmic estimate and the matrix corner formula. The file \texttt{RatioRank.lean} proves the rank bound for general $k$ and the projection step used for the high-rank difference in characteristic zero. The identification of the matrix group data, counting in fields, asymptotic and entropy arguments and the resulting classification are written mathematics. We do not determine leading constants in the stretched exponential regime. The list of growth rates does not extend to arbitrary nilpotent-by-abelian groups.
+
+The signed-product illustration in \texttt{Checks/verify.py} has 216 input choices. Its reported worst fibres have sizes 42, 18 and 14; each exceeds $216^{3/8}$, so the resulting numerical lower bound for $\log|F|$ is negative. This illustration checks finite row inequalities and multiplicity accounting. The positive asymptotic lower bound uses the proof at arbitrary scale.
+
+\paragraph{Versioned evidence.}
+The initial finite-proof base was published at repository commit
+\href{https://github.com/WillyNilsson/group-random-walk-rates/tree/c8801028904101a992f37831d1b07d9529811a7e}{\texttt{c88010289041}}.
+The subsequent manuscript 1.4, containing the surjectivity repair, was published as
+\href{https://certxiv.org/abs/certxiv:2612.00068v2}{certxiv:2612.00068v2}
+at \href{https://github.com/WillyNilsson/group-random-walk-rates/tree/4678e5bfd09994732357a0bfcc5a8cda7cb3b6a9}{\texttt{4678e5bfd099}}.
+Revision 1.5 makes the abstract's finite-generation restriction explicit and expands the relative-conditioning step. All thirteen proof/build inputs and all four finite programs are unchanged. The current source and PDF are identified by \texttt{SHA256SUMS}; the publication's source-commit field and version-specific replay identify the submitted revision. The inherited reference to \texttt{c88010289041} identifies the initial finite-proof base, not the current manuscript.
 
 \begin{thebibliography}{99}
 \small

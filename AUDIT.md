@@ -2,6 +2,16 @@
 
 13 December 2026. Project direction: Willy Nilsson. Technical work and this report: ChatGPT/Codex.
 
+## Revision 1.5: public v2 follow-up
+
+The public v2 review correctly identified an essential omission from the abstract: the acting quotient Q must be **finitely generated** abelian. That hypothesis already appeared in the body theorem. Manuscript 1.5 restores it in the abstract. It does not extend the theorem to a general countable acting quotient under an unspecified proper-length moment convention. The review's locally finite quotient example therefore marks a real boundary of the statement.
+
+The strictness proof now identifies its revealed block record D_n. It fixes every block label, cube choice and residual outcome, but no fair e/b switch bit. Since b lies in the extension kernel, D_n fixes the entire quotient endpoint Y_an. Conditional switch independence remains intact; moving the switches to the left only uses the fixed conjugation action on the abelian kernel. Hence H(X_an|Y_an) ≥ H(X_an|D_n) = E F(A_n). The existing averaged pair-loss calculation gives a positive linear lower bound. That calculation averages the cube outcomes; it is not asserted pointwise after they are fixed. Dividing by time and undoing lazification proves a strict relative gap without first assuming the quotient entropy is zero.
+
+A second AI agent checked this conditioning route for an obvious structural gap, without rebuilding proofs or rereading the entire classification. The source review found no new hypothesis needed beyond the body theorem's existing assumptions. This is a bounded mathematical clarification, not a new whole-paper independent verification.
+
+The finite 216-choice illustration is now explicitly labeled as an identity/multiplicity check: fibres 42, 18 and 14 make its final numerical lower bound negative. The historical comparison now states the finite-support generating-law scope of the alex/rank references, checked in the cited primary abstracts. Other literature access limitations remain unchanged. `Evidence/PRIMARY_SOURCE_FOLLOWUP_1.5.md` records this limited source check.
+
 ## Decision and correction
 
 The public certXiv review of version 1 found a real counterexample to the literal strict direction of Theorem 28: the action factorization U → Q was allowed to have proper image. This audit's earlier statement that no counterexample had been found missed that hypothesis gap. The correction is to require U ↠ Q, or first replace Q by the image and recompute the module-prime test over its group ring.
@@ -12,7 +22,7 @@ The full classification, relative entropy theorem and quotient criterion are wri
 
 ## Source identity and audit limits
 
-The published version-1 repository is [WillyNilsson/group-random-walk-rates](https://github.com/WillyNilsson/group-random-walk-rates), at commit `c8801028904101a992f37831d1b07d9529811a7e`, tree `82cb9bd10eec3d85be51e9bc852077ea3eb4ffb4`. Its manuscript source is the preparation draft 1.3, SHA-256 `518805ace84c35eecdbb3148531600e14c0edc677c59043657d1696c39dd5d02`. The revised 1.4 manuscript SHA-256 is `3f5d2e2e9bb594eae7c337fccb93ff24587e6a39e79947a3f74bbe4570e4f824`. `Evidence/revision-1.4.json` records the base and the unchanged proof/build inputs; `SHA256SUMS` records the current files.
+The initial v1 finite-proof base is [commit c8801028](https://github.com/WillyNilsson/group-random-walk-rates/tree/c8801028904101a992f37831d1b07d9529811a7e), which contained preparation manuscript 1.3. The immediate public baseline is manuscript 1.4 at [commit 4678e5bf](https://github.com/WillyNilsson/group-random-walk-rates/tree/4678e5bfd09994732357a0bfcc5a8cda7cb3b6a9), tree `038c4971d3d16eb6f0e1de394eb99621cd17175f`, published as certXiv:2612.00068v2. Its TeX SHA-256 is `3f5d2e2e9bb594eae7c337fccb93ff24587e6a39e79947a3f74bbe4570e4f824`. The inherited c880 metadata note refers to the initial finite-proof base, not this manuscript. `Evidence/revision-1.5-baseline.json` records the immediate baseline and all unchanged proof/check inputs; `SHA256SUMS` binds the present manuscript 1.5. A new publication's supported source-commit field and version-specific job must bind the actual new commit. No hash of a future commit is embedded into its own source.
 
 Historical line references below refer to `papers/Rates/paper.tex` at private review commit `aec8694f601890141c55b430f49daa37ede489eb`, Git blob `72563e28c21a7791733c5d0b202a46660b6e9172`, source SHA-256 `d828d99139e45986d481aa9fe2fbe6737ff0795cd359d204c45bcdd27a32d34f`. That source is byte-identical to the Rates 1.2 replay archive. These references identify the earlier reconstruction rather than the present page layout.
 
@@ -139,3 +149,8 @@ The top-level `certxiv.json` declares one read-only finite-check wrapper and the
 6. Replaced the earlier audit's incorrect no-counterexample conclusion and removed author-directed review language. Fully qualified the claim-map declaration names.
 
 No Lean source, dependency pin, exact finite program or formal theorem statement changed in this revision.
+
+
+## Checks for revision 1.5
+
+The existing thirteen proof/build files, all four finite programs, root wrapper and venue configuration remain byte-for-byte unchanged. Their historical transcripts are retained. The revised PDF is rebuilt and affected pages inspected; source hashes, bibliography keys, preserved mathematical theorem statements and upload serialization are checked separately in `Evidence/revision-1.5-checks.json`. No new Lean or exact finite-program run is claimed for this prose revision.

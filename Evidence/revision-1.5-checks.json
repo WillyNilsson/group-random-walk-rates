@@ -1,0 +1,58 @@
+{
+  "revision": "1.5",
+  "date": "2026-12-13",
+  "public_baseline_commit": "4678e5bfd09994732357a0bfcc5a8cda7cb3b6a9",
+  "public_baseline_tree": "038c4971d3d16eb6f0e1de394eb99621cd17175f",
+  "public_baseline_blobs_verified": 55,
+  "pdf_build": {
+    "command": [
+      "tectonic",
+      "-X",
+      "compile",
+      "--untrusted",
+      "--keep-logs",
+      "source.tex"
+    ],
+    "return_code": 0,
+    "seconds": 1.2832877239998197
+  },
+  "pdf_build_log": "Evidence/pdf-revision-1.5.log",
+  "pdf_final_tex_log": "Evidence/pdf-revision-1.5-tex.log",
+  "pdf_pages": 38,
+  "pdf_bytes": 326546,
+  "pdf_sha256": "5e3512059838dbf11fb9031d353d42acc236c2bd643e593649d175c07b505b54",
+  "manuscript_sha256": "aca86d72122ce981a8e271c69c8108dd73ac2509485cd689a1421345e0158586",
+  "bibliography_sha256": "ad13c913a5d6842cbd336a1b64a6a784501bcfec9f77e22973e641b79a2cd991",
+  "typesetting_errors": [],
+  "underfull_box_warnings": [
+    "Underfull \\hbox (badness 1412) in paragraph at lines 1307--1313",
+    "Underfull \\hbox (badness 2057) in paragraph at lines 1334--1335"
+  ],
+  "visually_inspected_pages": [
+    1,
+    4,
+    30,
+    31,
+    36,
+    37
+  ],
+  "visual_inspection": "Rendered final PDF pages inspected: abstract, historical comparison, relative-entropy conditioning inequality and explanation, adjacent counterexamples, finite-216 caveat, versioned provenance and bibliography. Text and formulas are legible, with no clipping or overlap.",
+  "unchanged_statement_environments": {
+    "theorem": 7,
+    "lemma": 19,
+    "proposition": 1,
+    "corollary": 4,
+    "definition": 1
+  },
+  "proof_and_build_inputs_unchanged": 13,
+  "finite_programs_unchanged": 4,
+  "root_wrapper_and_venue_config_unchanged": true,
+  "bibliography_keys_matched": 30,
+  "bibliography_bytes_unchanged": true,
+  "new_lean_run": false,
+  "new_finite_program_execution": false,
+  "historical_receipts_preserved": true,
+  "bounded_math_review": "The source review checks the direction of conditioning, the quotient endpoint as a function of the revealed record, independence of hidden switch bits, abelian-kernel endpoint translation, and the averaged pair-loss estimate. A second AI agent checked that structural route. This is not a full independent classification review or a kernel proof.",
+  "scope": "Written abstract/relative-entropy clarification, finite-illustration and historical-law caveats, and version-specific provenance. All main infinite classification and entropy conclusions retain written scope.",
+  "serialization_record": "The separately generated publication validation binds the final manifest, exact Git overlay and revision payload without a circular self-hash."
+}

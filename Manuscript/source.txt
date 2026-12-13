@@ -1,12 +1,12 @@
-                    Return probabilities and Følner functions
-                        of linear and metabelian groups
-                                   Willy Nilsson      (project direction)
+                   Return probabilities and Følner functions
+                       of linear and metabelian groups
+                                  Willy Nilsson      (project direction)
                           Technical work and manuscript by ChatGPT/Codex
 
-                               13 December 2026          ·    Revision 1.4
+                              13 December 2026          ·    Revision 1.5
 
 
-                                                 Abstract
+                                                Abstract
          We determine the orders of the logarithmic Følner function and the logarithmic return
      probability of every infinite finitely generated amenable linear group over a field and every
      infinite finitely generated virtually metabelian group. The return estimates apply to symmetric
@@ -17,13 +17,14 @@
      by Erschler and Frisch for two-dimensional linear groups and extend it to virtually metabelian
      groups. Among finitely generated amenable linear groups we determine which attainable rates
      admit both Liouville and non-Liouville behaviour for simple walks. For a countable extension
-     with abelian kernel and surjective abelian action quotient, absence of a large module prime
-     gives equality of the full and quotient entropy rates for every finite-entropy law centered with
-     finite second moment in that quotient. A large prime forces strict inequality when the law’s
-     support generates the extension as a semigroup. This yields a quotient test for bounded har-
-     monic functions on finitely generated nilpotent-by-abelian groups, for laws satisfying all of these
-     entropy, generation and projected moment conditions. The complete classification and entropy
-     conclusions are written proofs, supported by Lean-checked finite ingredients.
+     with abelian kernel whose quotient maps onto a finitely generated abelian acting group, ab-
+     sence of a large module prime gives equality of the full and quotient entropy rates for every
+     finite-entropy law centered with finite second moment in that quotient. A large prime forces
+     strict inequality when the law’s support generates the extension as a semigroup. This yields a
+     quotient test for bounded harmonic functions on finitely generated nilpotent-by-abelian groups,
+     for laws satisfying all of these entropy, generation and projected moment conditions. The com-
+     plete classification and entropy conclusions are written proofs, supported by Lean-checked finite
+     ingredients.
 
 
 Methodology. Willy Nilsson directed the research. ChatGPT/Codex developed the proofs, ran
@@ -48,8 +49,7 @@ finite symmetric generating set S, write
                    FolG (R) = min |F | : 0 < |F | < ∞, max            ≤R      ,
                                                        s∈S    |F |
 
-
-                                                     1
+                                                    1
 with value +∞ for an empty
                          P family. Let µ be a symmetric probability whose support generates G
 as a group and such that g |g|2S µ(g) < ∞. Write p2n = µ∗2n (e). All comparisons  are two-sided
@@ -188,9 +188,12 @@ claims.
 1.3   Comparison with earlier work
 The distinction between an abstract linear group and a discrete subgroup of a Lie group matters
 here. For virtually polycyclic groups of exponential growth the order − log p2n  n1/3 is classical.
-See Alexopoulos [2] and Coulhon, Grigor’yan and Pittet [5, Theorem 7.10] for lower bounds on re-
-turn, and Pittet and Saloff-Coste [11] for the finite Prüfer rank extension. Jacoboni and Kropholler
-[21] relate the absence of Z o Z sections to torsion-free rank and return probabilities.
+See Alexopoulos [2] and Coulhon, Grigor’yan and Pittet [5, Theorem 7.10] for lower bounds on
+return, and Pittet and Saloff-Coste [11] for the finite Prüfer rank extension. Alexopoulos treats
+finitely supported symmetric generating laws; Pittet and Saloff-Coste state their result for walks
+associated with finite symmetric generating sets. Our return estimates allow symmetric generating
+laws of finite second moment. Jacoboni and Kropholler [21] relate the absence of Z o Z sections to
+torsion-free rank and return probabilities.
    For wreath products the finite and integer lamp orders are established results. See [5, Theorem
 5.2], [10] and Erschler [6, Theorems 0–2]. Saloff-Coste and Zheng [12, Theorem 1.1] give the return
 rate for free metabelian groups, crediting an earlier Følner calculation by Erschler. These cases
@@ -212,13 +215,13 @@ polynomial problem [27].
 
 A sharp boundary test. For a finitely generated group call a walk simple if the law is uniform
 on a finite symmetric generating set. A walk is Liouville if every bounded harmonic function is
-constant. Section 7 proves that an infinite virtually metabelian group has a non-Liouville simple
-walk exactly when
-                                        log FolG (R) ≥ cR3
 
 
                                                  4
-for some c > 0 and all suﬀiciently large R. This proves the cubic criterion conjectured for linear
+constant. Section 7 proves that an infinite virtually metabelian group has a non-Liouville simple
+walk exactly when
+                                        log FolG (R) ≥ cR3
+for some c > 0 and all suﬀiciently large R. This proves the cubic criterion conjectured for linear
 groups of 2 × 2 matrices by Erschler and Frisch [17, §1.1, concluding discussion]. Sections 8 and 9
 give a one-sided bound beyond the metabelian case, a relative test for bounded harmonic functions
 and sharp examples showing exactly how much the two rates can decide. All entropy arguments
@@ -247,22 +250,16 @@ Rα (log(2 + R))β has one of the forms above. In particular B(R) ≳ log R. Sup
 fixed a > 0, words of length at most Ra all of whose prefixes project to the identity ball of radius
 R give at most exp(Ca B(R)) endpoints in H. Replacing R in the radius by a fixed multiple is
 allowed by rescaling.
-
 Lemma 5. Under this counting hypothesis, on H and on each of its finite extensions G,
-
                                       log FolG (R) ≤ CB(R).
-
 There are nonzero finitely supported functions fR with
-
                  log | supp fR | ≤ CB(R),     max kfR (·s) − fR k22 ≤ CR−2 kfR k22 .
                                                s∈S
 
 Proof. Work first in H and let S denote its generators. Write Q = Zb × T with T finite. Let DR
 be the coordinate box of radius R times T . Choose representatives σ(q) of length O(1 + |q|), with
 σ(0) = e. For s ∈ S and q ∈ D2R form
-
                                c(q, s) = σ(q)sσ(q + π(s))−1 ∈ ker π.
-
 Let Xj be the set of products of at most j such elements and their inverses. Each word for one
 factor has length O(R) and ends back in the kernel. Thus all prefix projections in the concatenation
 have length O(R) independent of j.
@@ -270,8 +267,6 @@ have length O(R) independent of j.
 log |X⌈Ra ⌉ | ≤ CB(R). By telescoping logarithms there is some j < dRa e with
 
                                      |Xj+1 | ≤ (1 + R−2 )|Xj |.
-
-
 
                                                  5
                                                                      S
@@ -1639,14 +1634,36 @@ dissociated multiplier directions in the image of Q. Surjectivity of ρ lifts th
 finite generating set of Q, to U and then to V . Together with b these lifts lie in a finitely generated
 subgroup mapping onto Q, so the algebraic orbit construction of that proposition applies even
 though V itself need only be countable. Thus the directions used by the entropy argument are
-accessible to the walk. Semigroup generation represents all the required lifts and b by positive
+accessible to the walk.
 
                                                   29
-words in the support. In Lemma 21 choose the switch words to be the identity and a positive word
-for b, padding by lazy steps. The revealed data there determine the entire projected endpoint in
-U , since both switches have the same image. Thus the same positive linear lower bound applies
-to the entropy of the endpoint conditional on its image in U . Dividing by time gives a strict gap
-for the lazy laws and hence for the original laws.
+   Here we use the quantitative switch estimate in the proof of Lemma 21, not merely its absolute
+positive-entropy conclusion. Make the law lazy, writing ν = (δe + µ)/2. Semigroup generation
+supplies positive support words for the eight cube choices and for b ∈ M . Use the identity and b
+as switch endpoints, and pad all prescribed words by identities to a common length a. The block
+law ν ∗a has the mixture from that proof: cube probability η > 0, switch probability ϵ > 0, and a
+residual law. Choose η first and ϵ suﬀiciently small.
+   Write Xan and Yan for the endpoints in V and U after n such blocks. Let Dn record every block
+label, the chosen cube word at each cube block and the endpoint at each residual block. It records
+no fair switch bit. These labels and nonswitch outcomes are sampled independently of those bits.
+Both switch endpoints project to the identity of U , so Dn determines every projected block and in
+particular Yan . It also determines the multiset An of pre-switch positions in Q and the reference
+product obtained by setting every switch to the identity.
+   Moving thePswitches past their prefixes writes Xan as the fixed reference product multiplied on
+the left by ι( q∈An εq bq ), with one independent fair bit per occurrence. Earlier switches do not
+alter the action of a prefix on M , since M is abelian. Conditional on Dn , right multiplication by
+the fixed reference product is a bijection. Thus, with F as in Lemma 21,
+
+                 H(Xan | Yan ) ≥ H(Xan | Dn ) = EF (An ) ≥ n(ϵ − Cη ϵ2 ) log 2.                (13)
+
+The first inequality is conditioning: Yan is a function of Dn . The final estimate is the averaged
+pair-loss calculation in that lemma. When bounding a pair loss, it conditions on the intervening
+labels and non-cube outcomes and the future relative configuration, and averages the intervening
+cube choices. It does not fix those cube choices while invoking their binomial concentration. Nor
+does any reveal or selection depend on a hidden switch bit.
+   Choose 0 < ϵ < Cη−1 compatible with the mixture. Since Yan is also a function of Xan , its
+conditional entropy is H(Xan )−H(Yan ). Divide (13) by an and take limits to obtain hV (ν)−hU (ν) >
+0. Lazification halves both rates, so hV (µ) > hU (µ).
 
 Why the acting quotient must be the image. The surjectivity hypothesis cannot be omitted
 from the strict direction. Take U = 1, Q = Z3 , and let V = M be the additive group of F2 [Z3 ].
@@ -1659,7 +1676,7 @@ lamp coordinates and replace every step among them by zero in a tail record Zm .
 endpoint has at most 2m values, while the remaining endpoint is determined by the n independent
 tail records. Hence
 
-  H(Vn ) ≤ m log 2 + nH(Zm ),         H(Zm ) = −(1 − 2−m ) log(1 − 2−m ) + (m + 2)2−m log 2 −→ 0.
+  H(Vn ) ≤ m log 2 + nH(Zm ),      H(Zm ) = −(1 − 2−m ) log(1 − 2−m ) + (m + 2)2−m log 2 −→ 0.
 
 First let n and then m tend to infinity. With the corrected acting quotient im ρ = 0, the group
 ring is just Z and the spurious rank-three prime no longer occurs. This example was identified in
@@ -1672,12 +1689,14 @@ a centered action of finite second moment.
    Let U = F (a, b, c, t) be the free group on four generators, let Q = Z3 , and define a surjection
 ρ : U → Q by
 
-                  ρ(a) = e1 ,       ρ(b) = e2 ,     ρ(c) = e3 ,     ρ(t) = −2e1 − 2e3 .
-          L
+                 ρ(a) = e1 ,     ρ(b) = e2 ,    ρ(c) = e3 ,    ρ(t) = −2e1 − 2e3 .
+
+                                                30
+         L
 Let M = Q F2 , with U acting by translations through ρ, and put V = M ⋊ U . Write δq for the
 lamp at q ∈ Q. Take the uniform law on
 
-               A = (0, a),      B = (0, b),   C = (0, c),   T = (0, t),   D = (δ0 , ab−1 c).
+               A = (0, a),    B = (0, b),   C = (0, c),   T = (0, t),   D = (δ0 , ab−1 c).
 
 Its five action increments sum to zero, so its projection to Q is centered; finite support gives all
 moment and entropy assumptions. The support generates V as a group: the first four elements
@@ -1695,16 +1714,14 @@ ab−1 c, and all remaining letters are singleton blocks. Hence distinct sequenc
 ments have distinct endpoints in U . Both Un and Vn therefore have exactly 5n equiprobable values,
 and
                              H(Vn ) = H(Un ) = n log 5,     hV = hU = log 5.
-
-                                                    30
-Group generation, centering and finite support alone consequently cannot replace semigroup gen-
+Group generation, centering and finite support alone consequently cannot replace semigroup gen-
 eration in the strict-inequality conclusion of Theorem 28.
 
 8.3   Which normal subgroups can be discarded?
 Take N ◁ H nilpotent, H finitely generated, Q = H/N abelian. Put N1 = N and Ni+1 = [N, Ni ].
 For any J ◁ H consider the A-modules
 
-                                  Mi (J) = (J ∩ Ni )/(J ∩ Ni+1 ).
+                                    Mi (J) = (J ∩ Ni )/(J ∩ Ni+1 ).
 
 They inject into the corresponding layers of N . An A-module passes the test below if no large
 prime contains the annihilator of any of its elements.
@@ -1729,7 +1746,9 @@ subgroup lies in N . Theorem 28 therefore applies with its corrected action hypo
 projected law. The remaining image of J is central since [H, J] ⊆ J ∩ N . Use Theorem 28 once
 more with the surjective map to the trivial acting quotient. All entropy losses are nonnegative, so
 1 and 2 are equivalent.
-   For clarity we give the entropy argument for 2 and 3. Make the walk lazy. Call its position Xn
+
+                                                   31
+   For clarity we give the entropy argument for 2 and 3. Make the walk lazy. Call its position Xn
 and its projection Yn . For fixed k the information I(Xk ; Xn ) tends to khH for this lazy law by
 the decreasing entropy increments in Lemma 19. Likewise I(Xk ; Yn ) = I(Yk ; Yn ) → khH/J . Their
 difference is I(Xk ; Xn | Yn ).
@@ -1750,9 +1769,7 @@ normal subgroup. This is the largest J satisfying 3.
    The elementwise conclusion also passes to a finite extension for symmetric adapted laws of finite
 second moment. Choose H normal of finite index by replacing H with its core and N with its
 intersection with that core. The kernel on G intersects H in the kernel J0 for the return law
-
-                                                31
-on H, by the H-equivariant restriction and extension in Lemma 20. Thus J0 ◁ G. In G/J0 the
+on H, by the H-equivariant restriction and extension in Lemma 20. Thus J0 ◁ G. In G/J0 the
 remaining kernel is precisely the centralizer of H/J0 . Indeed its commutators with H/J0 lie in the
 trivial intersection. Conversely H/J0 has trivial center, since each central cyclic subgroup there
 has zero entropy cost by Theorem 28, and hence fixes all bounded harmonic functions by the proof
@@ -1760,12 +1777,12 @@ just given. Every such function on H/J0 lifts and all functions on H descend. Th
 therefore a finite normal subgroup of G/J0 , injecting into G/H. Factoring it out costs at most a
 constant in endpoint entropy, so the same argument shows it acts trivially.
 
-8.4    Consequences for return probabilities
+8.4   Consequences for return probabilities
 Corollary 30. Let G be finitely generated and either virtually nilpotent-by-abelian or linear over
 a commutative ring. If some symmetric adapted walk of finite second moment is non-Liouville,
 every adapted finite-entropy walk has positive entropy rate and
 
-                             log FolG (R) ≥ cR3 ,        p2n ≤ exp(−c′ n3/5 )
+                            log FolG (R) ≥ cR3 ,        p2n ≤ exp(−c′ n3/5 )
 
 for all large arguments. The return bound holds for every symmetric adapted law, without any
 moment assumption.
@@ -1783,7 +1800,9 @@ particular R2 log(2 + R). When the confined-word count has logarithm O(R2 ), one
 layer arguments. Use the last paragraph of the proof of Lemma 23 on the finite-index subgroup
 where the count is available, then Lemmas 19 and 20. The extra logarithm defeats that shorter
 argument.
-   The exponent 3/5 is attained by prime-order lamps over Z3 . For general groups Peres and Zheng
+
+                                                   32
+   The exponent 3/5 is attained by prime-order lamps over Z3 . For general groups Peres and Zheng
 [24, Theorem 1.1] give triviality under a lower return bound e−γ(n) for symmetric finite-entropy
                                   √                            √
 walks, with γ unbounded, γ and n/γ increasing and γ = o( n). The non-Liouville example of
@@ -1798,7 +1817,6 @@ example.
 We distinguish the rank q of the diagonal subgroup Q from the rank q∗ of its image modulo scalar
 matrices. The latter is the rank of the joint map of all successive ratios. The distinction matters
 even in dimension three.
-
 Theorem 31. Fix a field k, m ≥ 2 and q ≥ 1. Consider an attainable rate (α, β) with α ≥ 3
 among amenable subgroups of GLm (k) with diagonal rank q as in Corollary 26.
 
@@ -1806,9 +1824,7 @@ among amenable subgroups of GLm (k) with diagonal rank q as in Corollary 26.
 
     2. It occurs for a Liouville group if and only if α ≤ min(q, 2)(m − 1).
 
-
-                                                    32
-In particular, without restrictions on the field or the rank, both behaviours occur for each rate
+In particular, without restrictions on the field or the rank, both behaviours occur for each rate
 with α ≥ 3. The least respective matrix sizes are 2 and 1 + dα/2e. For α ≤ 2 only the Liouville
 behaviour occurs.
 
@@ -1833,14 +1849,15 @@ kernel of the diagonal map modulo scalars is nilpotent, so Lemma 22 applies. Fin
 m = 2, q = α in the first construction and q = 2, h = dα/2e in the second. Use Corollary 30 for
 the last assertion of the theorem.
 
-9.1   Forcing three genuinely different diagonal directions
+9.1    Forcing three genuinely different diagonal directions
 Call a pair i < j visible if H contains a unitriangular element whose restriction to the interval
 [i, j] is I + aEij with a 6= 0, in the original numbering. Inside the interval all other off-diagonal
 entries must vanish. Such a corner is a normal abelian section after restriction to the interval.
 Its conjugation action is multiplication by di /dj . Proposition 27 implies that in a Liouville group
-every visible ratio is small in the sense used in Theorem 25. Indeed one nonzero entry generates a
-cyclic module with annihilator the evaluation kernel in the field.
 
+                                                  33
+every visible ratio is small in the sense used in Theorem 25. Indeed one nonzero entry generates a
+cyclic module with annihilator the evaluation kernel in the field.
 Theorem 32. Let m ≥ 3 and q∗ ≥ 3. For an infinite finitely generated Liouville matrix group as
 above,
                                  α ≤ max{m, 2m − 4}.
@@ -1857,12 +1874,7 @@ regard to their order. Write Pi : V → W for the map of di /d0 and P0 = 0. Thus
 give all ratios, their images span W , and the Pi have zero common kernel in dimension q∗ ≥ 3.
    Suppose all differences have rank at most two. Apply the following linear algebra fact with
 n = m − 1 and k = 1.
-
-
-
-
-                                                  33
-Rank bound. Over any field, let P1 , . . . , Pn be maps of finite-dimensional vector spaces with zero
+Rank bound. Over any field, let P1 , . . . , Pn be maps of finite-dimensional vector spaces with zero
 common kernel, on a domain of dimension at least k + 2. If the maps and all differences have rank
 at most k + 1, their images span at most kn + 1 dimensions.
    Indeed if every rank is at most k, sum the ranks. Otherwise take P1 of rank k + 1 and P2
@@ -1896,7 +1908,9 @@ Each further vertex adds at most one degree. We obtain d ≤ 2 + (m − 2) = m.
                                                    a hDi i ≤      a(Di ).
                                                            i
 
-In characteristic zero, if all ri = di use the sum of ranks. Otherwise the extra one in the
+
+                                                      34
+In characteristic zero, if all ri = di use the sum of ranks. Otherwise the extra one in the
 transcendence-degree bound is paid for by a summand with ri > di . Positive characteristic is
 immediate.
    Suppose α > 2(m − 2). In the proof of Theorem 25 one may use paths of small edges whose
@@ -1914,9 +1928,7 @@ the left-nested commutator. Its first possible superdiagonal has distance equal 
 length j − i, and the (i, j) entry there is the product of the selected entries. This follows by
 multiplication modulo the next superdiagonal, also in positive characteristic. The (i, j) coordinate
 of this commutator is a regular function on Lj−i , and the ray witnesses show that it is not identically
-
-                                                      34
-zero. The set (H ∩ L)j−i is Zariski dense there, so this coordinate is nonzero for some tuple of
+zero. The set (H ∩ L)j−i is Zariski dense there, so this coordinate is nonzero for some tuple of
 genuine inputs from H ∩ L. For every tuple of unipotent inputs, all entries closer to the diagonal
 vanish by the commutator length. Thus no pure ray element is required inside H. This proves
 visibility of every pair, reducing to the first part.
@@ -1924,7 +1936,7 @@ visibility of every pair, reducing to the first part.
 with α = m. Assign to the m vertices labels c(i) from {1, 2, 3}, using all three, with successive
 labels different. Use the diagonals
                                              n   m
-                                     diag zi c(i) i=1 , n ∈ Z3 ,
+                                     diag zi c(i) i=1 ,   n ∈ Z3 ,
 
 and the simple transvections. The rank modulo scalars is three. Each ratio has rank at most two,
 and all pairs are visible by elementary commutators. Filter the unitriangular kernel by setting its
@@ -1947,16 +1959,19 @@ group with ring Z[1/2, x±1 , y ±1 ] and multipliers 2, x, y has this same orde
 Corollary 24.
    In the second group H1 take the three diagonals
 
-                        diag(2, 2/x, 1),         diag(3, 3/x, 1),         diag(5y, 5, 1).
+                        diag(2, 2/x, 1),    diag(3, 3/x, 1),     diag(5y, 5, 1).
 
-Here q = q∗ = 3. The diagonal walk for a simple law is transient. The successive and outer ratio
+
+
+                                                  35
+Here q = q∗ = 3. The diagonal walk for a simple law is transient. The successive and outer ratio
 groups are
                   D12 = hx, yi,    D23 = h2/x, 3/x, 5i,      D13 = h2, 3, 5yi.
 Their (r, d) pairs are (2, 2), (3, 1), (3, 1). The combined group is hx, y, 2, 3, 5i, with (r, d) = (5, 2).
 Conjugate the two simple transvections independently and take their commutator. Lemmas 6 and
 8 applied to this combined group and the upper count in Theorem 3 give
 
-                            log FolH1 (R)  R3 ,             − log p2n (H1 )  n3/5 .
+                            log FolH1 (R)  R3 ,            − log p2n (H1 )  n3/5 .
 
    Here is a direct check of the boundary. Modulo the corner the group embeds in the product of
 its two adjacent triangular projections, with the diagonal included. Each projected walk has zero
@@ -1965,14 +1980,13 @@ entropy is subadditive over these projections. It remains to check the corner.
    Write each block endpoint as a matrix with diagonal (a, b, 1) and entries (u, v, w) at 12, 23, 13.
 The corner in the product of two blocks is w + aw′ + uv ′ . Thus, given all blocks modulo the corner,
 changing their individual wi changes the final corner by exactly
-                                           X
-                                           n
-                                                 (a1 · · · ai−1 ) ∆wi .
-                                           i=1
 
+                                          X
+                                          n
+                                                (a1 · · · ai−1 ) ∆wi .
+                                          i=1
 
-                                                        35
-All cross terms are fixed by the quotient records. The group D13 is the actual image of the outer-
+All cross terms are fixed by the quotient records. The group D13 is the actual image of the outer-
 ratio homomorphism on this quotient. Apply (12) with any section, revealing the tail of the corner
 errors. Every remaining coeﬀicient lies in a fixed finite set T ⊂ Q(x, y). On confinement of the
                               √
@@ -1997,6 +2011,22 @@ step used for the high-rank difference in characteristic zero. The identificatio
 data, counting in fields, asymptotic and entropy arguments and the resulting classification are
 written mathematics. We do not determine leading constants in the stretched exponential regime.
 The list of growth rates does not extend to arbitrary nilpotent-by-abelian groups.
+   The signed-product illustration in Checks/verify.py has 216 input choices. Its reported worst
+fibres have sizes 42, 18 and 14; each exceeds 2163/8 , so the resulting numerical lower bound for
+log |F | is negative. This illustration checks finite row inequalities and multiplicity accounting. The
+positive asymptotic lower bound uses the proof at arbitrary scale.
+
+Versioned evidence. The initial finite-proof base was published at repository commit
+c88010289041. The subsequent manuscript 1.4, containing the surjectivity repair, was published
+
+
+                                                       36
+as certxiv:2612.00068v2 at 4678e5bfd099. Revision 1.5 makes the abstract’s finite-generation
+restriction explicit and expands the relative-conditioning step. All thirteen proof/build inputs and
+all four finite programs are unchanged. The current source and PDF are identified by SHA256SUMS;
+the publication’s source-commit field and version-specific replay identify the submitted revision.
+The inherited reference to c88010289041 identifies the initial finite-proof base, not the current
+manuscript.
 
 
 References
@@ -2021,10 +2051,7 @@ References
 [12] L. Saloff-Coste and T. Zheng, Random walks on free solvable groups, Math. Z. 279 (2015), 811–848.
 [13] D. W. Boyd, Kronecker’s theorem and Lehmer’s problem for polynomials in several variables, J. Num-
      ber Theory 13 (1981), 116–121.
-
-
-                                                    36
-[14] J. Cornick and P. H. Kropholler, Homological finiteness conditions for modules over group algebras, J.
+[14] J. Cornick and P. H. Kropholler, Homological finiteness conditions for modules over group algebras, J.
      London Math. Soc. 58 (1998), 49–62. See Theorem 8.2 in the preprint for the formulation of Wehrfritz’s
      theorem.
 [15] T. De Medts, Linear Algebraic Groups, Ghent University, 2025–26.
@@ -2040,7 +2067,10 @@ References
 [21] L. Jacoboni and P. Kropholler, Soluble groups with no Z o Z sections, Ann. Henri Lebesgue 3 (2020),
      981–998.
 [22] A. Le Boudec and N. Matte Bon, Growth of actions of solvable groups, arXiv:2205.11924v2 (2022).
-[23] M. Kotowski and B. Virág, Non-Liouville groups with return probability exponent at most 1/2, Elec-
+
+
+                                                    37
+[23] M. Kotowski and B. Virág, Non-Liouville groups with return probability exponent at most 1/2, Elec-
      tron. Commun. Probab. 20 (2015), paper 12.
 [24] Y. Peres and T. Zheng, On groups, slow heat kernel decay yields Liouville property and sharp entropy
      bounds, arXiv:1609.05174v2 (2017).
@@ -2059,5 +2089,5 @@ References
 
 
 
-                                                    37
+                                                   38
 
